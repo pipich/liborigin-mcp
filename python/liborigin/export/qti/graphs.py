@@ -309,12 +309,19 @@ def _curve_line(x_name, y_name, kind, curve, color, index, bar=(0, 1)):
     return "curve\t" + "\t".join(str(f) for f in fields) + "\n"
 
 
-def _spectrogram(matrix, contour):
+def _spectrogram(matrix, contour, z_range=None):
+    """A matrix's color map or contour lines. Contour levels are written out, 10 from the matrix's z range, as QtiSAS
+    saves them: QtiPlot reads <Levels> lines of <z> after <Levels> whether they are there or not."""
     out = ["<spectrogram>\n", f"\t<matrix>{matrix}</matrix>\n", "\t<useMatrixFormula>0</useMatrixFormula>\n",
            f"\t<xAxis>{_BOTTOM}</xAxis>\n", f"\t<yAxis>{_LEFT}</yAxis>\n"] + _COLOR_MAP
     out += [f"\t<Image>{int(not contour)}</Image>\n", f"\t<ContourLines>{int(contour)}</ContourLines>\n"]
     if contour:
-        out += ["\t<Levels>10</Levels>\n", "\t<DefaultPen>0</DefaultPen>\n"]
+        levels = []
+        if z_range:
+            low, high = z_range
+            levels = [low + i * (high - low) / 9 for i in range(10)] if high > low else [low]
+        out += [f"\t<Levels>{len(levels)}</Levels>\n"] + [f"\t<z>{z:.6g}</z>\n" for z in levels]
+        out += ["\t<DefaultPen>0</DefaultPen>\n"]
     out += ["\t<ColorBar>\n", f"\t\t<axis>{_RIGHT}</axis>\n", "\t\t<width>12</width>\n", "\t</ColorBar>\n",
             "\t<Visible>1</Visible>\n", "</spectrogram>\n"]
     return out
@@ -380,8 +387,8 @@ def _layer(layer, page, window_size, sources, stats, offset=(0, 0), need=None, b
         elif c.type in _COLOR_MAPS and c.data.startswith("M_"):
             matrix = sources.matrix(c.data)
             if matrix and not spectrogram:
-                spectrogram = _spectrogram(matrix, c.type in ("Contour", "XYZContour"))
                 color_range = (sources.ranges.get(matrix) or ((), (), ()))[2] or None
+                spectrogram = _spectrogram(matrix, c.type in ("Contour", "XYZContour"), color_range)
                 right_bar = True
                 numbers[k] = len(numbers) + 1
                 continue
