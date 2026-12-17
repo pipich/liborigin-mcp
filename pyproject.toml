@@ -25,7 +25,8 @@ dependencies = []
 test = ["pytest>=7"]
 
 [project.scripts]
-opj2qti = "liborigin.qti:_main"
+origin-convert = "liborigin.cli:main"
+opj2qti = "liborigin.cli:opj2qti"
 liborigin-mcp = "liborigin.mcp_server:main"
 
 [tool.scikit-build]

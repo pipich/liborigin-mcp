@@ -249,5 +249,6 @@ def _column_datetimes(self) -> "list[datetime.datetime | datetime.time | str | N
 SpreadColumn.datetimes = _column_datetimes
 
 
-# Origin project → QtiSAS project (qti.py; from a terminal: pixi run opj2qti file.opj)
-from .qti import opj_to_qti  # noqa: E402
+# Origin project → other formats (export/; from a terminal: origin-convert file.opj -f qti, or opj2qti file.opj)
+from .export import convert, formats  # noqa: E402
+from .export.qti import opj_to_qti  # noqa: E402

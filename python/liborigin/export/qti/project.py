@@ -1,5 +1,5 @@
 """Origin project (.opj) → QtiSAS project (.qti): folders, worksheets, matrices, notes, 2-D graphs and 3-D graphs,
-written in the text format QtiSAS saves and opens (the QtiPlot 0.9.8 project format); the graphs in qti_graphs.py.
+written in the text format QtiSAS saves and opens (the QtiPlot 0.9.8 project format); the graphs in graphs.py.
 
 Not converted (counted in the summary's "skipped"): curves QtiSAS cannot draw (functions, pie, box, vector, ...;
 graphs with none of the others), ternary graphs (QtiSAS has no ternary axes), function windows, and column / matrix
@@ -13,13 +13,12 @@ summary's "renamed".
 import datetime as _datetime
 import math as _math
 import re as _re
-import sys
 import time as _time
 from pathlib import Path as _Path
 
-from . import OriginFile, ProjectNode, ValueType, Window, origin_datetime, origin_time, qt_datetime_format, \
+from ... import OriginFile, ProjectNode, ValueType, Window, origin_datetime, origin_time, qt_datetime_format, \
     text_to_plain
-from .qti_graphs import Sources as _Sources, graph3d_block as _graph3d_block, graph_block as _graph_block, \
+from .graphs import Sources as _Sources, graph3d_block as _graph3d_block, graph_block as _graph_block, \
     is_ternary as _is_ternary, drop_reason as _drop_reason
 
 _ONAN = -1.23456789e-300  # liborigin's empty cell
@@ -463,32 +462,3 @@ def opj_to_qti(source: "str | OriginFile", target: "str | None" = None, results_
         handle.write(text)
     return summary
 
-
-def _main(argv=None):
-    import argparse
-    import json
-    parser = argparse.ArgumentParser(prog="opj2qti", description="Convert Origin projects (.opj) to QtiSAS "
-                                     "projects (.qti): folders, worksheets, matrices, notes and graphs.")
-    parser.add_argument("source", nargs="+", help=".opj files")
-    parser.add_argument("-o", "--output", help="the .qti file (one source) or folder (several sources)")
-    parser.add_argument("--no-results-log", action="store_true", help="leave out the Results Log note")
-    args = parser.parse_args(argv)
-    failed = 0
-    for source in args.source:
-        target = None
-        if args.output:
-            out = _Path(args.output)
-            target = str(out / (_Path(source).stem + ".qti")) if len(args.source) > 1 or out.is_dir() else str(out)
-        try:
-            summary = opj_to_qti(source, target, results_log=not args.no_results_log)
-            print(json.dumps(summary, ensure_ascii=False))
-            for dropped in summary["dropped"]:
-                print(f"opj2qti: {source}: {dropped['window']} not converted: {dropped['reason']}", file=sys.stderr)
-        except (OSError, ValueError) as error:
-            failed += 1
-            print(f"opj2qti: {source}: {error}")
-    return 1 if failed else 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(_main())

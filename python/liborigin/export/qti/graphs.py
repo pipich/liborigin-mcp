@@ -1,4 +1,4 @@
-"""Origin graphs → QtiSAS graphs, for opj_to_qti (qti.py): 2-D graphs as <multiLayer> blocks (layers, curves, error
+"""Origin graphs → QtiSAS graphs, for opj_to_qti (project.py): 2-D graphs as <multiLayer> blocks (layers, curves, error
 bars, color maps of matrices, axes, grids, legends and text labels) and 3-D graphs as <SurfacePlot> blocks (a matrix
 surface or an XYZ table), in the text format QtiSAS saves and opens.
 
@@ -9,7 +9,7 @@ QtiSAS reads a 2-D layer line by line (ApplicationWindow::openGraph) and a 3-D p
 import math as _math
 import re as _re
 
-from . import Color, GraphAxis, GraphCurve, palette_rgb, text_to_html, text_to_plain
+from ... import Color, GraphAxis, GraphCurve, palette_rgb, text_to_html, text_to_plain
 
 _P = GraphCurve.Plot
 # QtiSAS Graph::CurveType
@@ -745,7 +745,7 @@ def _gridded_matrix(file, curve, graph_name, date, sources):
     """(a hidden .qti <matrix> block, its name) of a surface of XYZ worksheet columns, gridded (_grid_xyz); None when
     they cannot be."""
     from types import SimpleNamespace
-    from .qti import _matrix  # qti imports this module
+    from .project import _matrix  # project imports this module
     columns = [_sheet_values(file, curve.xDataName or curve.dataName, curve.xColumnName),
                _sheet_values(file, curve.dataName, curve.yColumnName),
                _sheet_values(file, curve.dataName, curve.zColumnName)]

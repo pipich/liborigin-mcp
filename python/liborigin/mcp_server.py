@@ -1,6 +1,7 @@
 """liborigin-mcp: an MCP server (stdio, JSON-RPC 2.0) that reads Origin projects (.opj) with liborigin.
 
-Fixed, read-only tools: no code is executed. The docs in liborigin/docs are served as resources.
+Fixed tools: no code is executed. They read projects; convert and convert_to_qti write the converted project. The
+docs in liborigin/docs are served as resources.
 Run it from an MCP client, e.g. Claude Code:  claude mcp add liborigin -- liborigin-mcp
 """
 import json
@@ -10,7 +11,8 @@ import sys
 from importlib import resources
 
 from . import OriginFile, ProjectNode, SpreadColumn, _long_name, text_to_plain
-from .qti import opj_to_qti
+from .export import convert as _convert, formats as _formats, writer as _writer
+from .export.qti import opj_to_qti
 
 PROTOCOL = "2024-11-05"
 _cache = {}  # path -> (mtime, OriginFile)
@@ -169,6 +171,20 @@ def convert_to_qti(path, target=None):
     return opj_to_qti(path, target)
 
 
+def list_formats():
+    return _formats()
+
+
+def convert(path, format, target=None, overwrite=False, results_log=True):
+    path = os.path.abspath(os.path.expanduser(path))
+    w = _writer(format)
+    target = os.path.abspath(os.path.expanduser(target)) if target else os.path.splitext(path)[0] + w.extensions[0]
+    if os.path.exists(target) and not overwrite:
+        raise FileExistsError(f"{target} exists; give overwrite=true to replace it")
+    options = {"results_log": results_log} if "results_log" in w.options else {}
+    return _convert(path, w.name, target, **options)
+
+
 _S, _I, _B = {"type": "string"}, {"type": "integer"}, {"type": "boolean"}
 _PATH = {"type": "string", "description": "path of the .opj file"}
 TOOLS = {
@@ -184,6 +200,12 @@ TOOLS = {
                    {"path": _PATH, "name": _S}, ["path", "name"]),
     "read_note": (read_note, "Text of a note window; name ResultsLog gives the Results Log.",
                   {"path": _PATH, "name": _S}, ["path", "name"]),
+    "list_formats": (list_formats, "The formats convert writes: name, file extensions, what each carries over "
+                     "(folders, tables, matrices, notes, results_log, graphs, graphs3d) and its options.", {}, []),
+    "convert": (convert, "Convert the project into another format (see list_formats); target defaults to the .opj "
+                "path with the format's extension. An existing target is replaced only with overwrite = true. "
+                "Returns what was converted, skipped and left out (dropped, with the reason).",
+                {"path": _PATH, "format": _S, "target": _S, "overwrite": _B, "results_log": _B}, ["path", "format"]),
     "convert_to_qti": (convert_to_qti, "Convert the project into a QtiSAS project (.qti); target defaults to the "
                        ".opj path with .qti. Returns what was converted and skipped.",
                        {"path": _PATH, "target": _S}, ["path"]),

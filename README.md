@@ -5,9 +5,10 @@ Read OriginLab project files (`.opj`) and convert them to other formats. The pac
 - **`liborigin`**: Python bindings (pybind11) for [liborigin](https://sourceforge.net/projects/liborigin/). It gives
   you spreadsheets, workbooks, matrices, graphs, notes, functions, the project tree and the Results Log.
 - **helpers**: Origin text markup to plain text or HTML, palette colours, and date and time values and formats.
-- **`opj2qti`**: converts an Origin project into a [QtiSAS](https://www.qtisas.com) project (`.qti`). It converts
-  folders, worksheets, matrices, notes, 2-D graphs and 3-D graphs.
-- **`liborigin-mcp`**: an MCP server, so AI assistants can read Origin projects. Its tools are fixed and read-only,
+- **converters**: `origin-convert` / `liborigin.convert` write an Origin project in another format. The first is
+  [QtiSAS](https://www.qtisas.com) (`.qti`, also `opj2qti`): folders, worksheets, matrices, notes, 2-D and 3-D
+  graphs.
+- **`liborigin-mcp`**: an MCP server, so AI assistants can read and convert Origin projects. Its tools are fixed,
   and it runs no code.
 
 liborigin is compiled into the extension, so you don't need any other library.
@@ -41,12 +42,18 @@ liborigin.opj_to_qti("project.opj", "project.qti")
 The API reference for each topic (project, spreadsheet, matrix, graph, decorations, notes, qtisas) is in
 [`python/liborigin/docs/`](python/liborigin/docs). Each topic has a Markdown page and a `.pyi` stub.
 
-## Convert to QtiSAS
+## Convert
 
 ```sh
-opj2qti project.opj                  # writes project.qti
-opj2qti a.opj b.opj -o converted/    # several projects into a folder
+origin-convert project.opj -f qti           # writes project.qti
+origin-convert project.opj -o out.qti       # the format from the suffix
+origin-convert a.opj b.opj -f qti -o dir/   # several projects into a folder
+opj2qti project.opj                         # the same as -f qti
 ```
+
+From Python: `liborigin.convert("project.opj", "qti", "project.qti")`; `liborigin.formats()` lists the formats,
+their extensions, what each carries over and its options. A writer is a `liborigin.export.Writer` in the registry
+(`python/liborigin/export/`); other packages add one through the entry-point group `liborigin.writers`.
 
 The command prints what it converted and what it skipped (for example, curves of empty columns), and names each graph
 it left out, with the reason (a ternary graph, a virtual matrix, curves QtiSAS cannot draw).
@@ -67,6 +74,8 @@ Other MCP clients start the `liborigin-mcp` command over stdio. The server has t
 | `read_matrix` | dimensions, coordinates, min/max/mean and the top-left corner of a matrix |
 | `graph_info` | layers, axis ranges and scales, plotted columns, legend and labels |
 | `read_note` | text of a note, or of the Results Log |
+| `list_formats` | the formats `convert` writes and what each carries over |
+| `convert` | converts the project into a format; an existing target is replaced only with `overwrite` |
 | `convert_to_qti` | writes a `.qti` project |
 
 The API docs are also available as resources (`liborigin://docs/...`).

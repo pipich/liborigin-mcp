@@ -19,15 +19,16 @@ def test_convert(examples, tmp_path):
 
 def test_command(examples, tmp_path):
     out = tmp_path / "data.qti"
-    run = subprocess.run([sys.executable, "-m", "liborigin.qti", str(examples / "data+graph-7.0.opj"),
-                          "-o", str(out)], capture_output=True, text=True)
+    run = subprocess.run([sys.executable, "-c", "import sys; from liborigin.cli import opj2qti; "
+                          "sys.exit(opj2qti())", str(examples / "data+graph-7.0.opj"), "-o", str(out)],
+                         capture_output=True, text=True)
     assert run.returncode == 0, run.stderr
     assert out.read_text().startswith("QtiPlot 0.9.8 project file")
 
 
 def test_truncated_column_name():
     """A graph can name a column longer than its table stores it: the table keeps the first 11 characters."""
-    from liborigin.qti_graphs import Sources
+    from liborigin.export.qti.graphs import Sources
     sources = Sources()
     sources.tables[("T", "data")] = ("data", {"F": "F", "Fe200mineL0": "Fe200mineL0", "intVert486t": "intVert486t"})
     assert sources.column("T_data", "intVert486to4") == "data_intVert486t"
@@ -40,7 +41,7 @@ def test_truncated_column_name():
 def test_ternary_graphs_detected():
     """Ternary graphs are skipped (QtiSAS has no ternary axes), found by their template; 'SCATTER' is not one."""
     from types import SimpleNamespace
-    from liborigin.qti_graphs import is_ternary
+    from liborigin.export.qti.graphs import is_ternary
     for template, ternary in (("TERNARY", True), ("TernaryCo", True), ("GLCMAPTER", True), ("glCMAP", False),
                               ("SCATTER", False), ("LINE", False), ("", False)):
         assert is_ternary(SimpleNamespace(templateName=template)) is ternary, template
@@ -50,8 +51,8 @@ def test_function_matrix_size_and_domain():
     """A function matrix holds more values than its size says (8 x 8 for 100 x 100) and default coordinates: a square
     of the values over the x / y range of the 3-D graph that plots it."""
     from types import SimpleNamespace
-    from liborigin.qti import _matrix
-    from liborigin.qti_graphs import Sources
+    from liborigin.export.qti.project import _matrix
+    from liborigin.export.qti.graphs import Sources
     sheet = SimpleNamespace(rowCount=8, columnCount=8, data=[float(i) for i in range(100)],
                             coordinates=[10.0, 10.0, 1.0, 1.0], numericDisplayType=SimpleNamespace(name="Decimal"),
                             decimalPlaces=6, width=8, view=SimpleNamespace(name="DataView"))
@@ -69,8 +70,8 @@ def test_category_positions_for_3d():
     order the categories come, and the step 1 for the width of bars; other text columns get none."""
     from types import SimpleNamespace
     from liborigin import SpreadColumn, ValueType
-    from liborigin.qti import _table
-    from liborigin.qti_graphs import Sources
+    from liborigin.export.qti.project import _table
+    from liborigin.export.qti.graphs import Sources
 
     def column(name, kind, values, value_type):
         return SimpleNamespace(name=name, type=kind, values=lambda: values, valueType=value_type, width=8,
@@ -96,8 +97,8 @@ def test_mask_matrix_recorded():
     """A matrix of at most two values (a 0 / 1 map) is recorded as a mask: a 3-D graph that draws worksheet data over
     it plots the data, not the flattened map; other matrices are not masks."""
     from types import SimpleNamespace
-    from liborigin.qti import _matrix
-    from liborigin.qti_graphs import Sources
+    from liborigin.export.qti.project import _matrix
+    from liborigin.export.qti.graphs import Sources
     window = SimpleNamespace(frameRect=SimpleNamespace(isValid=lambda: False), state=SimpleNamespace(name="Normal"),
                              hidden=False, label="", title=SimpleNamespace(name="Name"))
     sources = Sources()
@@ -114,7 +115,7 @@ def test_xyz_surface_gridded():
     triangles, linear on each, so a plane is exact at every grid node; empty outside the points' hull."""
     import math
     import random
-    from liborigin.qti_graphs import _delaunay, _grid_xyz
+    from liborigin.export.qti.graphs import _delaunay, _grid_xyz
     rng = random.Random(1)
     xs = [rng.uniform(0, 10) for _ in range(200)] + [0.0, 10.0, 0.0, 10.0]
     ys = [rng.uniform(-5, 5) for _ in range(200)] + [-5.0, -5.0, 5.0, 5.0]
@@ -137,7 +138,7 @@ def test_mesh_surface_by_surface_type():
     the filled ones are filled meshes, the one color as a one-color map without a legend."""
     from types import SimpleNamespace
     from liborigin import Color, GraphCurve
-    from liborigin.qti_graphs import Sources, graph3d_block
+    from liborigin.export.qti.graphs import Sources, graph3d_block
 
     sources = Sources()
     sources.matrices[("Matrix1", 0)] = "Matrix1"
@@ -168,7 +169,7 @@ def test_pie_line():
     rotation, direction, radius, 3-D look and label format; slices from the fill's first increment color."""
     from types import SimpleNamespace
     from liborigin import Color
-    from liborigin.qti_graphs import _pie_line
+    from liborigin.export.qti.graphs import _pie_line
     fill, line = Color(), Color()
     fill.type, fill.starting = Color.ColorType.Increment, 1
     line.type, line.regular = Color.ColorType.Regular, 0
@@ -185,7 +186,7 @@ def test_drop_reason():
     """A graph not converted gets a reason: ternary, a virtual matrix (curves without data), or the plot types."""
     from types import SimpleNamespace
     from liborigin import GraphCurve
-    from liborigin.qti_graphs import drop_reason
+    from liborigin.export.qti.graphs import drop_reason
 
     def graph(template, *curves):
         return SimpleNamespace(templateName=template, layers=[SimpleNamespace(curves=list(curves))])
@@ -200,7 +201,7 @@ def test_columns_side_by_side():
     offset in bar widths; one column keeps the gap of 20 %."""
     from types import SimpleNamespace
     from liborigin import Color
-    from liborigin.qti_graphs import _VBARS, _curve_line
+    from liborigin.export.qti.graphs import _VBARS, _curve_line
     none = Color()
     curve = SimpleNamespace(symbolShape=0, lineWidth=1.0, symbolColor=none, symbolInterior=0, symbolSize=0,
                             fillArea=True, fillAreaTransparency=0, fillAreaColor=none, lineStyle=0, hidden=False)
@@ -215,7 +216,7 @@ def test_columns_side_by_side():
 def test_x_column_of_a_y_column():
     """A curve without an X column (Origin's 3-D waterfall lines name Y and Z) plots its Y against the nearest X column
     to its left, else the table's first X column."""
-    from liborigin.qti_graphs import Sources
+    from liborigin.export.qti.graphs import Sources
     sources = Sources()
     sources.order[("T", "Book1")] = [("A", True), ("B", False), ("C", True), ("D", False), ("E", False)]
     sources.order[("T", "Book2")] = [("Y", False), ("X", True)]
@@ -227,7 +228,7 @@ def test_waterfall_depths():
     """Origin's 3-D waterfall: the k-th curve without Z (an area) and the k-th with Z (a 3-D line) are at depth k,
     front first; other graphs, and a waterfall of one depth, have none."""
     from types import SimpleNamespace
-    from liborigin.qti_graphs import _waterfall_depths
+    from liborigin.export.qti.graphs import _waterfall_depths
 
     def graph(template, zs):
         curves = [SimpleNamespace(zColumnName=z) for z in zs]

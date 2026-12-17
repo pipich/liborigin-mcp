@@ -32,8 +32,11 @@ def test_session(examples, tmp_path):
         {"jsonrpc": "2.0", "id": 10, "method": "resources/read",
          "params": {"uri": "liborigin://docs/qtisas-python-api.md"}},
         {"jsonrpc": "2.0", "id": 11, "method": "no/such"},
+        _call(12, "list_formats"),
+        _call(13, "convert", path=opj, format="qti", target=str(tmp_path / "x.qti")),
+        _call(14, "convert", path=opj, format="qti", target=str(tmp_path / "x.qti"), overwrite=True),
     ])
-    assert len(replies) == 11  # the notification gets no reply
+    assert len(replies) == 14  # the notification gets no reply
     assert replies[1]["result"]["serverInfo"]["name"] == "liborigin"
     assert {t["name"] for t in replies[2]["result"]["tools"]} >= {"project_summary", "read_table", "convert_to_qti"}
 
@@ -53,3 +56,6 @@ def test_session(examples, tmp_path):
     assert any(r["uri"].endswith(".pyi") for r in replies[9]["result"]["resources"])
     assert "opj_to_qti" in replies[10]["result"]["contents"][0]["text"]
     assert replies[11]["error"]["code"] == -32601
+    assert "qti" in [f["format"] for f in content(12)]
+    assert replies[13]["result"]["isError"] and "overwrite" in replies[13]["result"]["content"][0]["text"]
+    assert content(14)["format"] == "qti" and content(14)["graphs"] == 2
