@@ -140,3 +140,15 @@ def test_internal_limits(start, examples, tmp_path):
 def test_internal_network(start, examples):
     client = start(mode="internal", allowed_networks=["10.0.0.0/8"], roots=[str(examples)])
     assert client.rpc("initialize")[0] == 403
+
+
+def test_temporary_storage(examples, tmp_path):
+    settings = dict(mode="internal", allowed_networks=["127.0.0.0/8"], roots=[str(examples)], bind="127.0.0.1:0")
+    server = Server(configure(settings))
+    temporary = server.files.storage
+    assert temporary.is_dir()
+    server.server_close()
+    assert not temporary.exists()
+    server = Server(configure(dict(settings, storage=str(tmp_path / "kept"))))
+    server.server_close()
+    assert (tmp_path / "kept").is_dir()

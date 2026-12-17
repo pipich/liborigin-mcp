@@ -194,15 +194,23 @@ class Server(http.server.ThreadingHTTPServer):
         self.sessions, self.requests, self.lock = {}, defaultdict(deque), threading.Lock()
         self.slots = threading.BoundedSemaphore(s["max_parallel"])
         self.max_bytes = int(s["max_upload_mb"] * 1024 * 1024)
-        self.files = None
+        self.files, self.temporary = None, None
         if self.internal:
-            storage = Path(s["storage"]) if s["storage"] else Path(tempfile.mkdtemp(prefix="liborigin-mcp-"))
+            if not s["storage"]:
+                self.temporary = Path(tempfile.mkdtemp(prefix="liborigin-mcp-"))
+            storage = Path(s["storage"]) if s["storage"] else self.temporary
             storage.mkdir(parents=True, exist_ok=True)
             self.files = Files(s["roots"], storage, self.max_bytes)
             self.tools = dict(mcp_server.TOOLS, **_internal_tools(self))
             threading.Thread(target=self._clean, daemon=True).start()
         else:
             self.tools = mcp_server.TOOLS
+
+    def server_close(self):
+        """Also deletes the temporary storage (none configured): its uploads and downloads end with the server."""
+        super().server_close()
+        if self.temporary:
+            shutil.rmtree(self.temporary, ignore_errors=True)
 
     def _clean(self):
         while True:

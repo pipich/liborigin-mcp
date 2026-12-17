@@ -163,7 +163,7 @@ Settings of the configuration file (JSON):
 | `parse_memory_mb` | 2048 | memory limit of the parsing process |
 | `max_parallel` | 4 | projects parsed at the same time |
 | `requests_per_minute` | 120 | per client address; more are answered with 429 |
-| `storage` | a temporary folder | uploads and converted files |
+| `storage` | a temporary folder, deleted when the server stops | uploads and converted files |
 | `storage_hours` | 1 | how long uploads and converted files are kept |
 | `public_url` | | base of download links, when the server is behind a proxy |
 | `tls` | | `{"cert": "cert.pem", "key": "key.pem"}` for HTTPS (or use a proxy) |
