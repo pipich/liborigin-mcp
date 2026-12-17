@@ -48,6 +48,11 @@ def _finite(v):
     return isinstance(v, float) and _math.isfinite(v)
 
 
+def _missing(v):
+    """A text cell Origin shows for a missing value ('--'), or an empty one."""
+    return isinstance(v, str) and v.strip() in ("", "--")
+
+
 def column(c) -> m.Column:
     values, kind = c.values(), _KINDS.get(c.valueType)
     fmt = qt_datetime_format(c) if kind else ""
@@ -67,7 +72,8 @@ def column(c) -> m.Column:
     elif kind in ("month", "day"):
         values = [v if _finite(v) or isinstance(v, str) else None for v in values]
     elif c.valueType in (ValueType.Numeric, ValueType.TextNumeric) and \
-            all(v is None or isinstance(v, float) for v in values):
+            all(v is None or isinstance(v, float) or _missing(v) for v in values):
+        # Origin's missing values ('--'), as a numeric column's empty cells
         kind, values = "numeric", [v if _finite(v) else None for v in values]
     else:
         kind = "text"

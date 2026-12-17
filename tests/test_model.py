@@ -59,3 +59,9 @@ def test_json_values():
     from liborigin.export.json import _plain
     assert _plain([float("nan"), datetime.datetime(2001, 2, 3, 4, 5), (1.0, 2.0)]) == [
         None, "2001-02-03T04:05:00", [1.0, 2.0]]
+
+
+def test_missing_values():
+    from liborigin.interpret import _missing
+    assert _missing("--") and _missing(" -- ") and _missing("")
+    assert not _missing("wt") and not _missing(1.0) and not _missing(None)
