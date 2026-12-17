@@ -83,6 +83,51 @@ Other MCP clients start the `liborigin-mcp` command over stdio. The server has t
 
 The API docs are also available as resources (`liborigin://docs/...`).
 
+### Over HTTP
+
+`liborigin-mcp --http [HOST:]PORT [--config FILE]` serves MCP (Streamable HTTP, JSON answers) at `/mcp`, in one of
+two modes:
+
+- **local** (the default, `127.0.0.1` only): the same tools as over stdio, with paths of this computer. Requests
+  must come from this computer, with a local `Host` and, from a browser, a local `Origin`.
+
+  ```sh
+  liborigin-mcp --http 8765
+  claude mcp add --transport http liborigin http://127.0.0.1:8765/mcp
+  ```
+
+- **internal** (for a network, without tokens): only clients from `allowed_networks`. Projects are read from the
+  folders in `roots` or uploaded (`upload_project`, or `POST /upload?name=FILE.opj` with the file as body; the answer
+  names it `upload:<id>/<name>`); `list_projects` lists them. `convert` and `convert_to_qti` write nothing on the
+  server's disk outside its storage: they answer with a `download` link. Each project is parsed in its own process,
+  with time and memory limits.
+
+  ```json
+  {"bind": "0.0.0.0:8765", "mode": "internal", "allowed_networks": ["10.0.0.0/8"],
+   "roots": ["/data/origin"], "max_upload_mb": 50}
+  ```
+
+Settings of the configuration file (JSON):
+
+| setting | default | |
+|---|---|---|
+| `bind` | `127.0.0.1:8765` | address and port; `--http` overrides it |
+| `mode` | local on a loopback address | `local` or `internal`; a non-loopback address needs `internal` |
+| `allowed_networks` | | client networks of the internal mode (required), e.g. `["10.0.0.0/8", "192.168.1.0/24"]` |
+| `roots` | | folders whose projects the internal mode reads |
+| `allowed_origins` | | browser origins allowed besides local ones, e.g. `["https://lab.example.org"]` |
+| `max_upload_mb` | 50 | size limit of an upload |
+| `parse_timeout` | 60 | seconds a project may take to parse |
+| `parse_memory_mb` | 2048 | memory limit of the parsing process |
+| `max_parallel` | 4 | projects parsed at the same time |
+| `requests_per_minute` | 120 | per client address; more are answered with 429 |
+| `storage` | a temporary folder | uploads and converted files |
+| `storage_hours` | 1 | how long uploads and converted files are kept |
+| `public_url` | | base of download links, when the server is behind a proxy |
+| `tls` | | `{"cert": "cert.pem", "key": "key.pem"}` for HTTPS (or use a proxy) |
+
+The server logs every request with the client address on standard error.
+
 ## Repository
 
 | path | what |

@@ -1,4 +1,5 @@
-"""liborigin-mcp: an MCP server (stdio, JSON-RPC 2.0) that reads Origin projects (.opj) with liborigin.
+"""liborigin-mcp: an MCP server (JSON-RPC 2.0) that reads Origin projects (.opj) with liborigin: over stdio, or over
+HTTP (mcp_http.py, liborigin-mcp --http).
 
 Fixed tools: no code is executed. They read projects; convert and convert_to_qti write the converted project. The
 docs in liborigin/docs are served as resources.
@@ -14,12 +15,23 @@ from . import OriginFile, ProjectNode, SpreadColumn, _long_name, text_to_plain
 from .export import convert as _convert, formats as _formats, writer as _writer
 from .export.qti import opj_to_qti
 
-PROTOCOL = "2024-11-05"
+PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")   # the newest first
+PROTOCOL = PROTOCOLS[0]
 _cache = {}  # path -> (mtime, OriginFile)
+# where projects come from and converted ones go: None = this computer (any path; stdio and local HTTP), else the
+# internal HTTP server's rules (mcp_http.Files: folders of the configuration, uploads, downloads)
+_files = None
+
+
+def _source(path):
+    """The .opj file a tool reads."""
+    if _files is not None:
+        return _files.readable(path)
+    return os.path.abspath(os.path.expanduser(path))
 
 
 def _open(path):
-    path = os.path.abspath(os.path.expanduser(path))
+    path = _source(path)
     if not os.path.isfile(path):
         raise ValueError(f"no such file: {path}")
     mtime = os.path.getmtime(path)
@@ -165,6 +177,8 @@ def read_note(path, name):
 
 
 def convert_to_qti(path, target=None):
+    if _files is not None:
+        return _files.convert(_source(path), "qti", {})
     path = os.path.abspath(os.path.expanduser(path))
     if target:
         target = os.path.abspath(os.path.expanduser(target))
@@ -176,12 +190,14 @@ def list_formats():
 
 
 def convert(path, format, target=None, overwrite=False, results_log=True):
-    path = os.path.abspath(os.path.expanduser(path))
     w = _writer(format)
+    options = {"results_log": results_log} if "results_log" in w.options else {}
+    if _files is not None:
+        return _files.convert(_source(path), w.name, options)
+    path = os.path.abspath(os.path.expanduser(path))
     target = os.path.abspath(os.path.expanduser(target)) if target else os.path.splitext(path)[0] + w.extensions[0]
     if os.path.exists(target) and not overwrite:
         raise FileExistsError(f"{target} exists; give overwrite=true to replace it")
-    options = {"results_log": results_log} if "results_log" in w.options else {}
     return _convert(path, w.name, target, **options)
 
 
@@ -247,26 +263,37 @@ def _version():
         return "0"
 
 
-def handle(request):
+INSTRUCTIONS = ("Reads Origin project files (.opj). Start with project_summary or list_windows; the "
+                "liborigin://docs resources describe the Python API.")
+
+
+def _call(name, arguments):
+    return TOOLS[name][0](**arguments)
+
+
+def handle(request, tools=None, call=None, instructions=None):
+    """The reply's result to one JSON-RPC request. `tools`, `call` (name, arguments → result) and `instructions`:
+    another server's (the HTTP server's internal mode); default this module's."""
+    tools, call = tools or TOOLS, call or _call
     method, params = request.get("method"), request.get("params") or {}
     if method == "initialize":
-        return {"protocolVersion": params.get("protocolVersion", PROTOCOL),
+        asked = params.get("protocolVersion")
+        return {"protocolVersion": asked if asked in PROTOCOLS else PROTOCOL,
                 "capabilities": {"tools": {}, "resources": {}},
                 "serverInfo": {"name": "liborigin", "version": _version()},
-                "instructions": "Reads Origin project files (.opj). Start with project_summary or list_windows; "
-                                "the liborigin://docs resources describe the Python API."}
+                "instructions": instructions or INSTRUCTIONS}
     if method == "ping":
         return {}
     if method == "tools/list":
         return {"tools": [{"name": n, "description": d, "inputSchema": {"type": "object", "properties": p,
                                                                        "required": r}}
-                          for n, (_, d, p, r) in TOOLS.items()]}
+                          for n, (_, d, p, r) in tools.items()]}
     if method == "tools/call":
         name = params.get("name")
-        if name not in TOOLS:
+        if name not in tools:
             raise LookupError(f"unknown tool {name}")
         try:
-            result = TOOLS[name][0](**(params.get("arguments") or {}))
+            result = call(name, params.get("arguments") or {})
             return {"content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False, default=str)}]}
         except Exception as e:  # tool errors go back to the model, not as protocol errors
             return {"content": [{"type": "text", "text": f"{type(e).__name__}: {e}"}], "isError": True}
@@ -277,7 +304,31 @@ def handle(request):
     raise LookupError(f"method not found: {method}")
 
 
-def main():
+def reply(request, **options):
+    """The JSON-RPC reply to a request (None for a notification)."""
+    if not isinstance(request, dict) or "method" not in request:
+        return {"jsonrpc": "2.0", "id": request.get("id") if isinstance(request, dict) else None,
+                "error": {"code": -32600, "message": "not a JSON-RPC request"}}
+    if "id" not in request:  # notification
+        return None
+    try:
+        return {"jsonrpc": "2.0", "id": request["id"], "result": handle(request, **options)}
+    except LookupError as e:
+        return {"jsonrpc": "2.0", "id": request["id"], "error": {"code": -32601, "message": str(e)}}
+    except Exception as e:
+        return {"jsonrpc": "2.0", "id": request["id"], "error": {"code": -32603, "message": f"{type(e).__name__}: {e}"}}
+
+
+def main(argv=None):
+    import argparse
+    parser = argparse.ArgumentParser(prog="liborigin-mcp", description="The liborigin MCP server: over stdio, or "
+                                     "with --http over HTTP (local: 127.0.0.1; internal: see --config).")
+    parser.add_argument("--http", metavar="[HOST:]PORT", help="serve MCP over HTTP at /mcp (default host 127.0.0.1)")
+    parser.add_argument("--config", help="the HTTP server's configuration (JSON; see mcp_http.py)")
+    args = parser.parse_args(argv)
+    if args.http or args.config:
+        from .mcp_http import serve
+        return serve(args.http, args.config)
     out = sys.stdout
     sys.stdout = sys.stderr  # stray prints must not corrupt the protocol stream
     for line in sys.stdin:
@@ -285,22 +336,14 @@ def main():
         if not line:
             continue
         try:
-            request = json.loads(line)
+            answer = reply(json.loads(line))
         except json.JSONDecodeError as e:
-            reply = {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": str(e)}}
-        else:
-            if "id" not in request:  # notification
-                continue
-            try:
-                reply = {"jsonrpc": "2.0", "id": request["id"], "result": handle(request)}
-            except LookupError as e:
-                reply = {"jsonrpc": "2.0", "id": request["id"], "error": {"code": -32601, "message": str(e)}}
-            except Exception as e:
-                reply = {"jsonrpc": "2.0", "id": request["id"],
-                         "error": {"code": -32603, "message": f"{type(e).__name__}: {e}"}}
-        out.write(json.dumps(reply, ensure_ascii=False) + "\n")
+            answer = {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": str(e)}}
+        if answer is None:
+            continue
+        out.write(json.dumps(answer, ensure_ascii=False) + "\n")
         out.flush()
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
