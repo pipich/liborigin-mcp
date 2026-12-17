@@ -190,6 +190,8 @@ def axis(a, layer, file) -> m.Axis:
     sides = [m.AxisSide(hidden=bool(f.hidden), color=_palette(f.color), thickness=f.thickness,
                         major_ticks_type=f.majorTicksType, minor_ticks_type=f.minorTicksType,
                         show_labels=bool(t.showMajorLabels), labels_font_size=t.fontSize,
+                        labels_type=_name(ValueType, t.valueType), labels_data=t.dataName,
+                        labels_column=t.columnName, labels_rotation=t.rotation if 0 <= t.rotation < 360 else 0,
                         label=_axis_label(f.label, layer, file))
              for f, t in zip(a.formatAxis, a.tickAxis)]
     return m.Axis(min=a.min, max=a.max, step=a.step, scale=_name(GraphAxis.Scale, a.scale), major_ticks=a.majorTicks,

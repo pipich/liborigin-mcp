@@ -265,13 +265,16 @@ def _text_widget(text, box, layer, frame, auto_update=False):
             f"<AutoUpdate>{int(auto_update)}</AutoUpdate>\n", "<TeXOutput>0</TeXOutput>\n", "</Legend>\n"]
 
 
-def _legend_text(text, numbers):
+def _legend_text(text, numbers, error_bars=()):
     """Origin's legend text with its curve numbers (\\l(n), %(n)) changed to the QtiSAS curves' numbers; a line of a
-    curve that was not converted is left out."""
+    curve that was not converted is left out, and so is a bare symbol of error bars (`error_bars`: their Origin
+    numbers), which QtiSAS would draw as a line with no name."""
     out = []
     for line in text.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
         refs = [int(a or b) for a, b in _re.findall(r"\\l\((\d+)\)|%\((\d+)\)", line)]
         if refs and any(n not in numbers for n in refs):
+            continue
+        if refs and set(refs) <= set(error_bars) and not _re.sub(r"\\l\(\d+\)", "", line).strip():
             continue
         line = _re.sub(r"\\l\((\d+)\)", lambda m: f"\\l({numbers[int(m.group(1))]})", line)
         line = _re.sub(r"%\((\d+)\)", lambda m: f"%({numbers[int(m.group(1))]})", line)
@@ -307,6 +310,16 @@ def _curve_line(x_name, y_name, kind, curve, color, index, bar=(0, 1)):
         fields += [round(100 - 80 / count), round(-50 * (count - 1) + place * 100)]
     fields += [_BOTTOM, _LEFT, 0, -1, int(not curve.hidden)]
     return "curve\t" + "\t".join(str(f) for f in fields) + "\n"
+
+
+def _axis_type(side, sources):
+    """QtiSAS's AxisType of an axis: numbers (0), or the texts of a column (1;<table>_<column>) for Origin's tick
+    labels from a text column."""
+    if side.labels_type == "Text" and side.labels_column:
+        column = sources.column(side.labels_data, side.labels_column)
+        if column:
+            return f"1;{column}"
+    return "0"
 
 
 def _spectrogram(matrix, contour, z_range=None):
@@ -399,6 +412,9 @@ def _layer(layer, page, window_size, sources, stats, offset=(0, 0), need=None, b
             master = next((m for m in reversed(masters) if m[2] == of), None) or \
                 next((m for m in reversed(masters) if m[1] == of), masters[-1] if masters else None)
             if err and master and sources.has_data(err):
+                # an automatic color: its curve's (Origin draws the bars as their curve)
+                if c.line_color.kind == "automatic":
+                    color = master[3]
                 curves.append(f"ErrorBars\t{_ERROR_BARS[c.type]}\t{master[1]}\t{master[2]}\t{err}\t"
                               f"{max(1.0, c.line_width)}\t8\t{color}\t1\t1\t1\t{master[0]}\n")
                 numbers[k] = len(numbers) + 1
@@ -411,7 +427,7 @@ def _layer(layer, page, window_size, sources, stats, offset=(0, 0), need=None, b
             xcol = sources.column(c.x_data or c.data, c.x_column or sources.x_of(c.x_data or c.data, c.y_column))
             ycol = sources.column(c.data, c.y_column)
             if xcol and ycol and sources.has_data(xcol) and sources.has_data(ycol):
-                masters.append((len(numbers), xcol, ycol))
+                masters.append((len(numbers), xcol, ycol, color))
                 group = groups.get(side_by_side.get(c.type), [])
                 bar = (group.index(k - 1), len(group)) if k - 1 in group else (0, 1)
                 curves.append(_curve_line(xcol, ycol, kind, c, color, len(numbers), bar))
@@ -472,19 +488,24 @@ def _layer(layer, page, window_size, sources, stats, offset=(0, 0), need=None, b
             "AxesBaseline\t0\t0\t0\t0\t\n", f"CanvasFrame\t{int(border)}\t#000000\n",
             f"CanvasBackground\t{bg}\t{0 if depth else 255}\n"]
     out += spectrogram + curves + _scale_lines(layer, color_range)
-    out += ["LabelsFormat\t0\t6\t0\t6\t0\t6\t0\t6\n", "AxisType\t0\t0\t0\t0\t\n",
+    sides = {_LEFT: y.sides[0], _RIGHT: y.sides[1], _BOTTOM: x.sides[0], _TOP: x.sides[1]}
+    axis_types = [_axis_type(sides[a], sources) for a in (_LEFT, _RIGHT, _BOTTOM, _TOP)]
+    # QtiSAS turns labels clockwise, from -180 to 180 degrees; Origin counterclockwise
+    rotation = "\t".join(str(-((sides[a].labels_rotation + 180) % 360 - 180)) for a in (_BOTTOM, _TOP, _LEFT, _RIGHT))
+    out += ["LabelsFormat\t0\t6\t0\t6\t0\t6\t0\t6\n", "AxisType\t" + "\t".join(axis_types) + "\t\n",
             "MajorTicks\t" + "\t".join(map(str, major)) + "\n", "MinorTicks\t" + "\t".join(map(str, minor)) + "\n",
             "TicksLength\t5\t9\n",
             "DrawAxesBackbone\t1\t" + "\t".join(str(int(lined[a])) for a in (_LEFT, _RIGHT, _BOTTOM, _TOP)) + "\n",
             f"AxesLineWidth\t{axis_width}\n",
-            "LabelsRotation\t0\t0\t0\t0\n", "LabelsPrefix\t\t\t\t\n", "LabelsSuffix\t\t\t\t\n",
+            f"LabelsRotation\t{rotation}\n", "LabelsPrefix\t\t\t\t\n", "LabelsSuffix\t\t\t\t\n",
             "TickLabelsSpace\t4\t4\t4\t4\n", "ShowTicksPolicy\t0\t0\t0\t0\n",
             "EnabledTickLabels\t" + "\t".join(str(int(labels[a] or (a == _RIGHT and right_bar)))
                                              for a in (_LEFT, _RIGHT, _BOTTOM, _TOP)) + "\n"]
 
     legend = layer.legend
     if legend.markup.strip() and legend.shown and not back:
-        out += _text_widget(_legend_text(legend.markup, numbers), legend, layer, r, auto_update=False)
+        error_bars = {k for k, c in enumerate(layer.curves, 1) if c.type in _ERROR_BARS}
+        out += _text_widget(_legend_text(legend.markup, numbers, error_bars), legend, layer, r, auto_update=False)
         stats["legends"] += 1
     for box in layer.texts:
         text = _rich(box)

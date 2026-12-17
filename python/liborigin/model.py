@@ -166,6 +166,10 @@ class AxisSide:
     minor_ticks_type: int = 0
     show_labels: bool = True        # the numbers
     labels_font_size: int = 0
+    labels_type: str = "Numeric"    # the numbers' kind (liborigin ValueType): Text, Day, Month, ...
+    labels_data: str = ""           # Text: the data ('T_<table>') of the column with the labels
+    labels_column: str = ""
+    labels_rotation: int = 0        # degrees counterclockwise, 0 to 359 (other values liborigin reads: 0)
     label: Text = field(default_factory=Text)   # the title
 
 

@@ -214,3 +214,20 @@ def test_waterfall_depths():
     assert _waterfall_depths(graph("WATER3D", ["", "", "", "A", "B", "C"])) == [[0, 3], [1, 4], [2, 5]]
     assert _waterfall_depths(graph("glWater3D", ["", "", ""])) == [[0], [1], [2]]
     assert _waterfall_depths(graph("LINE", ["", ""])) is None and _waterfall_depths(graph("WATER3D", [""])) is None
+
+
+def test_legend_without_error_bar_symbols():
+    from liborigin.export.qti.graphs import _legend_text
+    text = "\\l(1) %(1)\r\n\\l(2) %(2)\r\n\\l(3)\r\n\\l(4) errors"
+    out = _legend_text(text, {1: 1, 2: 2, 3: 3, 4: 4}, error_bars={3, 4})
+    assert "\\l(1)%(1)" in out and "\\l(2)%(2)" in out and "\\l(3)" not in out and "\\l(4)errors" in out
+
+
+def test_text_axis():
+    from liborigin.export.qti.graphs import Sources, _axis_type
+    sources = Sources()
+    sources.tables[("T", "Endo")] = ("Endo", {"A": "A"})
+    from liborigin.model import AxisSide
+    side = AxisSide(labels_type="Text", labels_data="T_Endo", labels_column="A")
+    assert _axis_type(side, sources) == "1;Endo_A"
+    assert _axis_type(AxisSide(), sources) == "0"
