@@ -95,7 +95,37 @@ origin-convert a.opj b.opj -f qti -o dir/   # several projects into a folder
 opj2qti project.opj                         # the same as -f qti
 ```
 
-The format `xlsx` writes an Excel workbook (`pip install .[xlsx]`):
+| format | file | carries over | needs |
+|---|---|---|---|
+| `qti` | `.qti` | folders, worksheets, matrices, notes, Results Log, 2-D and 3-D graphs | — |
+| `xlsx` | `.xlsx` | worksheets, matrices, notes, Results Log, folders (as a contents sheet), 2-D graphs | XlsxWriter: `pip install .[xlsx]` |
+| `json` | `.json` | the whole project model, data included | — |
+
+### qti: QtiSAS projects
+
+The QtiPlot 0.9.8 text format, which QtiSAS saves and opens (QtiPlot opens it too). It carries over:
+
+- folders, worksheets and workbook sheets, with column designations, long names, units and comments (as the
+  column comment), and text, numeric, date and time columns;
+- matrices with their x / y coordinates, notes, and the Results Log as a note;
+- window labels, and hidden, minimized and maximized windows;
+- 2-D graphs: layers at their places; lines, symbols, line + symbols, columns, bars, areas, splines, steps and
+  pies, with their colours and line and symbol styles; error bars; a matrix's image or contour plot as a colour
+  map; axis ranges, scales, titles, ticks, grids and tick labels from a text column; the legend and text labels;
+  3-D waterfalls as QtiSAS waterfalls;
+- 3-D graphs: a matrix as a surface, X / Y / Z columns as points, bars or a surface (scattered XYZ data is gridded
+  into a hidden matrix `<graph>-grid`).
+
+Limits:
+
+- A QtiSAS 3-D plot draws one dataset: the first curve QtiSAS can draw; the others are skipped. QtiSAS has no 3-D
+  vectors, so a 3-D vector plot keeps only its points.
+- Left out: ternary graphs (QtiSAS has no ternary axes), function curves and function windows, boxes, 2-D vectors
+  and other curve types QtiSAS does not have, and graphs that plot a virtual matrix.
+- Column and matrix formulas are not converted (Origin's syntax is not QtiSAS's).
+- Window names follow QtiSAS's rule (letters, digits and `-`, unique); the report lists renamed windows.
+
+### xlsx: Excel workbooks
 
 - a **Contents** sheet: every window with its folder, kind, label and a link to its sheet; for a graph left out,
   the reason;
@@ -108,13 +138,37 @@ The format `xlsx` writes an Excel workbook (`pip install .[xlsx]`):
   lines, symbols, line + symbols, splines, columns, bars, areas (also stacked), pies and error bars, plus axis
   ranges, log scales, tick steps, ticks, grids, titles and the legend. Text labels become text boxes.
 
-Excel cannot draw the rest, so the converter leaves it out: 3-D graphs of XYZ data and surfaces, ternary graphs,
-contours, colour maps, vectors and boxes. Steps become straight lines, and a 3-D waterfall becomes overlaid 2-D
-lines. Hidden Origin windows become hidden sheets. Excel's limits (1,048,576 rows, 16,384 columns) cut larger
-data, and the report lists what was cut under `truncated`.
+Limits:
 
-The format `json` writes the project model (`liborigin.interpret.read`, `python/liborigin/model.py`): folders,
-worksheets and workbooks, matrices, graphs, notes, functions and the Results Log, as every writer reads them.
+- Excel cannot draw these, so they are left out: 3-D graphs of XYZ data and surfaces, ternary graphs, contours,
+  colour maps (images) of matrices, vectors, boxes and functions.
+- Approximated: steps become straight lines; a 3-D waterfall becomes its lines overlaid in one 2-D chart; columns,
+  bars and areas use the x values as categories (evenly spaced); an xy curve in a column or area chart becomes a
+  line over the same categories; Ln and Log2 axes use base 10 (the same shape, other ticks); reciprocal,
+  probability and logit scales are linear.
+- Text labels and the legend are plain text (no super- or subscripts, no Greek); a legend's symbols are Excel's.
+- Excel's limits (1,048,576 rows, 16,384 columns, 31 characters for a sheet name) cut larger data; the report lists
+  what was cut under `truncated`, and renamed sheets under `renamed`.
+- Hidden Origin windows become hidden sheets.
+
+### json: the project model
+
+The model every writer reads (`liborigin.interpret.read`, `python/liborigin/model.py`): folders, worksheets and
+workbooks, matrices, graphs, notes, functions and the Results Log, with the cell values (option `values=false`:
+their count only). It converts nothing, so it keeps what the other formats leave out (formulas, functions,
+ternary and 3-D graphs), as far as liborigin reads them.
+
+### Limits of every format
+
+Every writer gets the project from liborigin, so what liborigin does not read is missing in all of them:
+
+- liborigin reads `.opj` files of Origin 3.5 to 2022b. Origin 2018 and newer save `.opju` by default; those files
+  are not tested here. Origin (and the free Origin Viewer) can save a project as `.opj`.
+- Graphs are converted from what liborigin reads of them; some styling is not in it (themes, fonts other than the
+  size, gradient fills, plot details such as drop lines). The result is a close copy, not a pixel copy.
+- Not read: the vector columns of a 3-D vector plot (it reads the curve as X / Y / Z points), and, in many files,
+  the Z axis range of a 3-D graph (the writers then use the data's range).
+- A graph of a virtual matrix names no worksheet data, so no writer can plot it.
 
 From Python: `liborigin.convert("project.opj", "qti", "project.qti")`; `liborigin.formats()` lists the formats,
 their extensions, what each carries over and its options. A writer is a `liborigin.export.Writer` in the registry
