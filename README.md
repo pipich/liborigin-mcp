@@ -5,9 +5,9 @@ Read OriginLab project files (`.opj`) and convert them to other formats. The pac
 - **`liborigin`**: Python bindings (pybind11) for [liborigin](https://sourceforge.net/projects/liborigin/). It gives
   you spreadsheets, workbooks, matrices, graphs, notes, functions, the project tree and the Results Log.
 - **helpers**: Origin text markup to plain text or HTML, palette colours, and date and time values and formats.
-- **converters**: `origin-convert` / `liborigin.convert` write an Origin project in another format. The first is
+- **converters**: `origin-convert` / `liborigin.convert` write an Origin project in another format:
   [QtiSAS](https://www.qtisas.com) (`.qti`, also `opj2qti`): folders, worksheets, matrices, notes, 2-D and 3-D
-  graphs.
+  graphs; Excel (`.xlsx`): the data, notes and 2-D graphs as Excel charts; `json`: the project model.
 - **`liborigin-mcp`**: an MCP server, so AI assistants can read and convert Origin projects. Its tools are fixed,
   and it runs no code.
 
@@ -53,7 +53,8 @@ python -c "import liborigin; print(liborigin.formats())"
 origin-convert project.opj -o project.qti
 ```
 
-With `pip install .[test]` you also get pytest (see [Tests](#tests)). To install into another environment, for
+The Excel writer needs the package XlsxWriter (pure Python): `pip install .[xlsx]`. With `pip install .[test]`
+you get pytest and XlsxWriter (see [Tests](#tests)). To install into another environment, for
 example one only for the MCP server, run that environment's pip in the source folder:
 
 ```sh
@@ -89,9 +90,28 @@ The API reference for each topic (project, spreadsheet, matrix, graph, decoratio
 ```sh
 origin-convert project.opj -f qti           # writes project.qti
 origin-convert project.opj -o out.qti       # the format from the suffix
+origin-convert project.opj -o out.xlsx      # an Excel workbook
 origin-convert a.opj b.opj -f qti -o dir/   # several projects into a folder
 opj2qti project.opj                         # the same as -f qti
 ```
+
+The format `xlsx` writes an Excel workbook (`pip install .[xlsx]`):
+
+- a **Contents** sheet: every window with its folder, kind, label and a link to its sheet; for a graph left out,
+  the reason;
+- a sheet for each worksheet and workbook sheet: header rows (name with its designation, long name, units,
+  comments), then the values (numbers, text, Excel dates and times in the column's format). An Origin formula is
+  kept as a note on the column's name, not converted;
+- a sheet for each matrix sheet: its values, with the x of each column above and the y of each row to the left;
+- a sheet for each note, and for the Results Log;
+- a sheet for each 2-D graph, with one Excel chart per layer at the layer's place on the page. The charts cover
+  lines, symbols, line + symbols, splines, columns, bars, areas (also stacked), pies and error bars, plus axis
+  ranges, log scales, tick steps, ticks, grids, titles and the legend. Text labels become text boxes.
+
+Excel cannot draw the rest, so the converter leaves it out: 3-D graphs of XYZ data and surfaces, ternary graphs,
+contours, colour maps, vectors and boxes. Steps become straight lines, and a 3-D waterfall becomes overlaid 2-D
+lines. Hidden Origin windows become hidden sheets. Excel's limits (1,048,576 rows, 16,384 columns) cut larger
+data, and the report lists what was cut under `truncated`.
 
 The format `json` writes the project model (`liborigin.interpret.read`, `python/liborigin/model.py`): folders,
 worksheets and workbooks, matrices, graphs, notes, functions and the Results Log, as every writer reads them.
@@ -101,7 +121,7 @@ their extensions, what each carries over and its options. A writer is a `liborig
 (`python/liborigin/export/`); other packages add one through the entry-point group `liborigin.writers`.
 
 The command prints what it converted and what it skipped (for example, curves of empty columns), and names each graph
-it left out, with the reason (a ternary graph, a virtual matrix, curves QtiSAS cannot draw).
+it left out, with the reason (a ternary graph, a virtual matrix, curves the format cannot draw).
 
 ## MCP server
 

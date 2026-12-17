@@ -31,6 +31,29 @@
    },
    "tables": 2,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 2,
+   "curves": 2,
+   "dropped": [],
+   "folders": 2,
+   "format": "xlsx",
+   "graphs": 2,
+   "graphs3d": 0,
+   "legends": 2,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 2,
+   "texts": 0,
+   "truncated": []
   }
  },
  "labplot/2graphs.opj": {
@@ -65,6 +88,29 @@
    },
    "tables": 2,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 2,
+   "curves": 2,
+   "dropped": [],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 2,
+   "graphs3d": 0,
+   "legends": 2,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 2,
+   "texts": 0,
+   "truncated": []
   }
  },
  "labplot/Stack_lines_with_Y_offset.opj": {
@@ -99,6 +145,29 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 1,
+   "curves": 54,
+   "dropped": [],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "labplot/bar-column.opj": {
@@ -133,6 +202,29 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 2,
+   "curves": 2,
+   "dropped": [],
+   "folders": 1,
+   "format": "xlsx",
+   "graphs": 2,
+   "graphs3d": 0,
+   "legends": 2,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "labplot/histogram.opj": {
@@ -178,6 +270,40 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs",
+     "reason": "no curve Excel can draw (Histogram)",
+     "window": "Graph1"
+    },
+    {
+     "kind": "graphs",
+     "reason": "no curve Excel can draw (Histogram)",
+     "window": "Graph2"
+    }
+   ],
+   "folders": 1,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 2,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 2,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "labplot/origin8_test_tree_import.opj": {
@@ -212,6 +338,29 @@
    },
    "tables": 6,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 1,
+   "curves": 1,
+   "dropped": [],
+   "folders": 2,
+   "format": "xlsx",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 3,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 6,
+   "texts": 0,
+   "truncated": []
   }
  },
  "labplot/origin8_test_workbook.opj": {
@@ -246,6 +395,29 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [],
+   "folders": 1,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "labplot/single_layer_two_axes.opj": {
@@ -280,6 +452,29 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 1,
+   "curves": 1,
+   "dropped": [],
+   "folders": 1,
+   "format": "xlsx",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "labplot/single_layer_two_axes_without_lines.opj": {
@@ -314,6 +509,29 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 1,
+   "curves": 1,
+   "dropped": [],
+   "folders": 1,
+   "format": "xlsx",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "labplot/strings_testing.opj": {
@@ -348,6 +566,29 @@
    },
    "tables": 6,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 1,
+   "curves": 2,
+   "dropped": [],
+   "folders": 1,
+   "format": "xlsx",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 2,
+    "empty_sheets": 0,
+    "formulas": 1,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 6,
+   "texts": 0,
+   "truncated": []
   }
  },
  "labplot/two_layers_as_two_coordinate_systems.opj": {
@@ -382,6 +623,29 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 2,
+   "curves": 2,
+   "dropped": [],
+   "folders": 1,
+   "format": "xlsx",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "labplot/two_layers_as_two_coordinate_systems_with_legend.opj": {
@@ -416,6 +680,29 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 2,
+   "curves": 2,
+   "dropped": [],
+   "folders": 1,
+   "format": "xlsx",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "labplot/two_layers_as_two_plot_areas.opj": {
@@ -450,6 +737,29 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 2,
+   "curves": 2,
+   "dropped": [],
+   "folders": 1,
+   "format": "xlsx",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 2,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/GID405/GeoSurface.opj": {
@@ -484,6 +794,35 @@
    },
    "tables": 0,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Surface3D)",
+     "window": "Graph5"
+    }
+   ],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 0,
+   "skipped": {
+    "curves": 1,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 1
+   },
+   "tables": 0,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid005/pid579.opj": {
@@ -529,6 +868,40 @@
    },
    "tables": 4,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs",
+     "reason": "ternary graph: Excel has no ternary axes",
+     "window": "Graph3"
+    },
+    {
+     "kind": "graphs",
+     "reason": "ternary graph: Excel has no ternary axes",
+     "window": "Graph2"
+    }
+   ],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 6,
+    "empty_sheets": 0,
+    "formulas": 4,
+    "functions": 0,
+    "graphs": 2,
+    "graphs3d": 0
+   },
+   "tables": 4,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid135_openGL/gid135.opj": {
@@ -563,6 +936,40 @@
    },
    "tables": 0,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Mesh3D)",
+     "window": "Graph1"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Surface3D)",
+     "window": "Graph2"
+    }
+   ],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 2,
+   "skipped": {
+    "curves": 3,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 2
+   },
+   "tables": 0,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid147/gid147.opj": {
@@ -597,6 +1004,35 @@
    },
    "tables": 2,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Mesh3D)",
+     "window": "Graph2"
+    }
+   ],
+   "folders": 1,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 2,
+   "skipped": {
+    "curves": 1,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 1
+   },
+   "tables": 2,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid155/gid155.opj": {
@@ -637,6 +1073,35 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs",
+     "reason": "ternary graph: Excel has no ternary axes",
+     "window": "Graph2"
+    }
+   ],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 1,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 1,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid248/TernaryWithGradientFill_v1.opj": {
@@ -682,6 +1147,40 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs",
+     "reason": "ternary graph: Excel has no ternary axes",
+     "window": "Graph38"
+    },
+    {
+     "kind": "graphs",
+     "reason": "ternary graph: Excel has no ternary axes",
+     "window": "Graph3"
+    }
+   ],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 1,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 2,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid278/3D Scatter combined with Parametric Surfaces.opj": {
@@ -716,6 +1215,35 @@
    },
    "tables": 4,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Line3D, Surface3D)",
+     "window": "Graph1"
+    }
+   ],
+   "folders": 1,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 3,
+   "notes": 1,
+   "skipped": {
+    "curves": 4,
+    "empty_sheets": 0,
+    "formulas": 6,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 1
+   },
+   "tables": 4,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid279/3D Surface Plot from Virtual Matrix.opj": {
@@ -756,6 +1284,35 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Surface3D)",
+     "window": "Graph1"
+    }
+   ],
+   "folders": 1,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 2,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 1
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid280/3D Surface Plot from XYZ Data.opj": {
@@ -790,6 +1347,35 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Surface3D, Line3D)",
+     "window": "Graph1"
+    }
+   ],
+   "folders": 1,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 2,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 1
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid294/3DScatterWithXYZError.opj": {
@@ -824,6 +1410,35 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Line3D)",
+     "window": "Graph1M"
+    }
+   ],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 3,
+   "skipped": {
+    "curves": 1,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 1
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid296/Surface_With_Transparent_Plane.opj": {
@@ -858,6 +1473,35 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Surface3D)",
+     "window": "Graph8"
+    }
+   ],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 3,
+   "skipped": {
+    "curves": 2,
+    "empty_sheets": 0,
+    "formulas": 1,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 1
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid297/Multiple Surfaces in Same Layer.opj": {
@@ -892,6 +1536,35 @@
    },
    "tables": 0,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Surface3D)",
+     "window": "Graph1E"
+    }
+   ],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 1,
+   "skipped": {
+    "curves": 4,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 1
+   },
+   "tables": 0,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid298/3D Bar with Error.opj": {
@@ -926,6 +1599,35 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Mesh3D)",
+     "window": "Graph2E"
+    }
+   ],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 1,
+    "empty_sheets": 2,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 1
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid299/3D Scatter with Colormap.opj": {
@@ -960,6 +1662,35 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Line3D)",
+     "window": "Graph3A"
+    }
+   ],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 1,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 1
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid301/3DXYYWall.opj": {
@@ -994,6 +1725,29 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 1,
+   "curves": 9,
+   "dropped": [],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 3,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid302/3D_Scatter_with_Droplines.opj": {
@@ -1028,6 +1782,35 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Surface3D, Line3D)",
+     "window": "Graph1G"
+    }
+   ],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 1,
+   "skipped": {
+    "curves": 2,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 1
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid304/3D_Histogram.opj": {
@@ -1062,6 +1845,35 @@
    },
    "tables": 2,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Mesh3D)",
+     "window": "Graph1"
+    }
+   ],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 0,
+   "skipped": {
+    "curves": 1,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 1
+   },
+   "tables": 2,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid308/3D_Ternary .opj": {
@@ -1107,6 +1919,40 @@
    },
    "tables": 2,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "ternary graph: Excel has no ternary axes",
+     "window": "Graph2"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "ternary graph: Excel has no ternary axes",
+     "window": "Graph1"
+    }
+   ],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 3,
+    "empty_sheets": 1,
+    "formulas": 1,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 2
+   },
+   "tables": 2,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid336/3D Waterfall.opj": {
@@ -1141,6 +1987,29 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 2,
+   "curves": 8,
+   "dropped": [],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 2,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid341/3D Bar with Labels.opj": {
@@ -1175,6 +2044,35 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Surface3D, Mesh3D)",
+     "window": "Graph1GA"
+    }
+   ],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 1,
+   "skipped": {
+    "curves": 2,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 1
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid360/Ternary Contour + Data Point.opj": {
@@ -1215,6 +2113,35 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "ternary graph: Excel has no ternary axes",
+     "window": "Graph2"
+    }
+   ],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 2,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 1
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid372/3D_ternary_surface_w_annotation.opj": {
@@ -1275,6 +2202,55 @@
    },
    "tables": 2,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "ternary graph: Excel has no ternary axes",
+     "window": "Graph4"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "ternary graph: Excel has no ternary axes",
+     "window": "Graph5"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "ternary graph: Excel has no ternary axes",
+     "window": "Graph6"
+    },
+    {
+     "kind": "graphs",
+     "reason": "ternary graph: Excel has no ternary axes",
+     "window": "Graph8"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "ternary graph: Excel has no ternary axes",
+     "window": "Graph7"
+    }
+   ],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 7,
+    "empty_sheets": 0,
+    "formulas": 4,
+    "functions": 0,
+    "graphs": 1,
+    "graphs3d": 4
+   },
+   "tables": 2,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid375/3D scatter with projection and dropline.opj": {
@@ -1309,6 +2285,40 @@
    },
    "tables": 2,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Line3D)",
+     "window": "Graph2"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Line3D)",
+     "window": "Graph1"
+    }
+   ],
+   "folders": 1,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 3,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 2
+   },
+   "tables": 2,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid395/3D func plot wo plane.opj": {
@@ -1343,6 +2353,45 @@
    },
    "tables": 3,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Surface3D)",
+     "window": "Graph1"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Surface3D, Line3D)",
+     "window": "Graph3"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Surface3D)",
+     "window": "Graph2"
+    }
+   ],
+   "folders": 1,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 3,
+   "notes": 0,
+   "skipped": {
+    "curves": 5,
+    "empty_sheets": 0,
+    "formulas": 8,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 3
+   },
+   "tables": 3,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid420/gid420.opj": {
@@ -1377,6 +2426,35 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Line3D)",
+     "window": "Graph1"
+    }
+   ],
+   "folders": 1,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 1,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 1
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid47/3D Pie Chart of a Population Study.opj": {
@@ -1411,6 +2489,29 @@
    },
    "tables": 1,
    "texts": 1
+  },
+  "xlsx": {
+   "charts": 1,
+   "curves": 1,
+   "dropped": [],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 1,
+   "truncated": []
   }
  },
  "originlab/gid70/gid70.opj": {
@@ -1445,6 +2546,60 @@
    },
    "tables": 0,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Mesh3D)",
+     "window": "Surface"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Mesh3D)",
+     "window": "Overlay"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Mesh3D)",
+     "window": "Wireframe"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Mesh3D)",
+     "window": "Overlay250px"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Mesh3D)",
+     "window": "Overlay150px"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Mesh3D)",
+     "window": "WireSurface250px"
+    }
+   ],
+   "folders": 4,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 2,
+   "notes": 1,
+   "skipped": {
+    "curves": 9,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 6
+   },
+   "tables": 0,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/gid83/gid83.opj": {
@@ -1479,6 +2634,29 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 1,
+   "curves": 2,
+   "dropped": [],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 2,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/pid590_openGL/pid590_openGL.opj": {
@@ -1513,6 +2691,50 @@
    },
    "tables": 3,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 0,
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Surface3D)",
+     "window": "Graph1"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Mesh3D)",
+     "window": "Surface1"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Mesh3D)",
+     "window": "Surface2"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "3-D graph: Excel has no 3-D charts of XYZ data (Mesh3D)",
+     "window": "Surface4"
+    }
+   ],
+   "folders": 1,
+   "format": "xlsx",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 2,
+   "skipped": {
+    "curves": 5,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 4
+   },
+   "tables": 3,
+   "texts": 0,
+   "truncated": []
   }
  },
  "originlab/pid985/pid985_method1.opj": {
@@ -1547,6 +2769,29 @@
    },
    "tables": 3,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 1,
+   "curves": 12,
+   "dropped": [],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 11,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 3,
+   "texts": 5,
+   "truncated": []
   }
  },
  "originlab/pid985/pid985_method2.opj": {
@@ -1581,6 +2826,29 @@
    },
    "tables": 3,
    "texts": 5
+  },
+  "xlsx": {
+   "charts": 1,
+   "curves": 12,
+   "dropped": [],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 8,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 3,
+   "texts": 5,
+   "truncated": []
   }
  },
  "scidavis/Histo.opj": {
@@ -1621,6 +2889,35 @@
    },
    "tables": 30,
    "texts": 1
+  },
+  "xlsx": {
+   "charts": 3,
+   "curves": 14,
+   "dropped": [
+    {
+     "kind": "graphs",
+     "reason": "no curves",
+     "window": "Graph11"
+    }
+   ],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 3,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 1,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 10,
+    "formulas": 16,
+    "functions": 0,
+    "graphs": 1,
+    "graphs3d": 0
+   },
+   "tables": 30,
+   "texts": 1,
+   "truncated": []
   }
  },
  "scidavis/USstates.opj": {
@@ -1655,6 +2952,29 @@
    },
    "tables": 1,
    "texts": 0
+  },
+  "xlsx": {
+   "charts": 1,
+   "curves": 1,
+   "dropped": [],
+   "folders": 0,
+   "format": "xlsx",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0,
+   "truncated": []
   }
  }
 }

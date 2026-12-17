@@ -5,12 +5,12 @@ build-backend = "scikit_build_core.build"
 [project]
 name = "liborigin-mcp"
 version = "0.1.0"
-description = "Read OriginLab project files (.opj) from Python — liborigin's classes, helpers, a converter to QtiSAS projects and an MCP server"
+description = "Read OriginLab project files (.opj) from Python — liborigin's classes, helpers, converters to QtiSAS projects and Excel workbooks, and an MCP server"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE", "cpp/COPYING"]
-keywords = ["origin", "originlab", "opj", "liborigin", "qtisas", "qtiplot", "mcp"]
+keywords = ["origin", "originlab", "opj", "liborigin", "qtisas", "qtiplot", "excel", "xlsx", "mcp"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: C++",
@@ -22,7 +22,8 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-test = ["pytest>=7"]
+xlsx = ["XlsxWriter>=3"]
+test = ["pytest>=7", "XlsxWriter>=3"]
 
 [project.scripts]
 origin-convert = "liborigin.cli:main"
