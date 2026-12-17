@@ -15,15 +15,57 @@ liborigin is compiled into the extension, so you don't need any other library.
 
 ## Install
 
+The package is not on PyPI yet: build it from the source. You need Python 3.10 or newer, git and a C++17
+compiler. CMake 3.18 or newer is used if it is installed; otherwise pip downloads it for the build.
+
+**1. The compiler**
+
+| system | install |
+|---|---|
+| macOS | `xcode-select --install` (Command Line Tools) |
+| Debian, Ubuntu | `sudo apt install g++ python3-venv` |
+| Fedora, RHEL | `sudo dnf install gcc-c++ python3-devel` |
+| openSUSE | `sudo zypper install gcc-c++ python3-devel` |
+| Windows | [Build Tools for Visual Studio](https://visualstudio.microsoft.com/visual-cpp-build-tools/), workload "Desktop development with C++" |
+
+**2. The source and a virtual environment**
+
 ```sh
-pip install liborigin-mcp
+git clone https://iffgit.fz-juelich.de/mcp/liborigin-mcp.git
+cd liborigin-mcp
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 ```
 
-You need Python 3.10 or newer. To build from source you also need a C++17 compiler and CMake 3.18 or newer:
+`cpp/` (liborigin) is part of the repository, so you need no submodules and no other download.
+
+**3. Build and install**
 
 ```sh
 pip install .
 ```
+
+pip compiles liborigin and the bindings (about a minute) and installs the package with the commands
+`origin-convert`, `opj2qti` and `liborigin-mcp`. Check it with:
+
+```sh
+python -c "import liborigin; print(liborigin.formats())"
+origin-convert project.opj -o project.qti
+```
+
+With `pip install .[test]` you also get pytest (see [Tests](#tests)). To install into another environment, for
+example one only for the MCP server, run that environment's pip in the source folder:
+
+```sh
+python3 -m venv ~/.venvs/liborigin-mcp
+~/.venvs/liborigin-mcp/bin/pip install .
+claude mcp add liborigin -- ~/.venvs/liborigin-mcp/bin/liborigin-mcp
+```
+
+After a `git pull` (or a change of the code), run `pip install .` again: the package is installed as a copy, with
+the C++ part compiled into it.
+
+To build a wheel to install on other computers of the same system and Python version: `pip wheel . -w dist`.
 
 ## Python
 
