@@ -1,0 +1,284 @@
+"""liborigin-mcp: an MCP server (stdio, JSON-RPC 2.0) that reads Origin projects (.opj) with liborigin.
+
+Fixed, read-only tools: no code is executed. The docs in liborigin/docs are served as resources.
+Run it from an MCP client, e.g. Claude Code:  claude mcp add liborigin -- liborigin-mcp
+"""
+import json
+import math
+import os
+import sys
+from importlib import resources
+
+from . import OriginFile, ProjectNode, SpreadColumn, _long_name, text_to_plain
+from .qti import opj_to_qti
+
+PROTOCOL = "2024-11-05"
+_cache = {}  # path -> (mtime, OriginFile)
+
+
+def _open(path):
+    path = os.path.abspath(os.path.expanduser(path))
+    if not os.path.isfile(path):
+        raise ValueError(f"no such file: {path}")
+    mtime = os.path.getmtime(path)
+    hit = _cache.get(path)
+    if hit and hit[0] == mtime:
+        return hit[1]
+    f = OriginFile(path)
+    if not f.parse():
+        raise ValueError(f"liborigin could not parse {path}")
+    _cache[path] = (mtime, f)
+    return f
+
+
+def _windows(f, kind):
+    if kind == "table":
+        return [f.spread(i) for i in range(f.spreadCount())]
+    if kind == "workbook":
+        return [f.excel(i) for i in range(f.excelCount())]
+    if kind == "matrix":
+        return [f.matrix(i) for i in range(f.matrixCount())]
+    if kind == "graph":
+        return [f.graph(i) for i in range(f.graphCount())]
+    if kind == "note":
+        return [f.note(i) for i in range(f.noteCount())]
+    raise ValueError(f"unknown kind {kind!r}")
+
+
+def _find(f, kinds, name):
+    for kind in kinds:
+        for w in _windows(f, kind):
+            if w.name == name:
+                return kind, w
+    raise ValueError(f"no {'/'.join(kinds)} window named {name!r}")
+
+
+def _folders(f):
+    where, folders = {}, {}
+    for depth, node in f.projectTree():
+        if node.type == ProjectNode.Folder:
+            folders[depth] = node.name
+        else:
+            where[node.name] = "/".join(folders[d] for d in sorted(folders) if 0 < d < depth)
+    return where
+
+
+def _number(v):
+    if isinstance(v, float) and not math.isfinite(v):
+        return None
+    return v
+
+
+def _column(c):
+    return {"name": c.name, "long_name": _long_name(c.comment) or None, "type": c.type.name,
+            "rows": c.numRows}
+
+
+# ---- tools ----------------------------------------------------------------------------------------------------
+
+def project_summary(path):
+    f = _open(path)
+    return {"origin_version": f.version(), "tables": f.spreadCount(), "workbooks": f.excelCount(),
+            "matrices": f.matrixCount(), "graphs": f.graphCount(), "notes": f.noteCount(),
+            "functions": [{"name": fn.name, "formula": fn.formula, "begin": fn.begin, "end": fn.end,
+                           "points": fn.totalPoints} for fn in (f.function(i) for i in range(f.functionCount()))],
+            "results_log": bool(f.resultsLogString())}
+
+
+def list_windows(path, kind=None):
+    f = _open(path)
+    where = _folders(f)
+    out = []
+    for k in ([kind] if kind else ["table", "workbook", "matrix", "graph", "note"]):
+        for w in _windows(f, k):
+            item = {"kind": k, "name": w.name, "label": w.label or None, "folder": where.get(w.name, "")}
+            if k == "table":
+                item["columns"], item["rows"] = len(w.columns), w.maxRows
+            elif k == "workbook":
+                item["sheets"] = [{"name": s.name, "columns": len(s.columns), "rows": s.maxRows} for s in w.sheets]
+            elif k == "matrix":
+                item["sheets"] = [{"name": s.name, "rows": s.rowCount, "columns": s.columnCount} for s in w.sheets]
+            elif k == "graph":
+                item["layers"] = len(w.layers)
+                item["3d"] = any(layer.is3D() for layer in w.layers)
+            out.append(item)
+    return out
+
+
+def read_table(path, name, sheet=0, max_rows=100):
+    f = _open(path)
+    kind, w = _find(f, ["table", "workbook"], name)
+    if kind == "workbook":
+        if not 0 <= sheet < len(w.sheets):
+            raise ValueError(f"{name} has {len(w.sheets)} sheets")
+        w = w.sheets[sheet]
+    columns = []
+    for c in w.columns:
+        item = _column(c)
+        values = c.values()
+        item["values"] = [_number(v) for v in values[:max_rows]]
+        item["truncated"] = len(values) > max_rows
+        columns.append(item)
+    return {"name": name, "sheet": sheet, "columns": columns}
+
+
+def read_matrix(path, name, sheet=0, corner=5):
+    f = _open(path)
+    _, m = _find(f, ["matrix"], name)
+    if not 0 <= sheet < len(m.sheets):
+        raise ValueError(f"{name} has {len(m.sheets)} sheets")
+    s = m.sheets[sheet]
+    data = [v for v in s.data if math.isfinite(v)]
+    rows, cols = s.rowCount, s.columnCount
+    return {"name": name, "sheet": s.name, "rows": rows, "columns": cols, "coordinates": list(s.coordinates),
+            "min": min(data) if data else None, "max": max(data) if data else None,
+            "mean": sum(data) / len(data) if data else None,
+            "corner": [[_number(s.data[r * cols + c]) for c in range(min(cols, corner))]
+                       for r in range(min(rows, corner))]}
+
+
+def _axis(a):
+    return {"min": a.min, "max": a.max, "scale": a.scale}
+
+
+def graph_info(path, name):
+    f = _open(path)
+    _, g = _find(f, ["graph"], name)
+    layers = []
+    for layer in g.layers:
+        curves = [{"type": c.type, "data": c.dataName, "x": c.xColumnName, "y": c.yColumnName,
+                   "z": c.zColumnName or None, "hidden": c.hidden} for c in layer.curves]
+        layers.append({"3d": layer.is3D(), "x_axis": _axis(layer.xAxis), "y_axis": _axis(layer.yAxis),
+                       "curves": curves, "legend": text_to_plain(layer.legend.text, layer, f) or None,
+                       "texts": [text_to_plain(t.text, layer, f) for t in layer.texts]})
+    return {"name": g.name, "label": g.label or None, "width": g.width, "height": g.height, "layers": layers}
+
+
+def read_note(path, name):
+    f = _open(path)
+    if name in ("ResultsLog", "Results Log"):
+        return {"name": "ResultsLog", "text": f.resultsLogString()}
+    _, n = _find(f, ["note"], name)
+    return {"name": n.name, "text": n.text}
+
+
+def convert_to_qti(path, target=None):
+    path = os.path.abspath(os.path.expanduser(path))
+    if target:
+        target = os.path.abspath(os.path.expanduser(target))
+    return opj_to_qti(path, target)
+
+
+_S, _I, _B = {"type": "string"}, {"type": "integer"}, {"type": "boolean"}
+_PATH = {"type": "string", "description": "path of the .opj file"}
+TOOLS = {
+    "project_summary": (project_summary, "Origin version, window counts, functions and whether a Results Log "
+                        "exists.", {"path": _PATH}, ["path"]),
+    "list_windows": (list_windows, "Windows of the project with their folder; kind = table, workbook, matrix, "
+                     "graph or note (all when omitted).", {"path": _PATH, "kind": _S}, ["path"]),
+    "read_table": (read_table, "Columns (name, long name, type X/Y/error, values) of a table or a workbook sheet.",
+                   {"path": _PATH, "name": _S, "sheet": _I, "max_rows": _I}, ["path", "name"]),
+    "read_matrix": (read_matrix, "Dimensions, coordinates, min/max/mean and the top-left corner of a matrix sheet.",
+                    {"path": _PATH, "name": _S, "sheet": _I, "corner": _I}, ["path", "name"]),
+    "graph_info": (graph_info, "Layers of a graph: axis ranges and scales, plotted columns, legend and labels.",
+                   {"path": _PATH, "name": _S}, ["path", "name"]),
+    "read_note": (read_note, "Text of a note window; name ResultsLog gives the Results Log.",
+                  {"path": _PATH, "name": _S}, ["path", "name"]),
+    "convert_to_qti": (convert_to_qti, "Convert the project into a QtiSAS project (.qti); target defaults to the "
+                       ".opj path with .qti. Returns what was converted and skipped.",
+                       {"path": _PATH, "target": _S}, ["path"]),
+}
+
+
+# ---- resources ------------------------------------------------------------------------------------------------
+
+def _docs():
+    return resources.files(__package__).joinpath("docs")
+
+
+def _resource_list():
+    index = json.loads(_docs().joinpath("index.json").read_text(encoding="utf-8"))
+    out = []
+    for entry in index:
+        for key, mime in (("markdown", "text/markdown"), ("stub", "text/x-python")):
+            if entry.get(key):
+                out.append({"uri": f"liborigin://docs/{entry[key]}", "name": entry[key],
+                            "description": entry["name"] + ": " + entry["description"], "mimeType": mime})
+    return out
+
+
+def _resource_read(uri):
+    for item in _resource_list():
+        if item["uri"] == uri:
+            text = _docs().joinpath(item["name"]).read_text(encoding="utf-8")
+            return {"contents": [{"uri": uri, "mimeType": item["mimeType"], "text": text}]}
+    raise ValueError(f"unknown resource {uri}")
+
+
+# ---- JSON-RPC -------------------------------------------------------------------------------------------------
+
+def _version():
+    try:
+        from importlib.metadata import version
+        return version("liborigin-mcp")
+    except Exception:
+        return "0"
+
+
+def handle(request):
+    method, params = request.get("method"), request.get("params") or {}
+    if method == "initialize":
+        return {"protocolVersion": params.get("protocolVersion", PROTOCOL),
+                "capabilities": {"tools": {}, "resources": {}},
+                "serverInfo": {"name": "liborigin", "version": _version()},
+                "instructions": "Reads Origin project files (.opj). Start with project_summary or list_windows; "
+                                "the liborigin://docs resources describe the Python API."}
+    if method == "ping":
+        return {}
+    if method == "tools/list":
+        return {"tools": [{"name": n, "description": d, "inputSchema": {"type": "object", "properties": p,
+                                                                       "required": r}}
+                          for n, (_, d, p, r) in TOOLS.items()]}
+    if method == "tools/call":
+        name = params.get("name")
+        if name not in TOOLS:
+            raise LookupError(f"unknown tool {name}")
+        try:
+            result = TOOLS[name][0](**(params.get("arguments") or {}))
+            return {"content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False, default=str)}]}
+        except Exception as e:  # tool errors go back to the model, not as protocol errors
+            return {"content": [{"type": "text", "text": f"{type(e).__name__}: {e}"}], "isError": True}
+    if method == "resources/list":
+        return {"resources": _resource_list()}
+    if method == "resources/read":
+        return _resource_read(params.get("uri"))
+    raise LookupError(f"method not found: {method}")
+
+
+def main():
+    out = sys.stdout
+    sys.stdout = sys.stderr  # stray prints must not corrupt the protocol stream
+    for line in sys.stdin:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            request = json.loads(line)
+        except json.JSONDecodeError as e:
+            reply = {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": str(e)}}
+        else:
+            if "id" not in request:  # notification
+                continue
+            try:
+                reply = {"jsonrpc": "2.0", "id": request["id"], "result": handle(request)}
+            except LookupError as e:
+                reply = {"jsonrpc": "2.0", "id": request["id"], "error": {"code": -32601, "message": str(e)}}
+            except Exception as e:
+                reply = {"jsonrpc": "2.0", "id": request["id"],
+                         "error": {"code": -32603, "message": f"{type(e).__name__}: {e}"}}
+        out.write(json.dumps(reply, ensure_ascii=False) + "\n")
+        out.flush()
+
+
+if __name__ == "__main__":
+    main()

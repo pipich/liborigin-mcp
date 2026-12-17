@@ -1,0 +1,44 @@
+[
+ {
+  "name": "project",
+  "description": "opening an Origin project file, the counts of its windows, its project tree (folders) and window properties",
+  "markdown": "project-python-api.md",
+  "stub": "project-python-api.pyi"
+ },
+ {
+  "name": "spreadsheet",
+  "description": "spreadsheets and workbooks (Excel windows), their columns, column types (X, Y, error) and cell values",
+  "markdown": "spreadsheet-python-api.md",
+  "stub": "spreadsheet-python-api.pyi"
+ },
+ {
+  "name": "matrix",
+  "description": "matrix windows: their sheets, dimensions, cell values, coordinates and color maps",
+  "markdown": "matrix-python-api.md",
+  "stub": "matrix-python-api.pyi"
+ },
+ {
+  "name": "graph",
+  "description": "graph windows, their layers, curves (which columns are plotted, plot type, line and symbol style) and axes (ranges, scales, ticks, grids)",
+  "markdown": "graph-python-api.md",
+  "stub": "graph-python-api.pyi"
+ },
+ {
+  "name": "decorations",
+  "description": "what is drawn on a graph layer besides curves: text labels, lines and arrows, rectangles and circles, bitmaps, color scales, and the 3D, pie, vector and box-plot properties of curves",
+  "markdown": "decorations-python-api.md",
+  "stub": "decorations-python-api.pyi"
+ },
+ {
+  "name": "notes",
+  "description": "note windows (their text) and functions defined in the project (formula, range, points)",
+  "markdown": "notes-python-api.md",
+  "stub": "notes-python-api.pyi"
+ },
+ {
+  "name": "qtisas",
+  "description": "converting an Origin project into a QtiSAS project file (.qti): folders, worksheets, matrices, notes, graphs, 3-D graphs",
+  "markdown": "qtisas-python-api.md",
+  "stub": "qtisas-python-api.pyi"
+ }
+]
