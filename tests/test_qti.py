@@ -51,16 +51,17 @@ def test_function_matrix_size_and_domain():
     """A function matrix holds more values than its size says (8 x 8 for 100 x 100) and default coordinates: a square
     of the values over the x / y range of the 3-D graph that plots it."""
     from types import SimpleNamespace
+    from liborigin.interpret import matrix_sheet
+    from liborigin.model import Window
     from liborigin.export.qti.project import _matrix
     from liborigin.export.qti.graphs import Sources
-    sheet = SimpleNamespace(rowCount=8, columnCount=8, data=[float(i) for i in range(100)],
-                            coordinates=[10.0, 10.0, 1.0, 1.0], numericDisplayType=SimpleNamespace(name="Decimal"),
-                            decimalPlaces=6, width=8, view=SimpleNamespace(name="DataView"))
-    window = SimpleNamespace(frameRect=SimpleNamespace(isValid=lambda: False), state=SimpleNamespace(name="Normal"),
-                             hidden=False, label="", title=SimpleNamespace(name="Name"))
+    origin = SimpleNamespace(name="Sheet1", rowCount=8, columnCount=8, data=[float(i) for i in range(100)],
+                             coordinates=[10.0, 10.0, 1.0, 1.0], numericDisplayType=SimpleNamespace(name="Decimal"),
+                             decimalPlaces=6, width=8, view=SimpleNamespace(name="DataView"), command="")
+    sheet = matrix_sheet("FUNC1", origin, 0, ((-2.0, 2.0), (-3.0, 3.0)))
+    assert (sheet.rows, sheet.columns, sheet.x, sheet.y) == (10, 10, (-2.0, 2.0), (-3.0, 3.0))
     sources = Sources()
-    sources.domains[("FUNC1", 0)] = ((-2.0, 2.0), (-3.0, 3.0))
-    block = _matrix("FUNC1", window, sheet, 0, "date", sources, ("FUNC1", 0))
+    block = _matrix("FUNC1", Window("FUNC1"), sheet, False, "date", sources, ("FUNC1", 0))
     assert sources.ranges["FUNC1"][:2] == ((-2.0, 2.0), (-3.0, 3.0))
     assert "FUNC1\t10\t10\tdate\n" in block and "Coordinates\t-2.0\t2.0\t-3.0\t3.0\n" in block
 
@@ -68,25 +69,17 @@ def test_function_matrix_size_and_domain():
 def test_category_positions_for_3d():
     """Text a 3-D graph plots as x or y (Origin's 3-D bars of categories) gets a column of positions 1, 2, ... in the
     order the categories come, and the step 1 for the width of bars; other text columns get none."""
-    from types import SimpleNamespace
-    from liborigin import SpreadColumn, ValueType
+    from liborigin.model import Column, Sheet, Window
     from liborigin.export.qti.project import _table
     from liborigin.export.qti.graphs import Sources
-
-    def column(name, kind, values, value_type):
-        return SimpleNamespace(name=name, type=kind, values=lambda: values, valueType=value_type, width=8,
-                               comment="")
-    C = SpreadColumn.ColumnType
-    sheet = SimpleNamespace(columns=[
-        column("A", C.X, ["1987", "1987", "1997"], ValueType.Text),
-        column("B", C.Y, ["Winter", "Spring", "Winter"], ValueType.Text),
-        column("C", C.Z, [5.0, 15.0, 6.0], ValueType.Numeric),
-        column("N", C.NONE, ["x", "y", "z"], ValueType.Text)])
-    window = SimpleNamespace(frameRect=SimpleNamespace(isValid=lambda: False), state=SimpleNamespace(name="Normal"),
-                             hidden=False, label="", title=SimpleNamespace(name="Name"))
+    sheet = Sheet("Book1", 0, [
+        Column("A", role="X", kind="text", values=["1987", "1987", "1997"]),
+        Column("B", role="Y", kind="text", values=["Winter", "Spring", "Winter"]),
+        Column("C", role="Z", kind="numeric", values=[5.0, 15.0, 6.0]),
+        Column("N", role="NONE", kind="text", values=["x", "y", "z"])])
     sources = Sources()
     sources.categories |= {(("T", "Book1"), "A"), (("T", "Book1"), "B")}
-    block = _table("Book1", window, sheet, "date", sources, ("T", "Book1"))
+    block = _table("Book1", Window("Book1"), sheet, "date", sources, ("T", "Book1"))
     assert "header\tA[X]\tA-pos[X]\tB[Y]\tB-pos[Y]\tC[Z]\tN\n" in block
     assert "0\t1987\t1\tWinter\t1\t5.0\tx\n" in block and "2\t1997\t2\tWinter\t1\t6.0\tz\n" in block
     assert sources.position("T_Book1", "A") == "Book1_A-pos" and sources.position("T_Book1", "N") is None
@@ -96,17 +89,13 @@ def test_category_positions_for_3d():
 def test_mask_matrix_recorded():
     """A matrix of at most two values (a 0 / 1 map) is recorded as a mask: a 3-D graph that draws worksheet data over
     it plots the data, not the flattened map; other matrices are not masks."""
-    from types import SimpleNamespace
+    from liborigin.model import MatrixSheet, Window
     from liborigin.export.qti.project import _matrix
     from liborigin.export.qti.graphs import Sources
-    window = SimpleNamespace(frameRect=SimpleNamespace(isValid=lambda: False), state=SimpleNamespace(name="Normal"),
-                             hidden=False, label="", title=SimpleNamespace(name="Name"))
     sources = Sources()
     for name, data in (("Map", [0.0, 1.0, 1.0, 0.0]), ("Surface", [0.0, 1.0, 2.0, 3.0])):
-        sheet = SimpleNamespace(rowCount=2, columnCount=2, data=data, coordinates=[2.0, 2.0, 1.0, 1.0],
-                                numericDisplayType=SimpleNamespace(name="Decimal"), decimalPlaces=6, width=8,
-                                view=SimpleNamespace(name="DataView"))
-        _matrix(name, window, sheet, 0, "date", sources, (name, 0))
+        sheet = MatrixSheet(name, 0, 2, 2, values=data, x=(1.0, 2.0), y=(1.0, 2.0))
+        _matrix(name, Window(name), sheet, False, "date", sources, (name, 0))
     assert sources.masks == {"Map"}
 
 

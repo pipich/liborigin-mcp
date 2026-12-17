@@ -152,7 +152,6 @@ class Sources:
         self.tables = {}     # ("T", window) or ("E", book, sheet index) → (table name, {Origin column: label})
         self.matrices = {}   # (matrix, sheet index) → matrix name
         self.ranges = {}     # a column's QtiSAS name or a matrix name → (min, max) of its values; a matrix: x, y, z
-        self.domains = {}    # (matrix, sheet index) → the x / y axis ranges of the first 3-D layer plotting it
         self.categories = set()  # (table key, Origin column) of the columns a 3-D graph plots as x or y
         self.positions = {}  # (table name, Origin column) → the label of the column of its categories' positions
         self.steps = {}      # a 3-D x / y column's QtiSAS name → its mean step; a matrix name → (x step, y step)
@@ -223,13 +222,6 @@ class Sources:
         found = self.table(data_name)
         label = found and self.positions.get((found[0], column))
         return f"{found[0]}_{label}" if label else None
-
-    def add_domains(self, layer):
-        for curve in layer.curves:
-            kind, name, index = self._split(curve.dataName)
-            if kind == "M_":
-                self.domains.setdefault((name, index), ((layer.xAxis.min, layer.xAxis.max),
-                                                        (layer.yAxis.min, layer.yAxis.max)))
 
     def matrix(self, data_name):
         kind, name, index = self._split(data_name)
@@ -744,7 +736,8 @@ def _limits(axis, values):
 def _gridded_matrix(file, curve, graph_name, date, sources):
     """(a hidden .qti <matrix> block, its name) of a surface of XYZ worksheet columns, gridded (_grid_xyz); None when
     they cannot be."""
-    from types import SimpleNamespace
+    from ...interpret import one_line
+    from ...model import MatrixSheet, Window
     from .project import _matrix  # project imports this module
     columns = [_sheet_values(file, curve.xDataName or curve.dataName, curve.xColumnName),
                _sheet_values(file, curve.dataName, curve.yColumnName),
@@ -758,13 +751,11 @@ def _gridded_matrix(file, curve, graph_name, date, sources):
     while name.lower() in taken:
         n += 1
         name = f"{graph_name}-grid{n}"
-    sheet = SimpleNamespace(rowCount=rows, columnCount=cols, data=data, coordinates=[y2, x2, y1, x1],
-                            numericDisplayType=SimpleNamespace(name="Decimal"), decimalPlaces=6, width=8,
-                            view=SimpleNamespace(name="DataView"))
+    sheet = MatrixSheet(name=name, index=0, rows=rows, columns=cols, x=(x1, x2), y=(y1, y2),
+                        values=[v if _math.isfinite(v) else None for v in data])
     label = f"{curve.zColumnName} of {curve.dataName[2:]}, gridded for {graph_name}"
-    window = SimpleNamespace(frameRect=SimpleNamespace(isValid=lambda: False), state=SimpleNamespace(name="Normal"),
-                             hidden=True, label=label, title=SimpleNamespace(value=2))
-    block = _matrix(name, window, sheet, 0, date, sources, ("grid", name))
+    window = Window(name=name, label=one_line(text_to_plain(label)), title="Both", hidden=True)
+    block = _matrix(name, window, sheet, False, date, sources, ("grid", name))
     return (block, name) if block else None
 
 
