@@ -7,7 +7,8 @@ Read OriginLab project files (`.opj`) and convert them to other formats. The pac
 - **helpers**: Origin text markup to plain text or HTML, palette colours, and date and time values and formats.
 - **converters**: `origin-convert` / `liborigin.convert` write an Origin project in another format:
   [QtiSAS](https://www.qtisas.com) (`.qti`, also `opj2qti`): folders, worksheets, matrices, notes, 2-D and 3-D
-  graphs; Excel (`.xlsx`): the data, notes and 2-D graphs as Excel charts; `json`: the project model.
+  graphs; Excel (`.xlsx`): the data, notes and 2-D graphs as Excel charts; Jupyter (`.ipynb`): the data and
+  every graph as matplotlib code; `json`: the project model.
 - **`liborigin-mcp`**: an MCP server, so AI assistants can read and convert Origin projects. Its tools are fixed,
   and it runs no code.
 
@@ -53,8 +54,9 @@ python -c "import liborigin; print(liborigin.formats())"
 origin-convert project.opj -o project.qti
 ```
 
-The Excel writer needs the package XlsxWriter (pure Python): `pip install .[xlsx]`. With `pip install .[test]`
-you get pytest and XlsxWriter (see [Tests](#tests)). To install into another environment, for
+The Excel writer needs the package XlsxWriter (pure Python): `pip install .[xlsx]`. The Jupyter writer needs
+nothing; running its notebooks needs numpy, pandas and matplotlib. With `pip install .[test]` you get pytest,
+XlsxWriter, pandas and matplotlib (see [Tests](#tests)). To install into another environment, for
 example one only for the MCP server, run that environment's pip in the source folder:
 
 ```sh
@@ -91,6 +93,7 @@ The API reference for each topic (project, spreadsheet, matrix, graph, decoratio
 origin-convert project.opj -f qti           # writes project.qti
 origin-convert project.opj -o out.qti       # the format from the suffix
 origin-convert project.opj -o out.xlsx      # an Excel workbook
+origin-convert project.opj -o out.ipynb     # a Jupyter notebook
 origin-convert a.opj b.opj -f qti -o dir/   # several projects into a folder
 opj2qti project.opj                         # the same as -f qti
 ```
@@ -99,6 +102,7 @@ opj2qti project.opj                         # the same as -f qti
 |---|---|---|---|
 | `qti` | `.qti` | folders, worksheets, matrices, notes, Results Log, 2-D and 3-D graphs | — |
 | `xlsx` | `.xlsx` | worksheets, matrices, notes, Results Log, folders (as a contents sheet), 2-D graphs | XlsxWriter: `pip install .[xlsx]` |
+| `jupyter` | `.ipynb` | worksheets, matrices, notes, Results Log, folders (as a contents table), 2-D and 3-D graphs | running it: numpy, pandas, matplotlib |
 | `json` | `.json` | the whole project model, data included | — |
 
 ### qti: QtiSAS projects
@@ -150,6 +154,37 @@ Limits:
 - Excel's limits (1,048,576 rows, 16,384 columns, 31 characters for a sheet name) cut larger data; the report lists
   what was cut under `truncated`, and renamed sheets under `renamed`.
 - Hidden Origin windows become hidden sheets.
+
+### jupyter: Jupyter notebooks
+
+One `.ipynb` file. The project's data is in it (compressed: JSON, zlib, base64), in a cell of its own, hidden in
+JupyterLab. The cells, in the order of Origin's project explorer:
+
+- the project's contents (folders, windows, labels);
+- the data, and helpers that read it: `table(name)` gives a sheet as a pandas DataFrame (long names, units and
+  comments in `.attrs`), `show(name)` the same with Origin's header, `col(name, column)` a column as a numpy array
+  (dates as `datetime64`), `matrix(name)` a matrix sheet as `(z, x, y)`. A sheet of a workbook with several is
+  named `[Book]Sheet`;
+- a cell for each worksheet, workbook sheet and matrix sheet that shows it; Origin's column formulas listed;
+- notes and the Results Log as text;
+- for each graph, matplotlib code that draws it, plain and editable. 2-D layers are axes at their places on the
+  page: lines (with gaps at missing values), symbols, steps, columns, bars (side by side or stacked), areas
+  (stacked too), histograms, pies, error bars, a matrix's image or contour, contours of XYZ columns; axis ranges,
+  log, reciprocal and logit scales, tick steps and directions, grids, titles, the legend at its place and the text
+  labels, with super- and subscripts. 3-D graphs are 3-D axes: points and lines of XYZ columns (in their colour,
+  or coloured by z), a matrix as a surface, wireframe or bars, a surface of XYZ columns, and waterfalls with
+  their depth.
+
+Limits:
+
+- Left out: ternary graphs, function curves and windows, boxes and vectors (2-D and 3-D), graphs of a virtual
+  matrix.
+- Approximated: splines are drawn as straight lines; probability axes are linear; Origin's colour maps are
+  matplotlib's `jet`; fonts are matplotlib's.
+- References in text labels that liborigin does not resolve (`%(...)`, `$(...)`) are left out.
+- matplotlib 3.10 or newer cuts 3-D data at the axes' limits, as Origin does; older versions draw it beyond them.
+- The data in the notebook makes it about as large as the project's values compressed; a project with very large
+  tables makes a large notebook.
 
 ### json: the project model
 

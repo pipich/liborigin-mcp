@@ -11,6 +11,27 @@
    "notes": 0,
    "tables": 2
   },
+  "jupyter": {
+   "curves": 2,
+   "dropped": [],
+   "folders": 2,
+   "format": "jupyter",
+   "graphs": 2,
+   "graphs3d": 0,
+   "legends": 2,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 2,
+   "texts": 0
+  },
   "qti": {
    "curves": 2,
    "dropped": [],
@@ -67,6 +88,27 @@
    "matrices": 0,
    "notes": 0,
    "tables": 2
+  },
+  "jupyter": {
+   "curves": 2,
+   "dropped": [],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 2,
+   "graphs3d": 0,
+   "legends": 2,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 2,
+   "texts": 0
   },
   "qti": {
    "curves": 2,
@@ -125,6 +167,27 @@
    "notes": 0,
    "tables": 1
   },
+  "jupyter": {
+   "curves": 54,
+   "dropped": [],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  },
   "qti": {
    "curves": 54,
    "dropped": [],
@@ -182,6 +245,27 @@
    "notes": 0,
    "tables": 1
   },
+  "jupyter": {
+   "curves": 2,
+   "dropped": [],
+   "folders": 1,
+   "format": "jupyter",
+   "graphs": 2,
+   "graphs3d": 0,
+   "legends": 2,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  },
   "qti": {
    "curves": 2,
    "dropped": [],
@@ -238,6 +322,27 @@
    "matrices": 0,
    "notes": 0,
    "tables": 1
+  },
+  "jupyter": {
+   "curves": 2,
+   "dropped": [],
+   "folders": 1,
+   "format": "jupyter",
+   "graphs": 2,
+   "graphs3d": 0,
+   "legends": 2,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
   },
   "qti": {
    "curves": 0,
@@ -318,6 +423,27 @@
    "notes": 0,
    "tables": 6
   },
+  "jupyter": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 2,
+   "format": "jupyter",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 3,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 6,
+   "texts": 0
+  },
   "qti": {
    "curves": 1,
    "dropped": [],
@@ -374,6 +500,27 @@
    "matrices": 0,
    "notes": 0,
    "tables": 1
+  },
+  "jupyter": {
+   "curves": 0,
+   "dropped": [],
+   "folders": 1,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
   },
   "qti": {
    "curves": 0,
@@ -432,6 +579,27 @@
    "notes": 0,
    "tables": 1
   },
+  "jupyter": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 1,
+   "format": "jupyter",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  },
   "qti": {
    "curves": 1,
    "dropped": [],
@@ -488,6 +656,27 @@
    "matrices": 0,
    "notes": 0,
    "tables": 1
+  },
+  "jupyter": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 1,
+   "format": "jupyter",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
   },
   "qti": {
    "curves": 1,
@@ -546,6 +735,27 @@
    "notes": 0,
    "tables": 6
   },
+  "jupyter": {
+   "curves": 2,
+   "dropped": [],
+   "folders": 1,
+   "format": "jupyter",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 2,
+    "empty_sheets": 0,
+    "formulas": 1,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 6,
+   "texts": 0
+  },
   "qti": {
    "curves": 2,
    "dropped": [],
@@ -602,6 +812,27 @@
    "matrices": 0,
    "notes": 0,
    "tables": 1
+  },
+  "jupyter": {
+   "curves": 2,
+   "dropped": [],
+   "folders": 1,
+   "format": "jupyter",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
   },
   "qti": {
    "curves": 2,
@@ -660,6 +891,27 @@
    "notes": 0,
    "tables": 1
   },
+  "jupyter": {
+   "curves": 2,
+   "dropped": [],
+   "folders": 1,
+   "format": "jupyter",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  },
   "qti": {
    "curves": 2,
    "dropped": [],
@@ -717,6 +969,27 @@
    "notes": 0,
    "tables": 1
   },
+  "jupyter": {
+   "curves": 2,
+   "dropped": [],
+   "folders": 1,
+   "format": "jupyter",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 2,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  },
   "qti": {
    "curves": 2,
    "dropped": [],
@@ -773,6 +1046,27 @@
    "matrices": 1,
    "notes": 0,
    "tables": 0
+  },
+  "jupyter": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 0,
+   "texts": 0
   },
   "qti": {
    "curves": 1,
@@ -836,6 +1130,38 @@
    "matrices": 0,
    "notes": 1,
    "tables": 4
+  },
+  "jupyter": {
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs",
+     "reason": "ternary graph: not drawn",
+     "window": "Graph3"
+    },
+    {
+     "kind": "graphs",
+     "reason": "ternary graph: not drawn",
+     "window": "Graph2"
+    }
+   ],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 6,
+    "empty_sheets": 0,
+    "formulas": 4,
+    "functions": 0,
+    "graphs": 2,
+    "graphs3d": 0
+   },
+   "tables": 4,
+   "texts": 0
   },
   "qti": {
    "curves": 0,
@@ -916,6 +1242,27 @@
    "notes": 2,
    "tables": 0
   },
+  "jupyter": {
+   "curves": 3,
+   "dropped": [],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 2,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 2,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 0,
+   "texts": 1
+  },
   "qti": {
    "curves": 2,
    "dropped": [],
@@ -984,6 +1331,27 @@
    "notes": 1,
    "tables": 2
   },
+  "jupyter": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 1,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 2,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 2,
+   "texts": 0
+  },
   "qti": {
    "curves": 1,
    "dropped": [],
@@ -1046,6 +1414,33 @@
    "matrices": 0,
    "notes": 1,
    "tables": 1
+  },
+  "jupyter": {
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs",
+     "reason": "ternary graph: not drawn",
+     "window": "Graph2"
+    }
+   ],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 1,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 1,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
   },
   "qti": {
    "curves": 0,
@@ -1115,6 +1510,38 @@
    "matrices": 0,
    "notes": 0,
    "tables": 1
+  },
+  "jupyter": {
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs",
+     "reason": "ternary graph: not drawn",
+     "window": "Graph38"
+    },
+    {
+     "kind": "graphs",
+     "reason": "ternary graph: not drawn",
+     "window": "Graph3"
+    }
+   ],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 1,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 2,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
   },
   "qti": {
    "curves": 0,
@@ -1195,6 +1622,27 @@
    "notes": 1,
    "tables": 4
   },
+  "jupyter": {
+   "curves": 4,
+   "dropped": [],
+   "folders": 1,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 3,
+   "notes": 1,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 6,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 4,
+   "texts": 1
+  },
   "qti": {
    "curves": 1,
    "dropped": [],
@@ -1257,6 +1705,33 @@
    "matrices": 0,
    "notes": 1,
    "tables": 1
+  },
+  "jupyter": {
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "plots a virtual matrix: the file does not say which worksheet data it uses",
+     "window": "Graph1"
+    }
+   ],
+   "folders": 1,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 2,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 1
+   },
+   "tables": 1,
+   "texts": 0
   },
   "qti": {
    "curves": 0,
@@ -1327,6 +1802,27 @@
    "notes": 1,
    "tables": 1
   },
+  "jupyter": {
+   "curves": 2,
+   "dropped": [],
+   "folders": 1,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  },
   "qti": {
    "curves": 1,
    "dropped": [],
@@ -1389,6 +1885,27 @@
    "matrices": 0,
    "notes": 3,
    "tables": 1
+  },
+  "jupyter": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 3,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 1
   },
   "qti": {
    "curves": 1,
@@ -1453,6 +1970,27 @@
    "notes": 3,
    "tables": 1
   },
+  "jupyter": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 3,
+   "skipped": {
+    "curves": 1,
+    "empty_sheets": 0,
+    "formulas": 1,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 2
+  },
   "qti": {
    "curves": 1,
    "dropped": [],
@@ -1515,6 +2053,27 @@
    "matrices": 1,
    "notes": 1,
    "tables": 0
+  },
+  "jupyter": {
+   "curves": 4,
+   "dropped": [],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 1,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 0,
+   "texts": 0
   },
   "qti": {
    "curves": 1,
@@ -1579,6 +2138,33 @@
    "notes": 1,
    "tables": 3
   },
+  "jupyter": {
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "no curve the notebook can draw (Mesh3D)",
+     "window": "Graph2E"
+    }
+   ],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 1,
+    "empty_sheets": 2,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 1
+   },
+   "tables": 1,
+   "texts": 0
+  },
   "qti": {
    "curves": 1,
    "dropped": [],
@@ -1641,6 +2227,27 @@
    "matrices": 0,
    "notes": 1,
    "tables": 1
+  },
+  "jupyter": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 1
   },
   "qti": {
    "curves": 1,
@@ -1705,6 +2312,27 @@
    "notes": 3,
    "tables": 1
   },
+  "jupyter": {
+   "curves": 9,
+   "dropped": [],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 3,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  },
   "qti": {
    "curves": 9,
    "dropped": [],
@@ -1761,6 +2389,27 @@
    "matrices": 1,
    "notes": 1,
    "tables": 1
+  },
+  "jupyter": {
+   "curves": 2,
+   "dropped": [],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 1,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
   },
   "qti": {
    "curves": 1,
@@ -1825,6 +2474,27 @@
    "notes": 0,
    "tables": 2
   },
+  "jupyter": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 2,
+   "texts": 0
+  },
   "qti": {
    "curves": 1,
    "dropped": [],
@@ -1887,6 +2557,38 @@
    "matrices": 0,
    "notes": 0,
    "tables": 3
+  },
+  "jupyter": {
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "ternary graph: not drawn",
+     "window": "Graph2"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "ternary graph: not drawn",
+     "window": "Graph1"
+    }
+   ],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 3,
+    "empty_sheets": 1,
+    "formulas": 1,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 2
+   },
+   "tables": 2,
+   "texts": 0
   },
   "qti": {
    "curves": 0,
@@ -1967,6 +2669,27 @@
    "notes": 0,
    "tables": 1
   },
+  "jupyter": {
+   "curves": 8,
+   "dropped": [],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 2,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  },
   "qti": {
    "curves": 8,
    "dropped": [],
@@ -2023,6 +2746,27 @@
    "matrices": 1,
    "notes": 1,
    "tables": 1
+  },
+  "jupyter": {
+   "curves": 2,
+   "dropped": [],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 1,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
   },
   "qti": {
    "curves": 1,
@@ -2086,6 +2830,33 @@
    "matrices": 0,
    "notes": 0,
    "tables": 1
+  },
+  "jupyter": {
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "ternary graph: not drawn",
+     "window": "Graph2"
+    }
+   ],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 2,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 1
+   },
+   "tables": 1,
+   "texts": 0
   },
   "qti": {
    "curves": 0,
@@ -2155,6 +2926,53 @@
    "matrices": 0,
    "notes": 0,
    "tables": 2
+  },
+  "jupyter": {
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "ternary graph: not drawn",
+     "window": "Graph4"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "ternary graph: not drawn",
+     "window": "Graph5"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "ternary graph: not drawn",
+     "window": "Graph6"
+    },
+    {
+     "kind": "graphs",
+     "reason": "ternary graph: not drawn",
+     "window": "Graph8"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "ternary graph: not drawn",
+     "window": "Graph7"
+    }
+   ],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 7,
+    "empty_sheets": 0,
+    "formulas": 4,
+    "functions": 0,
+    "graphs": 1,
+    "graphs3d": 4
+   },
+   "tables": 2,
+   "texts": 0
   },
   "qti": {
    "curves": 0,
@@ -2265,6 +3083,27 @@
    "notes": 0,
    "tables": 2
   },
+  "jupyter": {
+   "curves": 3,
+   "dropped": [],
+   "folders": 1,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 2,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 2,
+   "texts": 2
+  },
   "qti": {
    "curves": 2,
    "dropped": [],
@@ -2332,6 +3171,27 @@
    "matrices": 3,
    "notes": 0,
    "tables": 3
+  },
+  "jupyter": {
+   "curves": 5,
+   "dropped": [],
+   "folders": 1,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 3,
+   "legends": 0,
+   "matrices": 3,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 8,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 3,
+   "texts": 0
   },
   "qti": {
    "curves": 3,
@@ -2406,6 +3266,27 @@
    "notes": 0,
    "tables": 1
   },
+  "jupyter": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 1,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  },
   "qti": {
    "curves": 1,
    "dropped": [],
@@ -2469,6 +3350,27 @@
    "notes": 0,
    "tables": 1
   },
+  "jupyter": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  },
   "qti": {
    "curves": 1,
    "dropped": [],
@@ -2525,6 +3427,27 @@
    "matrices": 2,
    "notes": 1,
    "tables": 0
+  },
+  "jupyter": {
+   "curves": 9,
+   "dropped": [],
+   "folders": 4,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 6,
+   "legends": 0,
+   "matrices": 2,
+   "notes": 1,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 0,
+   "texts": 3
   },
   "qti": {
    "curves": 6,
@@ -2614,6 +3537,27 @@
    "notes": 1,
    "tables": 1
   },
+  "jupyter": {
+   "curves": 2,
+   "dropped": [],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 1,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 2,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  },
   "qti": {
    "curves": 2,
    "dropped": [],
@@ -2670,6 +3614,27 @@
    "matrices": 1,
    "notes": 2,
    "tables": 3
+  },
+  "jupyter": {
+   "curves": 5,
+   "dropped": [],
+   "folders": 1,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 4,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 2,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 3,
+   "texts": 1
   },
   "qti": {
    "curves": 4,
@@ -2749,6 +3714,27 @@
    "notes": 1,
    "tables": 3
   },
+  "jupyter": {
+   "curves": 12,
+   "dropped": [],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 11,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 3,
+   "texts": 5
+  },
   "qti": {
    "curves": 1,
    "dropped": [],
@@ -2806,6 +3792,27 @@
    "notes": 1,
    "tables": 3
   },
+  "jupyter": {
+   "curves": 12,
+   "dropped": [],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 8,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 3,
+   "texts": 5
+  },
   "qti": {
    "curves": 12,
    "dropped": [],
@@ -2862,6 +3869,33 @@
    "matrices": 11,
    "notes": 0,
    "tables": 30
+  },
+  "jupyter": {
+   "curves": 14,
+   "dropped": [
+    {
+     "kind": "graphs",
+     "reason": "no curves",
+     "window": "Graph11"
+    }
+   ],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 3,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 1,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 10,
+    "formulas": 16,
+    "functions": 0,
+    "graphs": 1,
+    "graphs3d": 0
+   },
+   "tables": 30,
+   "texts": 1
   },
   "qti": {
    "curves": 14,
@@ -2931,6 +3965,27 @@
    "matrices": 0,
    "notes": 0,
    "tables": 1
+  },
+  "jupyter": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 0,
+   "format": "jupyter",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
   },
   "qti": {
    "curves": 1,
