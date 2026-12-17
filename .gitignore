@@ -6,3 +6,5 @@ dist/
 __pycache__/
 *.egg-info/
 wheelhouse/
+tests/corpus/files/
+tests/corpus/private/

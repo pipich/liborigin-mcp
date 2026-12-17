@@ -1,0 +1,26 @@
+# iffgit CI: build the package (liborigin from cpp/, the bindings, the Python package) on Linux and test it.
+image: python:3.13
+
+variables:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+before_script:
+  - apt-get update -qq && apt-get install -y -qq --no-install-recommends cmake g++ > /dev/null
+  - python -m pip install -q ".[test]"
+
+test:
+  stage: test
+  script:
+    - python -I -m pytest -q -p no:cacheprovider tests
+
+# the public Origin projects of tests/corpus/manifest.json (downloaded, checked by sha256): every writer's report
+# as expected (tests/corpus/expected.json)
+corpus:
+  stage: test
+  script:
+    - python -I tests/corpus/fetch.py
+    - python -I tests/corpus/check.py
+  cache:
+    key: corpus
+    paths:
+      - tests/corpus/files/

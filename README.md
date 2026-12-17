@@ -106,8 +106,15 @@ LIBORIGIN_SOURCE=../../liborigin-mcp/cpp pixi run build && pixi run export-bindi
 
 ```sh
 pip install .[test]
-pytest
+pytest                                   # unit tests; tests/golden: the model of liborigin's sample projects
+python tests/corpus/fetch.py             # the public Origin projects of tests/corpus/manifest.json (sha256)
+python tests/corpus/check.py             # every writer's report on them, against tests/corpus/expected.json
 ```
+
+`check.py --list LIST --expected FILE` checks your own projects (paths in LIST) the same way; keep both files in
+`tests/corpus/private/`, which git ignores. After an intended change: `--update`, and for the golden files
+`LIBORIGIN_GOLDEN=update pytest tests/test_golden.py`. On iffgit, `.gitlab-ci.yml` runs the tests and the corpus
+check on Linux.
 
 ## License
 

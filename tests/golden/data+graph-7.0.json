@@ -1,0 +1,458 @@
+{
+ "origin_version": 7.0,
+ "folder": {
+  "name": "data+graph-7.0",
+  "created": 1146331572.0,
+  "modified": 1146328006.0,
+  "items": [
+   "Data1",
+   "Graph1"
+  ]
+ },
+ "workbooks": [
+  {
+   "window": {
+    "name": "Data1",
+    "label": "",
+    "title": "Both",
+    "created": 1146327972.0,
+    "modified": 1146327972.0,
+    "state": "normal",
+    "hidden": false,
+    "frame": [
+     20,
+     20,
+     350,
+     223
+    ]
+   },
+   "kind": "worksheet",
+   "sheets": [
+    {
+     "name": "Data1",
+     "index": 0,
+     "columns": [
+      {
+       "name": "A",
+       "long_name": "",
+       "units": "",
+       "comments": [],
+       "role": "X",
+       "kind": "numeric",
+       "datetime_format": "",
+       "values": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "width": 8,
+       "formula": ""
+      },
+      {
+       "name": "B",
+       "long_name": "",
+       "units": "",
+       "comments": [],
+       "role": "Y",
+       "kind": "numeric",
+       "datetime_format": "",
+       "values": [
+        2.0,
+        4.0,
+        5.0,
+        6.0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "width": 8,
+       "formula": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "matrices": [],
+ "graphs": [
+  {
+   "window": {
+    "name": "Graph1",
+    "label": "",
+    "title": "Both",
+    "created": 1146327986.0,
+    "modified": 1146327986.0,
+    "state": "normal",
+    "hidden": false,
+    "frame": [
+     283,
+     8,
+     506,
+     347
+    ]
+   },
+   "template": "LINE",
+   "width": 3300,
+   "height": 2550,
+   "is_3d": false,
+   "layers": [
+    {
+     "rect": {
+      "left": 591,
+      "top": 296,
+      "right": 2842,
+      "bottom": 2127
+     },
+     "is_3d": false,
+     "background": {
+      "kind": "regular",
+      "hex": "#ffffff",
+      "regular": 17,
+      "start": 17
+     },
+     "border": "None_",
+     "grid_on_top": false,
+     "x_axis": {
+      "min": 0.75,
+      "max": 4.25,
+      "step": 0.5,
+      "scale": "Linear",
+      "major_ticks": 8,
+      "minor_ticks": 1,
+      "opposite_line": false,
+      "major_grid": {
+       "hidden": true,
+       "color": "#0000ff",
+       "style": 0,
+       "width": 0.5
+      },
+      "minor_grid": {
+       "hidden": true,
+       "color": "#00ff00",
+       "style": 2,
+       "width": 0.3
+      },
+      "sides": [
+       {
+        "hidden": false,
+        "color": "#000000",
+        "thickness": 1.5,
+        "major_ticks_type": 2,
+        "minor_ticks_type": 2,
+        "show_labels": true,
+        "labels_font_size": 18,
+        "label": {
+         "markup": "X Axis Title",
+         "plain": "X Axis Title",
+         "html": "X Axis Title",
+         "shown": true,
+         "font_size": 22,
+         "color": {
+          "kind": "none",
+          "hex": null,
+          "regular": 0,
+          "start": 0
+         },
+         "rotation": 0,
+         "border": "None_",
+         "rect": null
+        }
+       },
+       {
+        "hidden": true,
+        "color": "#000000",
+        "thickness": 1.5,
+        "major_ticks_type": 2,
+        "minor_ticks_type": 2,
+        "show_labels": false,
+        "labels_font_size": 18,
+        "label": {
+         "markup": "",
+         "plain": "",
+         "html": "",
+         "shown": true,
+         "font_size": 20,
+         "color": {
+          "kind": "none",
+          "hex": null,
+          "regular": 0,
+          "start": 0
+         },
+         "rotation": 0,
+         "border": "None_",
+         "rect": null
+        }
+       }
+      ]
+     },
+     "y_axis": {
+      "min": 1.5,
+      "max": 6.5,
+      "step": 1.0,
+      "scale": "Linear",
+      "major_ticks": 6,
+      "minor_ticks": 1,
+      "opposite_line": false,
+      "major_grid": {
+       "hidden": true,
+       "color": "#0000ff",
+       "style": 0,
+       "width": 0.5
+      },
+      "minor_grid": {
+       "hidden": true,
+       "color": "#00ff00",
+       "style": 2,
+       "width": 0.3
+      },
+      "sides": [
+       {
+        "hidden": false,
+        "color": "#000000",
+        "thickness": 1.5,
+        "major_ticks_type": 2,
+        "minor_ticks_type": 2,
+        "show_labels": true,
+        "labels_font_size": 18,
+        "label": {
+         "markup": "Y Axis Title",
+         "plain": "Y Axis Title",
+         "html": "Y Axis Title",
+         "shown": true,
+         "font_size": 22,
+         "color": {
+          "kind": "none",
+          "hex": null,
+          "regular": 0,
+          "start": 0
+         },
+         "rotation": 0,
+         "border": "None_",
+         "rect": null
+        }
+       },
+       {
+        "hidden": true,
+        "color": "#000000",
+        "thickness": 1.5,
+        "major_ticks_type": 0,
+        "minor_ticks_type": 0,
+        "show_labels": false,
+        "labels_font_size": 18,
+        "label": {
+         "markup": "",
+         "plain": "",
+         "html": "",
+         "shown": true,
+         "font_size": 20,
+         "color": {
+          "kind": "none",
+          "hex": null,
+          "regular": 0,
+          "start": 0
+         },
+         "rotation": 0,
+         "border": "None_",
+         "rect": null
+        }
+       }
+      ]
+     },
+     "z_axis": {
+      "min": 0.0,
+      "max": 0.0,
+      "step": 0.0,
+      "scale": "Linear",
+      "major_ticks": 0,
+      "minor_ticks": 0,
+      "opposite_line": false,
+      "major_grid": {
+       "hidden": true,
+       "color": "#000000",
+       "style": 0,
+       "width": 0.0
+      },
+      "minor_grid": {
+       "hidden": true,
+       "color": "#000000",
+       "style": 0,
+       "width": 0.0
+      },
+      "sides": [
+       {
+        "hidden": true,
+        "color": "#000000",
+        "thickness": 0.0,
+        "major_ticks_type": 0,
+        "minor_ticks_type": 0,
+        "show_labels": false,
+        "labels_font_size": 0,
+        "label": {
+         "markup": "",
+         "plain": "",
+         "html": "",
+         "shown": true,
+         "font_size": 20,
+         "color": {
+          "kind": "none",
+          "hex": null,
+          "regular": 0,
+          "start": 0
+         },
+         "rotation": 0,
+         "border": "None_",
+         "rect": null
+        }
+       },
+       {
+        "hidden": true,
+        "color": "#000000",
+        "thickness": 0.0,
+        "major_ticks_type": 0,
+        "minor_ticks_type": 0,
+        "show_labels": false,
+        "labels_font_size": 0,
+        "label": {
+         "markup": "",
+         "plain": "",
+         "html": "",
+         "shown": true,
+         "font_size": 20,
+         "color": {
+          "kind": "none",
+          "hex": null,
+          "regular": 0,
+          "start": 0
+         },
+         "rotation": 0,
+         "border": "None_",
+         "rect": null
+        }
+       }
+      ]
+     },
+     "legend": {
+      "markup": "\\l(1) %(1)",
+      "plain": "B",
+      "html": "\\l(1) %(1)",
+      "shown": true,
+      "font_size": 22,
+      "color": {
+       "kind": "regular",
+       "hex": "#000000",
+       "regular": 0,
+       "start": 0
+      },
+      "rotation": 0,
+      "border": "BlackLine",
+      "rect": {
+       "left": 2442,
+       "top": 105,
+       "right": 2711,
+       "bottom": 201
+      }
+     },
+     "texts": [],
+     "curves": [
+      {
+       "type": "Line",
+       "data": "T_Data1",
+       "x_data": "",
+       "x_column": "A",
+       "y_column": "B",
+       "z_column": "",
+       "hidden": false,
+       "line_color": {
+        "kind": "regular",
+        "hex": "#000000",
+        "regular": 0,
+        "start": 0
+       },
+       "line_width": 0.5,
+       "line_style": 0,
+       "line_connect": "Straight",
+       "symbol_shape": 0,
+       "symbol_size": 8.0,
+       "symbol_color": {
+        "kind": "automatic",
+        "hex": null,
+        "regular": 0,
+        "start": 0
+       },
+       "symbol_interior": 0,
+       "fill_area": false,
+       "fill_color": {
+        "kind": "regular",
+        "hex": "#000000",
+        "regular": 0,
+        "start": 0
+       },
+       "fill_transparency": 0,
+       "surface_type": "ColorMap3D",
+       "surface_color": {
+        "kind": "none",
+        "hex": null,
+        "regular": 0,
+        "start": 0
+       },
+       "pie": null
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "notes": [],
+ "functions": [],
+ "results_log": ""
+}

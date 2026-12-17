@@ -1,0 +1,312 @@
+{
+ "about": "Public Origin projects for the regression check (tests/corpus/check.py): fetch.py downloads them into files/ and checks sha256 (of the .opj). The files are not part of this repository.",
+ "files": [
+  {
+   "name": "originlab/gid135_openGL/gid135.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid135_openGL.zip",
+   "member": "gid135.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "0a146e66e736d91db23a9be40f9f8d35c115159705c38e0cd3ae53a834e52d5d"
+  },
+  {
+   "name": "originlab/gid147/gid147.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid147.zip",
+   "member": "gid147.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "942a6b495bbfe28564e0e80908ceb0f822feb003071e207b229433848e2ae94e"
+  },
+  {
+   "name": "originlab/gid155/gid155.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid155.zip",
+   "member": "gid155.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "f77ea75f8cbc093aa66e4294ac0593101c435953a02d184b330cf941d27d1b88"
+  },
+  {
+   "name": "originlab/gid248/TernaryWithGradientFill_v1.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid248.zip",
+   "member": "TernaryWithGradientFill_v1.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "32d65dbf92286968b35931d97dc31038a3ed06dbd01b2e6f3bda2579e9f806d0"
+  },
+  {
+   "name": "originlab/gid278/3D Scatter combined with Parametric Surfaces.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid278.zip",
+   "member": "3D Scatter combined with Parametric Surfaces.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "e19e0c16ccc47d88a7951206c6dc70c7970cc8dfeb49e1807308ffdcd131305f"
+  },
+  {
+   "name": "originlab/gid279/3D Surface Plot from Virtual Matrix.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid279.zip",
+   "member": "3D Surface Plot from Virtual Matrix.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "211c9ff9bd13e0564dcc7f4b17dc45449da041540403758c67c990c123054f22"
+  },
+  {
+   "name": "originlab/gid280/3D Surface Plot from XYZ Data.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid280.zip",
+   "member": "3D Surface Plot from XYZ Data.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "d5c9fa6268c38dea2cc47adb8873460a86ff927ff7bd99c58d9c506af2f9cc2b"
+  },
+  {
+   "name": "originlab/gid294/3DScatterWithXYZError.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid294.zip",
+   "member": "3DScatterWithXYZError.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "f9c756e61a2773f1de45a2e287a699edd2440e26cc321ceedc3e8e6dde53d53e"
+  },
+  {
+   "name": "originlab/gid296/Surface_With_Transparent_Plane.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid296.zip",
+   "member": "Surface_With_Transparent_Plane.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "76de96ebc56b501734699a1de195e5a64a848118435ce9567badbe8edfc5aad6"
+  },
+  {
+   "name": "originlab/gid297/Multiple Surfaces in Same Layer.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid297.zip",
+   "member": "Multiple Surfaces in Same Layer.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "aea6fe9328b78a4f3ee95f23c7f6ab580432ef0e978ce46d3b8baca2cc1e0c1c"
+  },
+  {
+   "name": "originlab/gid298/3D Bar with Error.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid298.zip",
+   "member": "3D Bar with Error.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "bc96119a35d186d4abaf2ae08e6e03168f89d0876535fe6fbd9a3526018c71ba"
+  },
+  {
+   "name": "originlab/gid299/3D Scatter with Colormap.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid299.zip",
+   "member": "3D Scatter with Colormap.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "aef603459a8d2e1939f4e21c5d5b06d42382bc56c969731edfd3439e1def497c"
+  },
+  {
+   "name": "originlab/gid301/3DXYYWall.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid301.zip",
+   "member": "3DXYYWall.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "954d618de3671ab4ff5da2d08dbd730273702319f58f9d83433b0d083cdaa5d5"
+  },
+  {
+   "name": "originlab/gid302/3D_Scatter_with_Droplines.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid302.zip",
+   "member": "3D_Scatter_with_Droplines.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "190c672dad4a478c762fe6b1aeecd6bf4cbf98a02f113cb1e616f1687464318d"
+  },
+  {
+   "name": "originlab/gid304/3D_Histogram.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid304.zip",
+   "member": "3D_Histogram.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "468a479dcc552cd87035adddc9a725cc6eaae80d1c5609f9907443debdba9bde"
+  },
+  {
+   "name": "originlab/gid308/3D_Ternary .opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid308.zip",
+   "member": "3D_Ternary .opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "977f049f1b2c3683e0ced52173da45b875b2c531fe7e383d7dbd1305e42c871f"
+  },
+  {
+   "name": "originlab/gid336/3D Waterfall.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid336.zip",
+   "member": "3D Waterfall.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "397d33e2ae4525a26296f8f8770e69d83dc192c8c1fd6443f9e74ee4e4b899cf"
+  },
+  {
+   "name": "originlab/gid341/3D Bar with Labels.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid341.zip",
+   "member": "3D Bar with Labels.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "b4f3ded14f47d2913c722731ca8c0e2d1bf770ba45f5fceb2a5e8515d140cd2a"
+  },
+  {
+   "name": "originlab/gid360/Ternary Contour + Data Point.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid360.zip",
+   "member": "Ternary Contour + Data Point.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "f13a8c2bcd95235073d045f737247da62148ab4a56a376abcb3c47aa445602ee"
+  },
+  {
+   "name": "originlab/gid372/3D_ternary_surface_w_annotation.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid372.zip",
+   "member": "3D_ternary_surface_w_annotation.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "8a2af9231a8a491b04c7bde7243bda81ccb143d3eb5c665eccf8d745739d1e99"
+  },
+  {
+   "name": "originlab/gid375/3D scatter with projection and dropline.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid375.zip",
+   "member": "3D scatter with projection and dropline.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "806640a8a864e04204a3727c8890057b43d4de367174ec9a003816e40e52266e"
+  },
+  {
+   "name": "originlab/gid395/3D func plot wo plane.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid395.zip",
+   "member": "3D func plot wo plane.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "d590bd01f5ab96a692a497ccf989d9d498231a40644e8f314d40b63edbad8da7"
+  },
+  {
+   "name": "originlab/GID405/GeoSurface.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/GID405.zip",
+   "member": "GeoSurface.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "fc6a8a0b088c29fbe24c8aad0d76b98dcd58d95f1f3639ec69484c93dd6e5e0f"
+  },
+  {
+   "name": "originlab/gid420/gid420.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid420.zip",
+   "member": "gid420.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "b616684ec9daa85b0d152ed807108002c2f582f407ddb8b1638a5e870a5b801b"
+  },
+  {
+   "name": "originlab/gid47/3D Pie Chart of a Population Study.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid47.zip",
+   "member": "3D Pie Chart of a Population Study.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "3d3eaa1ada41229919833317c6e27882b603355d3e3f4e3a093947684c5efb26"
+  },
+  {
+   "name": "originlab/gid005/pid579.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid005.zip",
+   "member": "pid579.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "12262784ab5332743ef7afc9cef6060dc2e7c762a1e6c6c7853fee4376a2d518"
+  },
+  {
+   "name": "originlab/gid70/gid70.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid70.zip",
+   "member": "gid70.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "edf8c72f0e88eb96ccdfffbd0032bc224704e2e235e9a5792753eda89d3af2a7"
+  },
+  {
+   "name": "originlab/pid590_openGL/pid590_openGL.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/pid590_openGL.zip",
+   "member": "pid590_openGL.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "9041f67896abe6150ada64d9691dda85b9f2930996c438383459b41604d26d9a"
+  },
+  {
+   "name": "originlab/gid83/gid83.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/gid83.zip",
+   "member": "gid83.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "0524b159df502c5399b97077ee7085a383341d517196a4771761f31e1cd310e3"
+  },
+  {
+   "name": "originlab/pid985/pid985_method1.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/pid985.zip",
+   "member": "pid985_method1.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "673e955a7cb3a49dcd8f6a960d3ff0383cc34b1bf7cd732c40e466c73ae0a675"
+  },
+  {
+   "name": "originlab/pid985/pid985_method2.opj",
+   "url": "https://blog.originlab.com/ftp/graph_gallery/pid985.zip",
+   "member": "pid985_method2.opj",
+   "source": "OriginLab Graph Gallery",
+   "sha256": "8541e60665b3820310fdf95f4d0631d945108aaca3f5a56d479a07bb2390e945"
+  },
+  {
+   "name": "labplot/2folder-with-graphs.opj",
+   "url": "https://invent.kde.org/education/labplot/-/raw/5cfefccab121917fba303de6cc755b15b0e1ce30/tests/import_export/Project/data/2folder-with-graphs.opj",
+   "source": "LabPlot tests",
+   "sha256": "be4bf6841f271084cc5df9bbe13a6f6da66addb85b100bf6d185ffee8674ddf0"
+  },
+  {
+   "name": "labplot/2graphs.opj",
+   "url": "https://invent.kde.org/education/labplot/-/raw/5cfefccab121917fba303de6cc755b15b0e1ce30/tests/import_export/Project/data/2graphs.opj",
+   "source": "LabPlot tests",
+   "sha256": "bd25404bf20d008918c6fa6ad2bd610bedd28dca43ce0e52ee9c0b9a490e58ef"
+  },
+  {
+   "name": "labplot/Stack_lines_with_Y_offset.opj",
+   "url": "https://invent.kde.org/education/labplot/-/raw/5cfefccab121917fba303de6cc755b15b0e1ce30/tests/import_export/Project/data/Stack_lines_with_Y_offset.opj",
+   "source": "LabPlot tests",
+   "sha256": "6d4fd9ebd3ea02f8316c7a2aebccdf59b961f988c186596b9c4c02d470828d24"
+  },
+  {
+   "name": "labplot/bar-column.opj",
+   "url": "https://invent.kde.org/education/labplot/-/raw/5cfefccab121917fba303de6cc755b15b0e1ce30/tests/import_export/Project/data/bar-column.opj",
+   "source": "LabPlot tests",
+   "sha256": "ae43d7bc168908df1c21074fa9da8f51aa72365ba89e6c5ab705392e979f5442"
+  },
+  {
+   "name": "labplot/histogram.opj",
+   "url": "https://invent.kde.org/education/labplot/-/raw/5cfefccab121917fba303de6cc755b15b0e1ce30/tests/import_export/Project/data/histogram.opj",
+   "source": "LabPlot tests",
+   "sha256": "3e4313b88ee142c145cd56e0c2e6ecaa7b82fb5086464cab012e0731c3b06a97"
+  },
+  {
+   "name": "labplot/origin8_test_tree_import.opj",
+   "url": "https://invent.kde.org/education/labplot/-/raw/5cfefccab121917fba303de6cc755b15b0e1ce30/tests/import_export/Project/data/origin8_test_tree_import.opj",
+   "source": "LabPlot tests",
+   "sha256": "ea50c9b97b063898f654a6189b30ca5d8be8b52ad4c9469b3934cd009185265a"
+  },
+  {
+   "name": "labplot/origin8_test_workbook.opj",
+   "url": "https://invent.kde.org/education/labplot/-/raw/5cfefccab121917fba303de6cc755b15b0e1ce30/tests/import_export/Project/data/origin8_test_workbook.opj",
+   "source": "LabPlot tests",
+   "sha256": "f612b87d53d5cfe92274998de57b245a7e0a69036d9ead1cdf94c39a04286e33"
+  },
+  {
+   "name": "labplot/single_layer_two_axes.opj",
+   "url": "https://invent.kde.org/education/labplot/-/raw/5cfefccab121917fba303de6cc755b15b0e1ce30/tests/import_export/Project/data/single_layer_two_axes.opj",
+   "source": "LabPlot tests",
+   "sha256": "907538ce3633a51cdde39c4f3dc729b569bfaffedd33274b1367e1f791e9e961"
+  },
+  {
+   "name": "labplot/single_layer_two_axes_without_lines.opj",
+   "url": "https://invent.kde.org/education/labplot/-/raw/5cfefccab121917fba303de6cc755b15b0e1ce30/tests/import_export/Project/data/single_layer_two_axes_without_lines.opj",
+   "source": "LabPlot tests",
+   "sha256": "16216924d8d4851825ec64f87bcb3237c32a4f8251d64ad6f4d8b6164fa37f5a"
+  },
+  {
+   "name": "labplot/strings_testing.opj",
+   "url": "https://invent.kde.org/education/labplot/-/raw/5cfefccab121917fba303de6cc755b15b0e1ce30/tests/import_export/Project/data/strings_testing.opj",
+   "source": "LabPlot tests",
+   "sha256": "8d1e26543e77942faef097a3cdc05ba4a78d2b0d667c9edb9003074b4e0443ed"
+  },
+  {
+   "name": "labplot/two_layers_as_two_coordinate_systems.opj",
+   "url": "https://invent.kde.org/education/labplot/-/raw/5cfefccab121917fba303de6cc755b15b0e1ce30/tests/import_export/Project/data/two_layers_as_two_coordinate_systems.opj",
+   "source": "LabPlot tests",
+   "sha256": "995cde7da9cdc81fcb76c8d6877837734ece641235858bc6cb15e9863db16e5c"
+  },
+  {
+   "name": "labplot/two_layers_as_two_coordinate_systems_with_legend.opj",
+   "url": "https://invent.kde.org/education/labplot/-/raw/5cfefccab121917fba303de6cc755b15b0e1ce30/tests/import_export/Project/data/two_layers_as_two_coordinate_systems_with_legend.opj",
+   "source": "LabPlot tests",
+   "sha256": "1d2d5057be6e550598590fbb2ca39a638ebdb1f210a31d608beb7498061a4c15"
+  },
+  {
+   "name": "labplot/two_layers_as_two_plot_areas.opj",
+   "url": "https://invent.kde.org/education/labplot/-/raw/5cfefccab121917fba303de6cc755b15b0e1ce30/tests/import_export/Project/data/two_layers_as_two_plot_areas.opj",
+   "source": "LabPlot tests",
+   "sha256": "4033a6a6d2c5c05ca8004ffaee33a02af0870e62f702ae38632c32df77e2a9e3"
+  },
+  {
+   "name": "scidavis/Histo.opj",
+   "url": "https://raw.githubusercontent.com/SciDAVis/scidavis/621ee90efc7d8838e3640f40aca52789aa83d01b/test/Histo.opj",
+   "source": "SciDAVis tests",
+   "sha256": "4142dbf630dbcf60d94eab0b7ac15403f8129c2682506cc2edfaf586afee3cd8"
+  },
+  {
+   "name": "scidavis/USstates.opj",
+   "url": "https://raw.githubusercontent.com/SciDAVis/scidavis/621ee90efc7d8838e3640f40aca52789aa83d01b/test/USstates.opj",
+   "source": "SciDAVis tests",
+   "sha256": "53678a7cec78f145c317a6912ae3ed856353d2db2ba19d9cc998faae4e1dd8ad"
+  }
+ ]
+}

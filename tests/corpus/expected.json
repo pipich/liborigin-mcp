@@ -1,0 +1,1660 @@
+{
+ "labplot/2folder-with-graphs.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 2,
+   "format": "json",
+   "functions": 0,
+   "graphs": 2,
+   "graphs3d": 0,
+   "matrices": 0,
+   "notes": 0,
+   "tables": 2
+  },
+  "qti": {
+   "curves": 2,
+   "dropped": [],
+   "folders": 2,
+   "format": "qti",
+   "graphs": 2,
+   "graphs3d": 0,
+   "legends": 2,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 2,
+   "texts": 0
+  }
+ },
+ "labplot/2graphs.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 2,
+   "graphs3d": 0,
+   "matrices": 0,
+   "notes": 0,
+   "tables": 2
+  },
+  "qti": {
+   "curves": 2,
+   "dropped": [],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 2,
+   "graphs3d": 0,
+   "legends": 2,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 2,
+   "texts": 0
+  }
+ },
+ "labplot/Stack_lines_with_Y_offset.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 1,
+   "graphs3d": 0,
+   "matrices": 0,
+   "notes": 0,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 54,
+   "dropped": [],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "labplot/bar-column.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 1,
+   "format": "json",
+   "functions": 0,
+   "graphs": 2,
+   "graphs3d": 0,
+   "matrices": 0,
+   "notes": 0,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 2,
+   "dropped": [],
+   "folders": 1,
+   "format": "qti",
+   "graphs": 2,
+   "graphs3d": 0,
+   "legends": 2,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "labplot/histogram.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 1,
+   "format": "json",
+   "functions": 0,
+   "graphs": 2,
+   "graphs3d": 0,
+   "matrices": 0,
+   "notes": 0,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs",
+     "reason": "no curve QtiSAS can draw (Histogram)",
+     "window": "Graph1"
+    },
+    {
+     "kind": "graphs",
+     "reason": "no curve QtiSAS can draw (Histogram)",
+     "window": "Graph2"
+    }
+   ],
+   "folders": 1,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 2,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 2,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "labplot/origin8_test_tree_import.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 2,
+   "format": "json",
+   "functions": 0,
+   "graphs": 1,
+   "graphs3d": 0,
+   "matrices": 3,
+   "notes": 0,
+   "tables": 6
+  },
+  "qti": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 2,
+   "format": "qti",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 3,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 6,
+   "texts": 0
+  }
+ },
+ "labplot/origin8_test_workbook.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 1,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 0,
+   "matrices": 0,
+   "notes": 0,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 0,
+   "dropped": [],
+   "folders": 1,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "labplot/single_layer_two_axes.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 1,
+   "format": "json",
+   "functions": 0,
+   "graphs": 1,
+   "graphs3d": 0,
+   "matrices": 0,
+   "notes": 0,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 1,
+   "format": "qti",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "labplot/single_layer_two_axes_without_lines.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 1,
+   "format": "json",
+   "functions": 0,
+   "graphs": 1,
+   "graphs3d": 0,
+   "matrices": 0,
+   "notes": 0,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 1,
+   "format": "qti",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "labplot/strings_testing.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 1,
+   "format": "json",
+   "functions": 0,
+   "graphs": 1,
+   "graphs3d": 0,
+   "matrices": 0,
+   "notes": 0,
+   "tables": 6
+  },
+  "qti": {
+   "curves": 2,
+   "dropped": [],
+   "folders": 1,
+   "format": "qti",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 2,
+    "empty_sheets": 0,
+    "formulas": 1,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 6,
+   "texts": 0
+  }
+ },
+ "labplot/two_layers_as_two_coordinate_systems.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 1,
+   "format": "json",
+   "functions": 0,
+   "graphs": 1,
+   "graphs3d": 0,
+   "matrices": 0,
+   "notes": 0,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 2,
+   "dropped": [],
+   "folders": 1,
+   "format": "qti",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "labplot/two_layers_as_two_coordinate_systems_with_legend.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 1,
+   "format": "json",
+   "functions": 0,
+   "graphs": 1,
+   "graphs3d": 0,
+   "matrices": 0,
+   "notes": 0,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 2,
+   "dropped": [],
+   "folders": 1,
+   "format": "qti",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "labplot/two_layers_as_two_plot_areas.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 1,
+   "format": "json",
+   "functions": 0,
+   "graphs": 1,
+   "graphs3d": 0,
+   "matrices": 0,
+   "notes": 0,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 2,
+   "dropped": [],
+   "folders": 1,
+   "format": "qti",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 2,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "originlab/GID405/GeoSurface.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 1,
+   "matrices": 1,
+   "notes": 0,
+   "tables": 0
+  },
+  "qti": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 0,
+   "texts": 0
+  }
+ },
+ "originlab/gid005/pid579.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 2,
+   "graphs3d": 0,
+   "matrices": 0,
+   "notes": 1,
+   "tables": 4
+  },
+  "qti": {
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs",
+     "reason": "ternary graph: QtiSAS has no ternary axes",
+     "window": "Graph3"
+    },
+    {
+     "kind": "graphs",
+     "reason": "ternary graph: QtiSAS has no ternary axes",
+     "window": "Graph2"
+    }
+   ],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 6,
+    "empty_sheets": 0,
+    "formulas": 4,
+    "functions": 0,
+    "graphs": 2,
+    "graphs3d": 0
+   },
+   "tables": 4,
+   "texts": 0
+  }
+ },
+ "originlab/gid135_openGL/gid135.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 2,
+   "matrices": 1,
+   "notes": 2,
+   "tables": 0
+  },
+  "qti": {
+   "curves": 2,
+   "dropped": [],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 2,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 2,
+   "skipped": {
+    "curves": 1,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 0,
+   "texts": 0
+  }
+ },
+ "originlab/gid147/gid147.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 1,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 1,
+   "matrices": 1,
+   "notes": 1,
+   "tables": 2
+  },
+  "qti": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 1,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 2,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 2,
+   "texts": 0
+  }
+ },
+ "originlab/gid155/gid155.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 1,
+   "graphs3d": 0,
+   "matrices": 0,
+   "notes": 1,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs",
+     "reason": "ternary graph: QtiSAS has no ternary axes",
+     "window": "Graph2"
+    }
+   ],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 1,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 1,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "originlab/gid248/TernaryWithGradientFill_v1.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 2,
+   "graphs3d": 0,
+   "matrices": 0,
+   "notes": 0,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs",
+     "reason": "ternary graph: QtiSAS has no ternary axes",
+     "window": "Graph38"
+    },
+    {
+     "kind": "graphs",
+     "reason": "ternary graph: QtiSAS has no ternary axes",
+     "window": "Graph3"
+    }
+   ],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 1,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 2,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "originlab/gid278/3D Scatter combined with Parametric Surfaces.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 1,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 1,
+   "matrices": 3,
+   "notes": 1,
+   "tables": 4
+  },
+  "qti": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 1,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 3,
+   "notes": 1,
+   "skipped": {
+    "curves": 3,
+    "empty_sheets": 0,
+    "formulas": 6,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 4,
+   "texts": 0
+  }
+ },
+ "originlab/gid279/3D Surface Plot from Virtual Matrix.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 1,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 1,
+   "matrices": 0,
+   "notes": 1,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "plots a virtual matrix: the file does not say which worksheet data it uses",
+     "window": "Graph1"
+    }
+   ],
+   "folders": 1,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 2,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 1
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "originlab/gid280/3D Surface Plot from XYZ Data.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 1,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 1,
+   "matrices": 0,
+   "notes": 1,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 1,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 1,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "originlab/gid294/3DScatterWithXYZError.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 1,
+   "matrices": 0,
+   "notes": 3,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 3,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "originlab/gid296/Surface_With_Transparent_Plane.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 1,
+   "matrices": 1,
+   "notes": 3,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 3,
+   "skipped": {
+    "curves": 1,
+    "empty_sheets": 0,
+    "formulas": 1,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "originlab/gid297/Multiple Surfaces in Same Layer.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 1,
+   "matrices": 1,
+   "notes": 1,
+   "tables": 0
+  },
+  "qti": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 1,
+   "skipped": {
+    "curves": 3,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 0,
+   "texts": 0
+  }
+ },
+ "originlab/gid298/3D Bar with Error.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 1,
+   "matrices": 0,
+   "notes": 1,
+   "tables": 3
+  },
+  "qti": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 2,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "originlab/gid299/3D Scatter with Colormap.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 1,
+   "matrices": 0,
+   "notes": 1,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "originlab/gid301/3DXYYWall.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 1,
+   "graphs3d": 0,
+   "matrices": 0,
+   "notes": 3,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 9,
+   "dropped": [],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 3,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "originlab/gid302/3D_Scatter_with_Droplines.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 1,
+   "matrices": 1,
+   "notes": 1,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 1,
+   "skipped": {
+    "curves": 1,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "originlab/gid304/3D_Histogram.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 1,
+   "matrices": 1,
+   "notes": 0,
+   "tables": 2
+  },
+  "qti": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 2,
+   "texts": 0
+  }
+ },
+ "originlab/gid308/3D_Ternary .opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 2,
+   "matrices": 0,
+   "notes": 0,
+   "tables": 3
+  },
+  "qti": {
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "ternary graph: QtiSAS has no ternary axes",
+     "window": "Graph2"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "ternary graph: QtiSAS has no ternary axes",
+     "window": "Graph1"
+    }
+   ],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 3,
+    "empty_sheets": 1,
+    "formulas": 1,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 2
+   },
+   "tables": 2,
+   "texts": 0
+  }
+ },
+ "originlab/gid336/3D Waterfall.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 2,
+   "graphs3d": 0,
+   "matrices": 0,
+   "notes": 0,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 8,
+   "dropped": [],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 2,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "originlab/gid341/3D Bar with Labels.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 1,
+   "matrices": 1,
+   "notes": 1,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 1,
+   "skipped": {
+    "curves": 1,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "originlab/gid360/Ternary Contour + Data Point.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 1,
+   "matrices": 0,
+   "notes": 0,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "ternary graph: QtiSAS has no ternary axes",
+     "window": "Graph2"
+    }
+   ],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 2,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 1
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "originlab/gid372/3D_ternary_surface_w_annotation.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 1,
+   "graphs3d": 4,
+   "matrices": 0,
+   "notes": 0,
+   "tables": 2
+  },
+  "qti": {
+   "curves": 0,
+   "dropped": [
+    {
+     "kind": "graphs3d",
+     "reason": "ternary graph: QtiSAS has no ternary axes",
+     "window": "Graph4"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "ternary graph: QtiSAS has no ternary axes",
+     "window": "Graph5"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "ternary graph: QtiSAS has no ternary axes",
+     "window": "Graph6"
+    },
+    {
+     "kind": "graphs",
+     "reason": "ternary graph: QtiSAS has no ternary axes",
+     "window": "Graph8"
+    },
+    {
+     "kind": "graphs3d",
+     "reason": "ternary graph: QtiSAS has no ternary axes",
+     "window": "Graph7"
+    }
+   ],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 7,
+    "empty_sheets": 0,
+    "formulas": 4,
+    "functions": 0,
+    "graphs": 1,
+    "graphs3d": 4
+   },
+   "tables": 2,
+   "texts": 0
+  }
+ },
+ "originlab/gid375/3D scatter with projection and dropline.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 1,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 2,
+   "matrices": 0,
+   "notes": 0,
+   "tables": 2
+  },
+  "qti": {
+   "curves": 2,
+   "dropped": [],
+   "folders": 1,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 2,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 1,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 2,
+   "texts": 0
+  }
+ },
+ "originlab/gid395/3D func plot wo plane.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 1,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 3,
+   "matrices": 3,
+   "notes": 0,
+   "tables": 3
+  },
+  "qti": {
+   "curves": 3,
+   "dropped": [],
+   "folders": 1,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 3,
+   "legends": 0,
+   "matrices": 3,
+   "notes": 0,
+   "skipped": {
+    "curves": 2,
+    "empty_sheets": 0,
+    "formulas": 8,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 3,
+   "texts": 0
+  }
+ },
+ "originlab/gid420/gid420.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 1,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 1,
+   "matrices": 0,
+   "notes": 0,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 1,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "originlab/gid47/3D Pie Chart of a Population Study.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 1,
+   "graphs3d": 0,
+   "matrices": 0,
+   "notes": 0,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 1
+  }
+ },
+ "originlab/gid70/gid70.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 4,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 6,
+   "matrices": 2,
+   "notes": 1,
+   "tables": 0
+  },
+  "qti": {
+   "curves": 6,
+   "dropped": [],
+   "folders": 4,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 6,
+   "legends": 0,
+   "matrices": 2,
+   "notes": 1,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 0,
+   "texts": 0
+  }
+ },
+ "originlab/gid83/gid83.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 1,
+   "matrices": 0,
+   "notes": 1,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 2,
+   "dropped": [],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 2,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ },
+ "originlab/pid590_openGL/pid590_openGL.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 1,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 4,
+   "matrices": 1,
+   "notes": 2,
+   "tables": 3
+  },
+  "qti": {
+   "curves": 4,
+   "dropped": [],
+   "folders": 1,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 4,
+   "legends": 0,
+   "matrices": 1,
+   "notes": 2,
+   "skipped": {
+    "curves": 1,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 3,
+   "texts": 0
+  }
+ },
+ "originlab/pid985/pid985_method1.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 1,
+   "matrices": 0,
+   "notes": 1,
+   "tables": 3
+  },
+  "qti": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 0,
+   "graphs3d": 1,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 11,
+    "empty_sheets": 0,
+    "formulas": 11,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 3,
+   "texts": 0
+  }
+ },
+ "originlab/pid985/pid985_method2.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 0,
+   "graphs3d": 1,
+   "matrices": 0,
+   "notes": 1,
+   "tables": 3
+  },
+  "qti": {
+   "curves": 12,
+   "dropped": [],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 1,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 8,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 3,
+   "texts": 5
+  }
+ },
+ "scidavis/Histo.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 4,
+   "graphs3d": 0,
+   "matrices": 11,
+   "notes": 0,
+   "tables": 30
+  },
+  "qti": {
+   "curves": 14,
+   "dropped": [
+    {
+     "kind": "graphs",
+     "reason": "no curves",
+     "window": "Graph11"
+    }
+   ],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 3,
+   "graphs3d": 0,
+   "legends": 1,
+   "matrices": 1,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 10,
+    "formulas": 16,
+    "functions": 0,
+    "graphs": 1,
+    "graphs3d": 0
+   },
+   "tables": 30,
+   "texts": 1
+  }
+ },
+ "scidavis/USstates.opj": {
+  "json": {
+   "dropped": [],
+   "folders": 0,
+   "format": "json",
+   "functions": 0,
+   "graphs": 1,
+   "graphs3d": 0,
+   "matrices": 0,
+   "notes": 0,
+   "tables": 1
+  },
+  "qti": {
+   "curves": 1,
+   "dropped": [],
+   "folders": 0,
+   "format": "qti",
+   "graphs": 1,
+   "graphs3d": 0,
+   "legends": 0,
+   "matrices": 0,
+   "notes": 0,
+   "skipped": {
+    "curves": 0,
+    "empty_sheets": 0,
+    "formulas": 0,
+    "functions": 0,
+    "graphs": 0,
+    "graphs3d": 0
+   },
+   "tables": 1,
+   "texts": 0
+  }
+ }
+}
