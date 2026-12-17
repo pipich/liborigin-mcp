@@ -1,7 +1,6 @@
 """The writer "json": the project model (model.py) as JSON: {"model": "liborigin", "version", "project"}.
 
-Dates and times are ISO 8601 text, an empty or non-finite cell null. Graphs are not in the model yet: counted in
-the report's "skipped".
+Dates and times are ISO 8601 text, an empty or non-finite cell null.
 """
 
 import dataclasses
@@ -59,13 +58,18 @@ def write(source, target=None, values=True) -> dict:
     return {"target": str(target), "tables": sum(len(b.sheets) for b in project.workbooks),
             "matrices": sum(len(x.sheets) for x in project.matrices), "notes": len(project.notes),
             "folders": folders(project.folder), "functions": len(project.functions),
-            "skipped": {"graphs": project.file.graphCount()}, "dropped": []}
+            "graphs": sum(1 for g in project.graphs if not _three_d(g)),
+            "graphs3d": sum(1 for g in project.graphs if _three_d(g)), "dropped": []}
+
+
+def _three_d(graph):
+    return graph.is_3d or any(layer.is_3d for layer in graph.layers)
 
 
 register(Writer(
     name="json", extensions=(".json",),
-    description="the project model as JSON: folders, worksheets and workbooks, matrices, notes, functions, "
-                "Results Log (graphs not yet)",
-    supports=("folders", "tables", "matrices", "notes", "results_log"),
+    description="the project model as JSON: folders, worksheets and workbooks, matrices, graphs, notes, functions, "
+                "Results Log",
+    supports=("folders", "tables", "matrices", "notes", "results_log", "graphs", "graphs3d"),
     write=write,
     options={"values": "bool, default true: the cell values (false: their count only)"}))

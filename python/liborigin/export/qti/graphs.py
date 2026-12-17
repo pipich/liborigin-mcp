@@ -8,36 +8,35 @@ QtiSAS reads a 2-D layer line by line (ApplicationWindow::openGraph) and a 3-D p
 
 import math as _math
 import re as _re
+from dataclasses import replace as _replace
 
-from ... import Color, GraphAxis, GraphCurve, palette_rgb, text_to_html, text_to_plain
+from ... import text_to_html, text_to_plain
 
-_P = GraphCurve.Plot
 # QtiSAS Graph::CurveType
 _LINE, _SCATTER, _LINE_SYMBOLS, _VBARS, _AREA, _SPLINE, _HSTEPS, _HBARS, _ERRORBARS, _VSTEPS, _BSPLINE, _BEZIER = \
     0, 1, 2, 3, 4, 7, 8, 10, 12, 15, 23, 24
-_CURVE_TYPE = {_P.Line.value: _LINE, _P.LineSeries.value: _LINE, _P.Scatter.value: _SCATTER,
-               _P.LineSymbol.value: _LINE_SYMBOLS, _P.Column.value: _VBARS, _P.ColumnStack.value: _VBARS,
-               _P.ColumnFloat.value: _VBARS, _P.Bar.value: _HBARS, _P.BarStack.value: _HBARS,
-               _P.Area.value: _AREA, _P.AreaStack.value: _AREA,
-               _P.Line3D.value: _LINE}  # in a 2-D graph: a 3-D graph's line drawn in 2-D (a 3-D waterfall)
-_ERROR_BARS = {_P.ErrorBar.value: 1, _P.YErrorBar.value: 1, _P.XErrorBar.value: 0}   # → ErrorBarsCurve orientation
-_COLOR_MAPS = {_P.MatrixImage.value, _P.Contour.value, _P.SurfaceColorMap.value, _P.SurfaceColorFill.value,
-               _P.XYZContour.value}
+_CURVE_TYPE = {"Line": _LINE, "LineSeries": _LINE, "Scatter": _SCATTER,
+               "LineSymbol": _LINE_SYMBOLS, "Column": _VBARS, "ColumnStack": _VBARS,
+               "ColumnFloat": _VBARS, "Bar": _HBARS, "BarStack": _HBARS,
+               "Area": _AREA, "AreaStack": _AREA,
+               "Line3D": _LINE}  # in a 2-D graph: a 3-D graph's line drawn in 2-D (a 3-D waterfall)
+_ERROR_BARS = {"ErrorBar": 1, "YErrorBar": 1, "XErrorBar": 0}   # → ErrorBarsCurve orientation
+_COLOR_MAPS = {"MatrixImage", "Contour", "SurfaceColorMap", "SurfaceColorFill",
+               "XYZContour"}
 # Origin's 3-D plot types → QtiSAS Graph3D style ("Style" line)
-_STYLE_3D = {_P.Surface3D.value: "filledmesh", _P.SurfaceColorMap.value: "filledmesh",
-             _P.SurfaceColorFill.value: "filled", _P.SurfaceWireframe.value: "wireframe",
-             _P.Mesh3D.value: "wireframe", _P.SurfaceBars.value: "bars\t0.007\t1\t1",
-             _P.Bar3D.value: "bars\t0.007\t1\t1", _P.Scatter3D.value: "points\t5\t1",
-             _P.ScatterAndErrorBar3D.value: "points\t5\t1", _P.Line3D.value: "points\t3\t1"}
-_SURFACE_COLOR_MAP, _SURFACE_COLOR_FILL, _SURFACE_BARS = 0, 1, 3  # liborigin.SurfaceProperties.Type
-_SURFACE_TYPE = [_P.Surface3D.value, _P.SurfaceColorMap.value, _P.SurfaceColorFill.value,
-                 _P.SurfaceWireframe.value, _P.SurfaceBars.value]
+_STYLE_3D = {"Surface3D": "filledmesh", "SurfaceColorMap": "filledmesh",
+             "SurfaceColorFill": "filled", "SurfaceWireframe": "wireframe",
+             "Mesh3D": "wireframe", "SurfaceBars": "bars\t0.007\t1\t1",
+             "Bar3D": "bars\t0.007\t1\t1", "Scatter3D": "points\t5\t1",
+             "ScatterAndErrorBar3D": "points\t5\t1", "Line3D": "points\t3\t1"}
+_SURFACE_COLOR_MAP, _SURFACE_COLOR_FILL, _SURFACE_BARS = "ColorMap3D", "ColorFill", "Bars"  # Curve.surface_type
+_SURFACE_TYPE = ["Surface3D", "SurfaceColorMap", "SurfaceColorFill",
+                 "SurfaceWireframe", "SurfaceBars"]
 
-_LC = GraphCurve.LineConnect
 # a line's connection → a QtiSAS curve type of its own (splines, steps), or a scatter (no line)
-_CONNECT_TYPE = {_LC.Spline.value: _SPLINE, _LC.BSpline.value: _BSPLINE, _LC.Bezier.value: _BEZIER,
-                 _LC.StepHorizontal.value: _HSTEPS, _LC.StepHCenter.value: _HSTEPS,
-                 _LC.StepVertical.value: _VSTEPS, _LC.StepVCenter.value: _VSTEPS, _LC.NoLine.value: _SCATTER}
+_CONNECT_TYPE = {"Spline": _SPLINE, "BSpline": _BSPLINE, "Bezier": _BEZIER,
+                 "StepHorizontal": _HSTEPS, "StepHCenter": _HSTEPS,
+                 "StepVertical": _VSTEPS, "StepVCenter": _VSTEPS, "NoLine": _SCATTER}
 # Origin line style → QtiSAS pen style index (Qt::PenStyle - 1)
 _PEN = {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 1, 6: 2, 7: 3}
 # Origin symbol shape → QtiSAS SymbolBox index (0 none, 1 ellipse, 2 rect, 3 diamond, 4 triangle, 5 down triangle,
@@ -45,10 +44,10 @@ _PEN = {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 1, 6: 2, 7: 3}
 _SYMBOL = {0: 0, 1: 2, 2: 1, 3: 4, 4: 5, 5: 3, 6: 8, 7: 9, 8: 12, 9: 10, 10: 11, 13: 7, 14: 6, 15: 7, 16: 14,
            17: 13, 18: 3, 19: 1}
 # Origin axis scale → QtiSAS ScaleTransformation::Type
-_SCALE = {GraphAxis.Scale.Linear.value: 0, GraphAxis.Scale.Log10.value: 1, GraphAxis.Scale.Ln.value: 2,
-          GraphAxis.Scale.Log2.value: 3, GraphAxis.Scale.Reciprocal.value: 4,
-          GraphAxis.Scale.OffsetReciprocal.value: 4, GraphAxis.Scale.Probability.value: 5,
-          GraphAxis.Scale.Probit.value: 5, GraphAxis.Scale.Logit.value: 6}
+_SCALE = {"Linear": 0, "Log10": 1, "Ln": 2,
+          "Log2": 3, "Reciprocal": 4,
+          "OffsetReciprocal": 4, "Probability": 5,
+          "Probit": 5, "Logit": 6}
 # Origin tick direction → QtiSAS ScaleDraw::TicksStyle (None 0, Out 1, Both 2, In 3)
 _TICKS = {0: 0, 1: 3, 2: 1, 3: 2}
 _FONT = "Arial"
@@ -82,25 +81,8 @@ def _line(text):
 
 
 def _hex(color, index=0, default="#000000"):
-    """A curve's color as #rrggbb: palette and custom colors as they are, an incrementing / automatic color as the
-    palette color of the curve's place in the layer (Origin's order: black, red, green, blue, ...)."""
-    kind = color.type
-    if kind in (Color.ColorType.Regular, Color.ColorType.Custom):
-        return color.hex() or default
-    if kind in (Color.ColorType.Increment, Color.ColorType.Automatic):
-        start = color.starting if kind == Color.ColorType.Increment else 0
-        r, g, b = palette_rgb((start + index) % 24)
-        return f"#{r:02x}{g:02x}{b:02x}"
-    return default
-
-
-def _palette_hex(index, default="#000000"):
-    """A bare palette index (axis, tick and grid colors); 247 or out of the palette: `default`."""
-    try:
-        r, g, b = palette_rgb(index)
-        return f"#{r:02x}{g:02x}{b:02x}"
-    except (ValueError, TypeError):
-        return default
+    """A curve's color (model.Color) as #rrggbb at the curve's place `index` in the layer; else `default`."""
+    return color.rgb(index) or default
 
 
 def _points(size):
@@ -108,14 +90,12 @@ def _points(size):
     return max(6, min(48, round(size / 2))) if size else 11
 
 
-def _rich(text, layer, file):
-    """An Origin text (axis title, label) for QtiSAS: plain text, or Qt rich text when it has formatting (super- and
-    subscripts, bold, Greek); Origin's %(...) references stay for QtiSAS to fill in where it can."""
-    plain = text_to_plain(text, layer, file)
-    html = text_to_html(text)
-    if _re.search(r"<(sup|sub|b|i|u|font)\b", html):
-        return _qtisas_text(html)
-    return plain
+def _rich(text):
+    """A text label (model.Text: axis title, label) for QtiSAS: plain text, or Qt rich text when it has formatting
+    (super- and subscripts, bold, Greek); Origin's %(...) references stay for QtiSAS to fill in where it can."""
+    if _re.search(r"<(sup|sub|b|i|u|font)\b", text.html):
+        return _qtisas_text(text.html)
+    return text.plain
 
 
 def _qtisas_text(html):
@@ -210,10 +190,10 @@ class Sources:
     def add_categories(self, layer):
         """The columns a 3-D layer plots as x and y (text columns among them get a column of positions)."""
         for curve in layer.curves:
-            kind, name, index = self._split(curve.dataName)
+            kind, name, index = self._split(curve.data)
             if kind not in ("T_", "E_"):
                 continue
-            for column in (curve.xColumnName, curve.yColumnName):
+            for column in (curve.x_column, curve.y_column):
                 if column:
                     self.categories |= {(("T", name), column), (("E", name, index), column)}
 
@@ -242,7 +222,7 @@ def _scale_lines(layer, color_range=None):
     """The four "scale" lines: Origin's x axis on bottom and top, y on left and right; with a color map, the right
     axis is its color bar and gets the matrix's value range (`color_range`)."""
     out = []
-    for qaxis, axis in ((_LEFT, layer.yAxis), (_RIGHT, layer.yAxis), (_BOTTOM, layer.xAxis), (_TOP, layer.xAxis)):
+    for qaxis, axis in ((_LEFT, layer.y_axis), (_RIGHT, layer.y_axis), (_BOTTOM, layer.x_axis), (_TOP, layer.x_axis)):
         if qaxis == _RIGHT and color_range:
             lo, hi = color_range
             out.append(f"scale\t{qaxis}\t{lo!r}\t{hi!r}\t0\t5\t4\t0\t0\n")
@@ -252,33 +232,34 @@ def _scale_lines(layer, color_range=None):
         if kind == 0 and axis.step > 0 and (hi - lo) / axis.step <= 40:
             step, major = axis.step, int(round((hi - lo) / axis.step)) + 1
         else:
-            step, major = 0, max(2, min(20, axis.majorTicks or 5))
-        minor = max(0, min(20, axis.minorTicks))
+            step, major = 0, max(2, min(20, axis.major_ticks or 5))
+        minor = max(0, min(20, axis.minor_ticks))
         out.append(f"scale\t{qaxis}\t{lo!r}\t{hi!r}\t{step!r}\t{major}\t{minor}\t{kind}\t{int(inverted)}\n")
     return out
 
 
 def _grid_line(layer):
-    x, y = layer.xAxis, layer.yAxis
+    x, y = layer.x_axis, layer.y_axis
 
     def pen(grid, default):
-        return f"{_palette_hex(grid.color, default)}\t{_PEN.get(grid.style, 0)}\t{max(0.1, grid.width or 0.5)}"
-    return ("grid\t" + "\t".join(str(int(not g.hidden)) for g in (x.majorGrid, x.minorGrid, y.majorGrid, y.minorGrid))
-            + f"\t{pen(x.majorGrid, '#a0a0a4')}\t{pen(x.minorGrid, '#d0d0d0')}"
-            + f"\t{pen(y.majorGrid, '#a0a0a4')}\t{pen(y.minorGrid, '#d0d0d0')}\t0\t0\t{_BOTTOM}\t{_LEFT}\t0\n")
+        return f"{grid.color or default}\t{_PEN.get(grid.style, 0)}\t{max(0.1, grid.width or 0.5)}"
+    return ("grid\t" + "\t".join(str(int(not g.hidden))
+                                  for g in (x.major_grid, x.minor_grid, y.major_grid, y.minor_grid))
+            + f"\t{pen(x.major_grid, '#a0a0a4')}\t{pen(x.minor_grid, '#d0d0d0')}"
+            + f"\t{pen(y.major_grid, '#a0a0a4')}\t{pen(y.minor_grid, '#d0d0d0')}\t0\t0\t{_BOTTOM}\t{_LEFT}\t0\n")
 
 
 def _text_widget(text, box, layer, frame, auto_update=False):
     """A <Legend> block (QtiSAS's text label; the legend when `auto_update`) at the Origin box's place."""
     r = frame
-    x = _scale_position(layer.xAxis, box.clientRect.left, r.left, r.right) if r.isValid() else layer.xAxis.min
-    y = _scale_position(layer.yAxis, box.clientRect.top, r.bottom, r.top) if r.isValid() else layer.yAxis.max
-    border = {"None_": 0, "Shadow": 2}.get(box.borderType.name, 1)
-    color = box.color.hex() if box.color.type in (Color.ColorType.Regular, Color.ColorType.Custom) else None
+    x = _scale_position(layer.x_axis, box.rect.left, r.left, r.right) if r else layer.x_axis.min
+    y = _scale_position(layer.y_axis, box.rect.top, r.bottom, r.top) if r else layer.y_axis.max
+    border = {"None_": 0, "Shadow": 2}.get(box.border, 1)
+    color = box.color.hex
     return ["<Legend>\n", f"<Frame>{border}</Frame>\n", "<Color>#000000</Color>\n", "<FrameWidth>1</FrameWidth>\n",
             "<LineStyle>0</LineStyle>\n", f"<x>{x!r}</x>\n", f"<y>{y!r}</y>\n", "<attachTo>1</attachTo>\n",
             "<onTop>1</onTop>\n", "<visible>1</visible>\n", "<Text>\n", text, "\n</Text>\n",
-            f"<Font>{_FONT}\t{_points(box.fontSize)}\t400\t0\t0\t0</Font>\n",
+            f"<Font>{_FONT}\t{_points(box.font_size)}\t400\t0\t0\t0</Font>\n",
             f"<TextColor>{color or '#000000'}</TextColor>\n", "<Background>#ffffff</Background>\n",
             f"<Alpha>{0 if border == 0 else 255}</Alpha>\n", f"<Angle>{box.rotation % 360}</Angle>\n",
             f"<AutoUpdate>{int(auto_update)}</AutoUpdate>\n", "<TeXOutput>0</TeXOutput>\n", "</Legend>\n"]
@@ -302,21 +283,20 @@ def _legend_text(text, numbers):
 def _curve_line(x_name, y_name, kind, curve, color, index, bar=(0, 1)):
     """A "curve" line: columns, type and layout (Graph::saveCurveLayout's order), axes, rows, visibility. `bar`: the
     curve's place among the layer's side-by-side columns (or bars) and their number."""
-    symbol = _SYMBOL.get(curve.symbolShape, 1) if kind in (_SCATTER, _LINE_SYMBOLS) else 0
+    symbol = _SYMBOL.get(curve.symbol_shape, 1) if kind in (_SCATTER, _LINE_SYMBOLS) else 0
     if kind == _SCATTER and symbol == 0:
         symbol = 1
     connect = {_SCATTER: 0, _HSTEPS: 3, _VSTEPS: 5, _SPLINE: 4}.get(kind, 1)
-    width = max(1.0, curve.lineWidth)
-    symbol_color = _hex(curve.symbolColor, index, color) if curve.symbolColor.type != Color.ColorType.None_ \
-        else color
-    fill = symbol_color if curve.symbolInterior == 0 else "-1"
-    size = max(3, round(curve.symbolSize * 0.75)) if curve.symbolSize else 7
+    width = max(1.0, curve.line_width)
+    symbol_color = _hex(curve.symbol_color, index, color) if curve.symbol_color.kind != "none" else color
+    fill = symbol_color if curve.symbol_interior == 0 else "-1"
+    size = max(3, round(curve.symbol_size * 0.75)) if curve.symbol_size else 7
     area, area_color, pattern = 0, "#000000", 0
-    if kind in (_VBARS, _HBARS, _AREA) or curve.fillArea:
-        area = round(1 - curve.fillAreaTransparency / 100, 3) if curve.fillAreaTransparency else 1
-        area_color = _hex(curve.fillAreaColor, index, color)
+    if kind in (_VBARS, _HBARS, _AREA) or curve.fill_area:
+        area = round(1 - curve.fill_transparency / 100, 3) if curve.fill_transparency else 1
+        area_color = _hex(curve.fill_color, index, color)
     line_color = color if kind != _SCATTER else symbol_color
-    fields = [x_name, y_name, kind, connect, line_color, _PEN.get(curve.lineStyle, 0), width, size, symbol,
+    fields = [x_name, y_name, kind, connect, line_color, _PEN.get(curve.line_style, 0), width, size, symbol,
               symbol_color, fill, area, area_color, pattern]
     if kind <= _LINE_SYMBOLS:
         fields.append(max(1.0, min(width, 3.0)))
@@ -340,7 +320,7 @@ def _spectrogram(matrix, contour):
     return out
 
 
-def _layer(file, layer, page, window_size, sources, stats, offset=(0, 0), need=None, bounds=None, depth=None,
+def _layer(layer, page, window_size, sources, stats, offset=(0, 0), need=None, bounds=None, depth=None,
            waterfall=False):
     """One <graph> block, or None when the layer has nothing QtiSAS can draw. The canvas is Origin's layer frame
     moved by `offset`; `need` (a list) gets the pixels its axes lack at the window's left, top, right and bottom;
@@ -351,9 +331,9 @@ def _layer(file, layer, page, window_size, sources, stats, offset=(0, 0), need=N
     page_w, page_h = page
     win_w, win_h = window_size
     sx, sy = win_w / page_w, win_h / page_h
-    r = layer.clientRect
-    if r.isValid() and r.width() > 0 and r.height() > 0:
-        cx, cy, cw, ch = round(r.left * sx), round(r.top * sy), round(r.width() * sx), round(r.height() * sy)
+    r = layer.rect
+    if r and r.width > 0 and r.height > 0:
+        cx, cy, cw, ch = round(r.left * sx), round(r.top * sy), round(r.width * sx), round(r.height * sy)
     else:
         cx, cy, cw, ch = 70, 30, win_w - 100, win_h - 90
     if depth:
@@ -363,67 +343,66 @@ def _layer(file, layer, page, window_size, sources, stats, offset=(0, 0), need=N
         cx, cy = cx + round(shift_x * d / (n - 1)), cy + shift_y - round(shift_y * d / (n - 1))
     back = bool(depth and depth[0] > 0)
     cx, cy = cx + offset[0], cy + offset[1]
-    x, y = layer.xAxis, layer.yAxis
-    shown = {_BOTTOM: not x.formatAxis[0].hidden, _TOP: not x.formatAxis[1].hidden,
-             _LEFT: not y.formatAxis[0].hidden, _RIGHT: not y.formatAxis[1].hidden}
-    labels = {_BOTTOM: shown[_BOTTOM] and x.tickAxis[0].showMajorLabels,
-              _TOP: shown[_TOP] and x.tickAxis[1].showMajorLabels,
-              _LEFT: shown[_LEFT] and y.tickAxis[0].showMajorLabels,
-              _RIGHT: shown[_RIGHT] and y.tickAxis[1].showMajorLabels}
+    x, y = layer.x_axis, layer.y_axis
+    shown = {_BOTTOM: not x.sides[0].hidden, _TOP: not x.sides[1].hidden,
+             _LEFT: not y.sides[0].hidden, _RIGHT: not y.sides[1].hidden}
+    labels = {_BOTTOM: shown[_BOTTOM] and x.sides[0].show_labels,
+              _TOP: shown[_TOP] and x.sides[1].show_labels,
+              _LEFT: shown[_LEFT] and y.sides[0].show_labels,
+              _RIGHT: shown[_RIGHT] and y.sides[1].show_labels}
     # Origin has no frame around the plot area of its own (the layer border is a box drawn as such, None in every
     # file seen): what looks like a frame are the axes on all four sides. An axis's "opposite line" is a bare line on
     # the other side. So: axis lines for the axes Origin shows (and opposite lines), a canvas frame only for a border.
-    bare = {_TOP: x.oppositeLine and not shown[_TOP], _RIGHT: y.oppositeLine and not shown[_RIGHT],
+    bare = {_TOP: x.opposite_line and not shown[_TOP], _RIGHT: y.opposite_line and not shown[_RIGHT],
             _BOTTOM: False, _LEFT: False}
     lined = {a: shown[a] or bare[a] for a in shown}
-    thickness = {_BOTTOM: x.formatAxis[0].thickness, _TOP: x.formatAxis[1].thickness,
-                 _LEFT: y.formatAxis[0].thickness, _RIGHT: y.formatAxis[1].thickness}
+    thickness = {_BOTTOM: x.sides[0].thickness, _TOP: x.sides[1].thickness,
+                 _LEFT: y.sides[0].thickness, _RIGHT: y.sides[1].thickness}
     shown_widths = [thickness[a] for a in lined if lined[a] and thickness[a] > 0]
     axis_width = round(max(0.5, min(5.0, max(shown_widths))) if shown_widths else 1.0, 2)
-    border = layer.borderType.name not in ("None_", "None")
+    border = layer.border not in ("None_", "None")
 
     curves, numbers, masters, spectrogram, right_bar, color_range, pie = [], {}, [], [], False, None, False
     # columns and bars Origin sets side by side (not stacked or floating): each kind its own group
-    side_by_side = {_P.Column.value: _VBARS, _P.Bar.value: _HBARS}
+    side_by_side = {"Column": _VBARS, "Bar": _HBARS}
     groups = {kind: [k for k, c in enumerate(layer.curves) if side_by_side.get(c.type) == kind]
               for kind in (_VBARS, _HBARS)}
     for k, c in enumerate(layer.curves, start=1):
         kind = _CURVE_TYPE.get(c.type)
-        color = _hex(c.lineColor, len(numbers))
-        if c.type == _P.Pie.value:
+        color = _hex(c.line_color, len(numbers))
+        if c.type == "Pie":
             # a pie is a layer of its own in QtiSAS: one pie, no other curves, no axes
-            column = sources.column(c.dataName, c.yColumnName)
+            column = sources.column(c.data, c.y_column)
             if column and sources.has_data(column) and not numbers:
                 curves.append(_pie_line(column, c))
                 numbers[k], pie = 1, True
                 break
-        elif c.type in _COLOR_MAPS and c.dataName.startswith("M_"):
-            matrix = sources.matrix(c.dataName)
+        elif c.type in _COLOR_MAPS and c.data.startswith("M_"):
+            matrix = sources.matrix(c.data)
             if matrix and not spectrogram:
-                spectrogram = _spectrogram(matrix, c.type in (_P.Contour.value, _P.XYZContour.value))
+                spectrogram = _spectrogram(matrix, c.type in ("Contour", "XYZContour"))
                 color_range = (sources.ranges.get(matrix) or ((), (), ()))[2] or None
                 right_bar = True
                 numbers[k] = len(numbers) + 1
                 continue
         elif c.type in _ERROR_BARS:
             # an error bar's "x" column is its curve's Y column (liborigin: ErrorBar 'B' 'C' for the curve A, B)
-            err = sources.column(c.dataName, c.yColumnName)
-            of = sources.column(c.xDataName or c.dataName, c.xColumnName)
+            err = sources.column(c.data, c.y_column)
+            of = sources.column(c.x_data or c.data, c.x_column)
             master = next((m for m in reversed(masters) if m[2] == of), None) or \
                 next((m for m in reversed(masters) if m[1] == of), masters[-1] if masters else None)
             if err and master and sources.has_data(err):
                 curves.append(f"ErrorBars\t{_ERROR_BARS[c.type]}\t{master[1]}\t{master[2]}\t{err}\t"
-                              f"{max(1.0, c.lineWidth)}\t8\t{color}\t1\t1\t1\t{master[0]}\n")
+                              f"{max(1.0, c.line_width)}\t8\t{color}\t1\t1\t1\t{master[0]}\n")
                 numbers[k] = len(numbers) + 1
                 continue
         elif kind is not None:
-            if kind in (_LINE, _LINE_SYMBOLS) and c.lineConnect in _CONNECT_TYPE:
-                kind = _CONNECT_TYPE[c.lineConnect] if kind == _LINE or c.lineConnect != _LC.NoLine.value \
+            if kind in (_LINE, _LINE_SYMBOLS) and c.line_connect in _CONNECT_TYPE:
+                kind = _CONNECT_TYPE[c.line_connect] if kind == _LINE or c.line_connect != "NoLine" \
                     else _SCATTER
             # no X column named: the Y column's X (Origin's 3-D waterfall lines name their Y and Z only)
-            xcol = sources.column(c.xDataName or c.dataName,
-                                  c.xColumnName or sources.x_of(c.xDataName or c.dataName, c.yColumnName))
-            ycol = sources.column(c.dataName, c.yColumnName)
+            xcol = sources.column(c.x_data or c.data, c.x_column or sources.x_of(c.x_data or c.data, c.y_column))
+            ycol = sources.column(c.data, c.y_column)
             if xcol and ycol and sources.has_data(xcol) and sources.has_data(ycol):
                 masters.append((len(numbers), xcol, ycol))
                 group = groups.get(side_by_side.get(c.type), [])
@@ -445,13 +424,12 @@ def _layer(file, layer, page, window_size, sources, stats, offset=(0, 0), need=N
     # the layer's widget: the canvas (Origin's layer frame) with room for the axes' numbers and titles
     titles = {}
     for qaxis, axis, side in ((_BOTTOM, x, 0), (_LEFT, y, 0), (_TOP, x, 1), (_RIGHT, y, 1)):
-        label = axis.formatAxis[side].label
-        titles[qaxis] = _line(_rich(label.text, layer, file)) if label.shown and label.text.strip() \
-            and not (pie or back) else ""
-    axis_colors = [_palette_hex(a.formatAxis[s].color) for a, s in ((y, 0), (y, 1), (x, 0), (x, 1))]
-    title_size = _points(x.formatAxis[0].label.fontSize)
-    tick_size = {_BOTTOM: _points(x.tickAxis[0].fontSize), _TOP: _points(x.tickAxis[1].fontSize),
-                 _LEFT: _points(y.tickAxis[0].fontSize), _RIGHT: _points(y.tickAxis[1].fontSize)}
+        label = axis.sides[side].label
+        titles[qaxis] = _line(_rich(label)) if label.shown and label.markup.strip() and not (pie or back) else ""
+    axis_colors = [a.sides[s].color or "#000000" for a, s in ((y, 0), (y, 1), (x, 0), (x, 1))]
+    title_size = _points(x.sides[0].label.font_size)
+    tick_size = {_BOTTOM: _points(x.sides[0].labels_font_size), _TOP: _points(x.sides[1].labels_font_size),
+                 _LEFT: _points(y.sides[0].labels_font_size), _RIGHT: _points(y.sides[1].labels_font_size)}
     # room for an axis: its numbers (about 4 characters wide, one high) and its title, in pixels from points
     def room(axis, across):
         numbers = (tick_size[axis] * (4.5 if across else 1.8)) if labels[axis] else 0
@@ -465,14 +443,13 @@ def _layer(file, layer, page, window_size, sources, stats, offset=(0, 0), need=N
     bound_w, bound_h = bounds or (win_w, win_h)
     gr, gb = min(bound_w, cx + cw + right), min(bound_h, cy + ch + bottom)
     sides = ((_LEFT, y, 0), (_RIGHT, y, 1), (_BOTTOM, x, 0), (_TOP, x, 1))
-    major = [0 if bare[q] else _TICKS.get(a.formatAxis[s].majorTicksType, 3) for q, a, s in sides]
-    minor = [0 if bare[q] else _TICKS.get(a.formatAxis[s].minorTicksType, 3) for q, a, s in sides]
-    background = layer.backgroundColor
-    bg = background.hex() if background.type in (Color.ColorType.Regular, Color.ColorType.Custom) else "#ffffff"
+    major = [0 if bare[q] else _TICKS.get(a.sides[s].major_ticks_type, 3) for q, a, s in sides]
+    minor = [0 if bare[q] else _TICKS.get(a.sides[s].minor_ticks_type, 3) for q, a, s in sides]
+    bg = layer.background.hex or "#ffffff"
 
     out = ["<graph>\n", f"ggeometry\t{gx}\t{gy}\t{gr - gx}\t{gb - gy}\n", "PlotTitle\t\t#000000\t4228\n",
            "<Antialiasing>1</Antialiasing>\n", "<Autoscaling>0</Autoscaling>\n", "<ScaleFonts>0</ScaleFonts>\n",
-           f"<GridOnTop>{int(layer.gridOnTop)}</GridOnTop>\n", "<MissingDataGap>1</MissingDataGap>\n",
+           f"<GridOnTop>{int(layer.grid_on_top)}</GridOnTop>\n", "<MissingDataGap>1</MissingDataGap>\n",
            "Background\t#ffffff\t0\n", "Margin\t0\n", "Border\t0\t#000000\n",
            _re.sub(r"^grid(\t\d){4}", "grid\t0\t0\t0\t0", _grid_line(layer)) if back else _grid_line(layer),
            "EnabledAxes\t" + "".join(f"{int(lined[a] or (a == _RIGHT and right_bar))}\t"
@@ -499,11 +476,11 @@ def _layer(file, layer, page, window_size, sources, stats, offset=(0, 0), need=N
                                              for a in (_LEFT, _RIGHT, _BOTTOM, _TOP)) + "\n"]
 
     legend = layer.legend
-    if legend.text.strip() and legend.shown and not back:
-        out += _text_widget(_legend_text(legend.text, numbers), legend, layer, r, auto_update=False)
+    if legend.markup.strip() and legend.shown and not back:
+        out += _text_widget(_legend_text(legend.markup, numbers), legend, layer, r, auto_update=False)
         stats["legends"] += 1
     for box in layer.texts:
-        text = _rich(box.text, layer, file)
+        text = _rich(box)
         if text.strip() and box.shown and not back:
             out += _text_widget(text, box, layer, r)
             stats["texts"] += 1
@@ -519,14 +496,13 @@ def _pie_line(column, curve):
     direction, radius (% of the canvas), the 3-D look (view angle, thickness), the slices' first color and the
     labels' format; all the rows (end row -1)."""
     p = curve.pie
-    fill = curve.fillAreaColor
-    first = fill.starting if fill.type == Color.ColorType.Increment else \
-        fill.regular if fill.type == Color.ColorType.Regular else 0
-    width = round(max(0.5, curve.lineWidth), 2)
-    fields = ["PieCurve", column, width, _hex(curve.lineColor), "SolidLine", 0, max(10, min(100, p.radius)), first,
-              0, -1, 1, p.rotation % 360, p.viewAngle, p.thickness, p.horizontalOffset, p.distance,
-              int(not p.clockwiseRotation), int(p.formatAutomatic), int(p.formatValues), int(p.formatPercentages),
-              int(p.formatCategories), 1]
+    fill = curve.fill_color
+    first = fill.start if fill.kind == "increment" else fill.regular if fill.kind == "regular" else 0
+    width = round(max(0.5, curve.line_width), 2)
+    fields = ["PieCurve", column, width, _hex(curve.line_color), "SolidLine", 0, max(10, min(100, p.radius)), first,
+              0, -1, 1, p.rotation % 360, p.view_angle, p.thickness, p.horizontal_offset, p.distance,
+              int(not p.clockwise), int(p.format_automatic), int(p.format_values), int(p.format_percentages),
+              int(p.format_categories), 1]
     return "\t".join(map(str, fields)) + "\n"
 
 
@@ -537,59 +513,46 @@ def drop_reason(graph):
     curves = [c for layer in graph.layers for c in layer.curves]
     if not curves:
         return "no curves"
-    if all(not c.dataName for c in curves):
+    if all(not c.data for c in curves):
         return "plots a virtual matrix: the file does not say which worksheet data it uses"
     kinds = []
     for c in curves:
-        try:
-            kind = _P(c.type).name
-        except ValueError:
-            kind = str(c.type)
-        if kind not in kinds:
-            kinds.append(kind)
+        if c.type not in kinds:
+            kinds.append(c.type)
     return "no curve QtiSAS can draw (" + ", ".join(kinds) + ")"
 
 
 def is_ternary(graph):
     """A ternary graph (2-D, contour or 3-D color map surface), by its template: QtiSAS has no ternary axes and drew
     two of its three components as x and y. 'TERNARY', 'TernaryCo', 'GLCMAPTER' (not every '...TER': 'SCATTER')."""
-    template = graph.templateName.upper()
+    template = graph.template.upper()
     return "TERN" in template or template.startswith("GLCMAPTER")
 
 
 _WATERFALL = (0.1, 0.2)  # a waterfall's shift from the front to the back, of the canvas (QtiSAS's default)
 
 
-class _LayerView:
-    """A layer with some of its curves: one depth of a waterfall."""
-
-    def __init__(self, layer, curves):
-        self._layer, self.curves = layer, curves
-
-    def __getattr__(self, name):
-        return getattr(self._layer, name)
-
-
 def _waterfall_depths(graph):
     """The curves at each depth of Origin's 3-D waterfall ('WATER3D', 'glWater3D'), front first: [[curve index]]; None
     for other graphs. A waterfall's curves with a Z column (3-D lines, at Z 1, 2, ...) and those without (areas) are
     each in depth order, so the k-th of each is at depth k: a simulation's area and the data's line together."""
-    if len(graph.layers) != 1 or "WATER3D" not in graph.templateName.upper():
+    if len(graph.layers) != 1 or "WATER3D" not in graph.template.upper():
         return None
     groups = {}
     for k, c in enumerate(graph.layers[0].curves):
-        groups.setdefault(bool(c.zColumnName), []).append(k)
+        groups.setdefault(bool(c.z_column), []).append(k)
     n = max((len(g) for g in groups.values()), default=0)
     if n < 2:
         return None
     return [[g[d] for g in groups.values() if d < len(g)] for d in range(n)]
 
 
-def graph_block(file, graph, name, date, geometry, caption, sources, stats):
-    """A 2-D Origin graph as a <multiLayer> block, or None when none of its layers has a curve QtiSAS can draw."""
+def graph_block(project, graph, name, date, geometry, caption, sources, stats):
+    """A 2-D Origin graph (model.Graph) as a <multiLayer> block, or None when none of its layers has a curve QtiSAS
+    can draw."""
     page_w, page_h = max(1, graph.width), max(1, graph.height)
-    frame = graph.frameRect
-    win_w = max(500, frame.width()) if frame.isValid() else 600
+    frame = graph.window.frame
+    win_w = max(500, frame[2]) if frame else 600
     win_h = round(win_w * page_h / page_w)
     # a first pass for the room the axes need: when Origin's layer frame leaves too little for their numbers and
     # titles (QtiSAS would cut them), the window grows by it and the layers move with it
@@ -601,16 +564,16 @@ def graph_block(file, graph, name, date, geometry, caption, sources, stats):
     native = bool(depths) and all(len(curves) == 1 for curves in depths)
     if native:
         depths = None
-    views = [(_LayerView(graph.layers[0], [graph.layers[0].curves[k] for k in depths[d]]), (d, len(depths)))
+    views = [(_replace(graph.layers[0], curves=[graph.layers[0].curves[k] for k in depths[d]]), (d, len(depths)))
              for d in reversed(range(len(depths)))] if depths else [(layer, None) for layer in graph.layers]
     for layer, depth in views:
-        _layer(file, layer, (page_w, page_h), (win_w, win_h), sources, dict.fromkeys(stats, 0), need=need,
+        _layer(layer, (page_w, page_h), (win_w, win_h), sources, dict.fromkeys(stats, 0), need=need,
                depth=depth, waterfall=native)
     dx, dy = max(0, need[0]), max(0, need[1])
     win_w, win_h = win_w + dx + max(0, need[2]), win_h + dy + max(0, need[3])
     layers = []
     for layer, depth in views:
-        block = _layer(file, layer, (page_w, page_h), (win_w - dx - max(0, need[2]), win_h - dy - max(0, need[3])),
+        block = _layer(layer, (page_w, page_h), (win_w - dx - max(0, need[2]), win_h - dy - max(0, need[3])),
                        sources, stats, offset=(dx, dy), bounds=(win_w, win_h), depth=depth, waterfall=native)
         if block:
             layers.append(block)
@@ -707,20 +670,18 @@ def _grid_xyz(xs, ys, zs):
     return side, side, data, (x1, x2, y1, y2)
 
 
-def _sheet_values(file, data_name, column):
+def _sheet_values(project, data_name, column):
     """The values of a worksheet column a curve names ('T_Data1', 'E_Book1@2'), or None."""
     kind, name, index = Sources._split(data_name)
     sheets = []
     if kind in ("T_", "E_"):
-        sheets += [file.spread(i) for i in range(file.spreadCount()) if file.spread(i).name == name]
-        for i in range(file.excelCount()):
-            book = file.excel(i)
-            if book.name == name and 0 <= index < len(book.sheets):
-                sheets.append(book.sheets[index])
+        books = [b for b in project.workbooks if b.window.name == name]
+        sheets += [b.sheets[0] for b in books if b.kind == "worksheet"]
+        sheets += [b.sheets[index] for b in books if b.kind == "workbook" and 0 <= index < len(b.sheets)]
     for sheet in sheets:
         for c in sheet.columns:
             if c.name == column:
-                return c.values()
+                return c.values
     return None
 
 
@@ -733,15 +694,15 @@ def _limits(axis, values):
     return lo, hi
 
 
-def _gridded_matrix(file, curve, graph_name, date, sources):
+def _gridded_matrix(project, curve, graph_name, date, sources):
     """(a hidden .qti <matrix> block, its name) of a surface of XYZ worksheet columns, gridded (_grid_xyz); None when
     they cannot be."""
     from ...interpret import one_line
     from ...model import MatrixSheet, Window
     from .project import _matrix  # project imports this module
-    columns = [_sheet_values(file, curve.xDataName or curve.dataName, curve.xColumnName),
-               _sheet_values(file, curve.dataName, curve.yColumnName),
-               _sheet_values(file, curve.dataName, curve.zColumnName)]
+    columns = [_sheet_values(project, curve.x_data or curve.data, curve.x_column),
+               _sheet_values(project, curve.data, curve.y_column),
+               _sheet_values(project, curve.data, curve.z_column)]
     gridded = _grid_xyz(*columns) if all(columns) else None
     if not gridded:
         return None
@@ -753,20 +714,20 @@ def _gridded_matrix(file, curve, graph_name, date, sources):
         name = f"{graph_name}-grid{n}"
     sheet = MatrixSheet(name=name, index=0, rows=rows, columns=cols, x=(x1, x2), y=(y1, y2),
                         values=[v if _math.isfinite(v) else None for v in data])
-    label = f"{curve.zColumnName} of {curve.dataName[2:]}, gridded for {graph_name}"
+    label = f"{curve.z_column} of {curve.data[2:]}, gridded for {graph_name}"
     window = Window(name=name, label=one_line(text_to_plain(label)), title="Both", hidden=True)
     block = _matrix(name, window, sheet, False, date, sources, ("grid", name))
     return (block, name) if block else None
 
 
-def graph3d_block(file, graph, name, date, geometry, caption, sources, stats):
+def graph3d_block(project, graph, name, date, geometry, caption, sources, stats):
     """A 3-D Origin graph as a <SurfacePlot> block: its first curve QtiSAS can draw — a matrix as a surface, or a
     table's X, Y and Z columns as points; None when it has none."""
     for layer in graph.layers:
         for k, c in enumerate(layer.curves):
             matrix_block = ""
-            matrix = sources.matrix(c.dataName)
-            if matrix in sources.masks and any(d.dataName[:2] in ("T_", "E_") for d in layer.curves[k + 1:]):
+            matrix = sources.matrix(c.data)
+            if matrix in sources.masks and any(d.data[:2] in ("T_", "E_") for d in layer.curves[k + 1:]):
                 # a 0 / 1 matrix under worksheet data: Origin's map drawn flat as the base of the data (3-D bars or
                 # a scatter over a map); QtiSAS draws one dataset and cannot lay a surface flat: the data
                 continue
@@ -776,52 +737,52 @@ def graph3d_block(file, graph, name, date, geometry, caption, sources, stats):
                 steps = sources.steps.get(matrix, ())
             else:
                 # text x / y (categories): the positions _table wrote for them, as Origin places them
-                xdata = c.xDataName or c.dataName
-                cols = [sources.position(xdata, c.xColumnName) or sources.column(xdata, c.xColumnName),
-                        sources.position(c.dataName, c.yColumnName) or sources.column(c.dataName, c.yColumnName),
-                        sources.column(c.dataName, c.zColumnName)]
+                xdata = c.x_data or c.data
+                cols = [sources.position(xdata, c.x_column) or sources.column(xdata, c.x_column),
+                        sources.position(c.data, c.y_column) or sources.column(c.data, c.y_column),
+                        sources.column(c.data, c.z_column)]
                 if not all(cols):
                     continue
                 association = f"{cols[0]}(X),{cols[1]}(Y),{cols[2]}(Z)"
                 values = tuple(sources.ranges.get(col, ()) for col in cols)
                 steps = tuple(sources.steps[col] for col in cols[:2] if col in sources.steps)
-                if (c.type in _SURFACE_TYPE or c.type == _P.Mesh3D.value) and c.surface.type != _SURFACE_BARS:
-                    gridded = _gridded_matrix(file, c, name, date, sources)
+                if (c.type in _SURFACE_TYPE or c.type == "Mesh3D") and c.surface_type != _SURFACE_BARS:
+                    gridded = _gridded_matrix(project, c, name, date, sources)
                     if gridded:
                         matrix_block, matrix = gridded
                         association = f"matrix<{matrix}>"
                         values = sources.ranges[matrix]
             style = _STYLE_3D.get(c.type, "filledmesh" if matrix else "points\t5\t1")
-            if c.surface.type == _SURFACE_BARS or "3DBARS" in graph.templateName.upper():
+            if c.surface_type == _SURFACE_BARS or "3DBARS" in graph.template.upper():
                 # 3-D bars (the curve's surface type, or the template '3DBARS', 'gl3DBars'): the curve is a Mesh3D,
                 # which would be a wireframe; from worksheet columns QtiSAS draws a wireframe as a few loose lines
-                style = _STYLE_3D[_P.Bar3D.value]
-            elif c.type == _P.Mesh3D.value and c.surface.type in (_SURFACE_COLOR_MAP, _SURFACE_COLOR_FILL):
+                style = _STYLE_3D["Bar3D"]
+            elif c.type == "Mesh3D" and c.surface_type in (_SURFACE_COLOR_MAP, _SURFACE_COLOR_FILL):
                 # Origin draws one plot type, the mesh, as a wireframe or as a surface filled with the color map or
                 # one color, by its surface type: all mesh plots were grey wireframes
                 style = "filledmesh"
             fill = None
-            if style.startswith("filled") and c.surface.type == _SURFACE_COLOR_FILL:
-                fill = _hex(c.surface.frontColor, default="#808080")
+            if style.startswith("filled") and c.surface_type == _SURFACE_COLOR_FILL:
+                fill = _hex(c.surface_color, default="#808080")
             if style.startswith("points"):
                 # Origin's symbol size (points), as for 2-D curves; a fixed 3 pixels hid 3-D scatters
-                size = max(3, round(c.symbolSize * 0.75)) if c.symbolSize >= 1 else 5
+                size = max(3, round(c.symbol_size * 0.75)) if c.symbol_size >= 1 else 5
                 style = f"points\t{size}\t1"
             stats["curves"] += 1
             stats["curves_skipped"] += len(layer.curves) - 1
-            return matrix_block + _surface(name, date, geometry, caption, association, layer, values, style, file,
+            return matrix_block + _surface(name, date, geometry, caption, association, layer, values, style,
                                            min((x for x in steps if x > 0), default=None), fill)
         stats["curves_skipped"] += len(layer.curves)
     return None
 
 
-def _surface(name, date, geometry, caption, association, layer, values, style, file, step=None, fill=None):
+def _surface(name, date, geometry, caption, association, layer, values, style, step=None, fill=None):
     """A <SurfacePlot> block; `fill`: the one color of a surface Origin fills with a color, else the color map."""
-    axes = (layer.xAxis, layer.yAxis, layer.zAxis)
+    axes = (layer.x_axis, layer.y_axis, layer.z_axis)
     limits = [_limits(a, v) for a, v in zip(axes, values)]
     log = [int(_SCALE.get(a.scale, 0) == 1 and lo > 0) for a, (lo, hi) in zip(axes, limits)]
     span = [((_math.log10(hi) - _math.log10(lo)) if lg else (hi - lo)) or 1 for (lo, hi), lg in zip(limits, log)]
-    titles = [_line(text_to_plain(a.formatAxis[0].label.text, layer, file)) or t
+    titles = [_line(a.sides[0].label.plain) or t
               for a, t in zip(axes, ("X axis", "Y axis", "Z axis"))]
     font = f"{_FONT}\t9\t400\t0"
     if style.startswith("bars") and step:

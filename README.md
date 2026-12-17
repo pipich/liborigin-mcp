@@ -52,7 +52,7 @@ opj2qti project.opj                         # the same as -f qti
 ```
 
 The format `json` writes the project model (`liborigin.interpret.read`, `python/liborigin/model.py`): folders,
-worksheets and workbooks, matrices, notes, functions and the Results Log, as every writer reads them.
+worksheets and workbooks, matrices, graphs, notes, functions and the Results Log, as every writer reads them.
 
 From Python: `liborigin.convert("project.opj", "qti", "project.qti")`; `liborigin.formats()` lists the formats,
 their extensions, what each carries over and its options. A writer is a `liborigin.export.Writer` in the registry

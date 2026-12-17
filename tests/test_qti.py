@@ -40,11 +40,11 @@ def test_truncated_column_name():
 
 def test_ternary_graphs_detected():
     """Ternary graphs are skipped (QtiSAS has no ternary axes), found by their template; 'SCATTER' is not one."""
-    from types import SimpleNamespace
+    from liborigin.model import Graph, Window
     from liborigin.export.qti.graphs import is_ternary
     for template, ternary in (("TERNARY", True), ("TernaryCo", True), ("GLCMAPTER", True), ("glCMAP", False),
                               ("SCATTER", False), ("LINE", False), ("", False)):
-        assert is_ternary(SimpleNamespace(templateName=template)) is ternary, template
+        assert is_ternary(Graph(Window("Graph1"), template=template)) is ternary, template
 
 
 def test_function_matrix_size_and_domain():
@@ -125,26 +125,23 @@ def test_xyz_surface_gridded():
 def test_mesh_surface_by_surface_type():
     """Origin's mesh plot is a wireframe, or a surface filled with the color map or one color, by its surface type:
     the filled ones are filled meshes, the one color as a one-color map without a legend."""
-    from types import SimpleNamespace
-    from liborigin import Color, GraphCurve
+    from liborigin.model import Axis, AxisSide, Color, Curve, Graph, Layer, Window
     from liborigin.export.qti.graphs import Sources, graph3d_block
 
     sources = Sources()
     sources.matrices[("Matrix1", 0)] = "Matrix1"
     sources.ranges["Matrix1"] = ((0.0, 1.0), (0.0, 1.0), (0.0, 2.0))
-    axis = SimpleNamespace(min=0.0, max=0.0, scale=0, formatAxis=[SimpleNamespace(label=SimpleNamespace(text=""))])
-    navy = Color()
-    navy.type, navy.regular = Color.ColorType.Regular, 8
+    axis = Axis(min=0.0, max=0.0, sides=[AxisSide(), AxisSide()])
+    navy = Color(kind="regular", hex="#000080", regular=8)
 
     def block(surface_type):
-        curve = SimpleNamespace(type=GraphCurve.Plot.Mesh3D.value, dataName="M_Matrix1", symbolSize=0,
-                                surface=SimpleNamespace(type=surface_type, frontColor=navy))
-        layer = SimpleNamespace(curves=[curve], xAxis=axis, yAxis=axis, zAxis=axis)
-        graph = SimpleNamespace(layers=[layer], templateName="ORIGIN")
+        curve = Curve("Mesh3D", data="M_Matrix1", surface_type=surface_type, surface_color=navy)
+        graph = Graph(Window("Graph1"), template="ORIGIN",
+                      layers=[Layer(curves=[curve], x_axis=axis, y_axis=axis, z_axis=axis)])
         stats = {"curves": 0, "curves_skipped": 0}
         return graph3d_block(None, graph, "Graph1", "date", "geometry\n", "", sources, stats)
 
-    color_map, color_fill, wire_frame = block(0), block(1), block(2)
+    color_map, color_fill, wire_frame = block("ColorMap3D"), block("ColorFill"), block("WireFrame")
     assert "\tfilledmesh\n" in color_map and "<ColorStops>63</ColorStops>" in color_map
     assert "options\t1\t1\t0\n" in color_map
     assert "\tfilledmesh\n" in color_fill and "<MinColor>#000080</MinColor>" in color_fill
@@ -156,16 +153,12 @@ def test_mesh_surface_by_surface_type():
 def test_pie_line():
     """An Origin pie becomes QtiSAS's PieCurve line (Graph::savePieCurveLayout's 22 fields): all rows, Origin's
     rotation, direction, radius, 3-D look and label format; slices from the fill's first increment color."""
-    from types import SimpleNamespace
-    from liborigin import Color
+    from liborigin.model import Color, Curve, Pie
     from liborigin.export.qti.graphs import _pie_line
-    fill, line = Color(), Color()
-    fill.type, fill.starting = Color.ColorType.Increment, 1
-    line.type, line.regular = Color.ColorType.Regular, 0
-    pie = SimpleNamespace(radius=70, rotation=68, viewAngle=33, thickness=33, horizontalOffset=0, distance=25,
-                          clockwiseRotation=False, formatAutomatic=True, formatValues=False, formatPercentages=True,
-                          formatCategories=False)
-    curve = SimpleNamespace(pie=pie, fillAreaColor=fill, lineColor=line, lineWidth=0.5)
+    pie = Pie(radius=70, rotation=68, view_angle=33, thickness=33, horizontal_offset=0, distance=25, clockwise=False,
+              format_automatic=True, format_values=False, format_percentages=True, format_categories=False)
+    curve = Curve("Pie", pie=pie, fill_color=Color(kind="increment", start=1),
+                  line_color=Color(kind="regular", hex="#000000"), line_width=0.5)
     fields = _pie_line("Book1_B", curve).rstrip("\n").split("\t")
     assert len(fields) == 22 and fields[:4] == ["PieCurve", "Book1_B", "0.5", "#000000"]
     assert fields[6:12] == ["70", "1", "0", "-1", "1", "68"] and fields[16:] == ["1", "1", "0", "1", "0", "1"]
@@ -173,27 +166,23 @@ def test_pie_line():
 
 def test_drop_reason():
     """A graph not converted gets a reason: ternary, a virtual matrix (curves without data), or the plot types."""
-    from types import SimpleNamespace
-    from liborigin import GraphCurve
+    from liborigin.model import Curve, Graph, Layer, Window
     from liborigin.export.qti.graphs import drop_reason
 
     def graph(template, *curves):
-        return SimpleNamespace(templateName=template, layers=[SimpleNamespace(curves=list(curves))])
-    box = SimpleNamespace(dataName="T_Book1", type=GraphCurve.Plot.Box.value)
+        return Graph(Window("Graph1"), template=template, layers=[Layer(curves=list(curves))])
+    box = Curve("Box", data="T_Book1")
     assert drop_reason(graph("TERNARY", box)).startswith("ternary graph")
-    assert "virtual matrix" in drop_reason(graph("glCMAP", SimpleNamespace(dataName="", type=103)))
+    assert "virtual matrix" in drop_reason(graph("glCMAP", Curve("Surface3D", data="")))
     assert drop_reason(graph("BOX", box, box)) == "no curve QtiSAS can draw (Box)"
 
 
 def test_columns_side_by_side():
     """A layer's columns stand side by side as in Origin (the group 80 % of the step): QtiSAS's per-bar gap and
     offset in bar widths; one column keeps the gap of 20 %."""
-    from types import SimpleNamespace
-    from liborigin import Color
+    from liborigin.model import Curve
     from liborigin.export.qti.graphs import _VBARS, _curve_line
-    none = Color()
-    curve = SimpleNamespace(symbolShape=0, lineWidth=1.0, symbolColor=none, symbolInterior=0, symbolSize=0,
-                            fillArea=True, fillAreaTransparency=0, fillAreaColor=none, lineStyle=0, hidden=False)
+    curve = Curve("Column", fill_area=True)
 
     def gap_offset(bar):
         return _curve_line("T_A", "T_B", _VBARS, curve, "#000000", 0, bar).split("\t")[15:17]
@@ -216,12 +205,12 @@ def test_x_column_of_a_y_column():
 def test_waterfall_depths():
     """Origin's 3-D waterfall: the k-th curve without Z (an area) and the k-th with Z (a 3-D line) are at depth k,
     front first; other graphs, and a waterfall of one depth, have none."""
-    from types import SimpleNamespace
+    from liborigin.model import Curve, Graph, Layer, Window
     from liborigin.export.qti.graphs import _waterfall_depths
 
     def graph(template, zs):
-        curves = [SimpleNamespace(zColumnName=z) for z in zs]
-        return SimpleNamespace(templateName=template, layers=[SimpleNamespace(curves=curves)])
+        return Graph(Window("Graph1"), template=template,
+                     layers=[Layer(curves=[Curve("Line3D", z_column=z) for z in zs])])
     assert _waterfall_depths(graph("WATER3D", ["", "", "", "A", "B", "C"])) == [[0, 3], [1, 4], [2, 5]]
     assert _waterfall_depths(graph("glWater3D", ["", "", ""])) == [[0], [1], [2]]
     assert _waterfall_depths(graph("LINE", ["", ""])) is None and _waterfall_depths(graph("WATER3D", [""])) is None

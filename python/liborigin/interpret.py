@@ -6,8 +6,9 @@ date and time cells as dates and times, a function matrix's real size and the x 
 import math as _math
 import re as _re
 
-from . import OriginFile, ProjectNode, ValueType, Window as _OriginWindow, origin_datetime, origin_time, \
-    qt_datetime_format, text_to_plain
+from . import GraphAxis, GraphCurve, OriginFile, ProjectNode, SurfaceProperties, ValueType, \
+    Window as _OriginWindow, origin_datetime, origin_time, palette_rgb, qt_datetime_format, text_to_html, \
+    text_to_plain
 from . import model as m
 
 _STATES = {_OriginWindow.State.Minimized: "minimized", _OriginWindow.State.Maximized: "maximized"}
@@ -144,6 +145,88 @@ def _folder(file):
     return top or m.Folder(name="")
 
 
+def _name(enum, value):
+    """An Origin enum value's name; a value liborigin does not know: its number."""
+    try:
+        return enum(value).name
+    except ValueError:
+        return str(value)
+
+
+def _rect(r):
+    return m.Rect(r.left, r.top, r.right, r.bottom) if r.isValid() else None
+
+
+def color(c) -> m.Color:
+    kind = c.type.name.rstrip("_").lower()
+    return m.Color(kind=kind, hex=(c.hex() or None) if kind in ("regular", "custom") else None, regular=c.regular,
+                   start=c.starting)
+
+
+def _palette(index):
+    """A bare palette index (axis, tick and grid colors) as #rrggbb; out of the palette (247 ...): None."""
+    try:
+        r, g, b = palette_rgb(index)
+        return f"#{r:02x}{g:02x}{b:02x}"
+    except (ValueError, TypeError):
+        return None
+
+
+def text(box, layer=None, file=None) -> m.Text:
+    """A text label; its %(...) references to the layer's curves resolved in the plain form."""
+    return m.Text(markup=box.text, plain=text_to_plain(box.text, layer, file), html=text_to_html(box.text),
+                  shown=bool(box.shown), font_size=box.fontSize, color=color(box.color), rotation=box.rotation,
+                  border=box.borderType.name, rect=_rect(box.clientRect))
+
+
+def _axis_label(label, layer, file):
+    return m.Text(markup=label.text, plain=text_to_plain(label.text, layer, file), html=text_to_html(label.text),
+                  shown=bool(label.shown), font_size=label.fontSize)
+
+
+def axis(a, layer, file) -> m.Axis:
+    def grid(g):
+        return m.Grid(hidden=bool(g.hidden), color=_palette(g.color), style=g.style, width=g.width)
+    sides = [m.AxisSide(hidden=bool(f.hidden), color=_palette(f.color), thickness=f.thickness,
+                        major_ticks_type=f.majorTicksType, minor_ticks_type=f.minorTicksType,
+                        show_labels=bool(t.showMajorLabels), labels_font_size=t.fontSize,
+                        label=_axis_label(f.label, layer, file))
+             for f, t in zip(a.formatAxis, a.tickAxis)]
+    return m.Axis(min=a.min, max=a.max, step=a.step, scale=_name(GraphAxis.Scale, a.scale), major_ticks=a.majorTicks,
+                  minor_ticks=a.minorTicks, opposite_line=bool(a.oppositeLine), major_grid=grid(a.majorGrid),
+                  minor_grid=grid(a.minorGrid), sides=sides)
+
+
+def curve(c) -> m.Curve:
+    p = c.pie
+    return m.Curve(
+        type=_name(GraphCurve.Plot, c.type), data=c.dataName, x_data=c.xDataName, x_column=c.xColumnName,
+        y_column=c.yColumnName, z_column=c.zColumnName, hidden=bool(c.hidden), line_color=color(c.lineColor),
+        line_width=c.lineWidth, line_style=c.lineStyle, line_connect=_name(GraphCurve.LineConnect, c.lineConnect),
+        symbol_shape=c.symbolShape, symbol_size=c.symbolSize, symbol_color=color(c.symbolColor),
+        symbol_interior=c.symbolInterior, fill_area=bool(c.fillArea), fill_color=color(c.fillAreaColor),
+        fill_transparency=c.fillAreaTransparency, surface_type=_name(SurfaceProperties.Type, c.surface.type),
+        surface_color=color(c.surface.frontColor),
+        pie=m.Pie(radius=p.radius, rotation=p.rotation, view_angle=p.viewAngle, thickness=p.thickness,
+                  horizontal_offset=p.horizontalOffset, distance=p.distance, clockwise=bool(p.clockwiseRotation),
+                  format_automatic=bool(p.formatAutomatic), format_values=bool(p.formatValues),
+                  format_percentages=bool(p.formatPercentages), format_categories=bool(p.formatCategories))
+        if c.type == GraphCurve.Plot.Pie.value else None)
+
+
+def layer(lay, file) -> m.Layer:
+    return m.Layer(rect=_rect(lay.clientRect), is_3d=bool(lay.is3D()), background=color(lay.backgroundColor),
+                   border=lay.borderType.name, grid_on_top=bool(lay.gridOnTop),
+                   x_axis=axis(lay.xAxis, lay, file), y_axis=axis(lay.yAxis, lay, file),
+                   z_axis=axis(lay.zAxis, lay, file), legend=text(lay.legend, lay, file),
+                   texts=[text(t, lay, file) for t in lay.texts], curves=[curve(c) for c in lay.curves])
+
+
+def graph(g, file) -> m.Graph:
+    return m.Graph(window=window(g), template=g.templateName, width=g.width, height=g.height, is_3d=bool(g.is3D),
+                   layers=[layer(lay, file) for lay in g.layers])
+
+
 def read(source) -> m.Project:
     """The model of an Origin project: `source` is a .opj path or a parsed OriginFile. ValueError when the file
     does not parse."""
@@ -170,6 +253,8 @@ def read(source) -> m.Project:
         matrix = file.matrix(i)
         project.matrices.append(m.Matrix(window=window(matrix), xy_header=matrix.header.name == "XY", sheets=[
             matrix_sheet(matrix.name, s, k, domains.get((matrix.name, k))) for k, s in enumerate(matrix.sheets)]))
+    for i in range(file.graphCount()):
+        project.graphs.append(graph(file.graph(i), file))
     for i in range(file.noteCount()):
         note = file.note(i)
         project.notes.append(m.Note(window=window(note), text=note.text))

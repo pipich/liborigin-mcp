@@ -17,7 +17,7 @@ import time as _time
 from pathlib import Path as _Path
 
 from ... import OriginFile
-from ...interpret import one_line as _line, read as _read, window as _window
+from ...interpret import one_line as _line, read as _read
 from .graphs import Sources as _Sources, graph3d_block as _graph3d_block, graph_block as _graph_block, \
     is_ternary as _is_ternary, drop_reason as _drop_reason
 
@@ -310,14 +310,13 @@ def opj_to_qti(source: "str | OriginFile", target: "str | None" = None, results_
         project = _read(source)
     except ValueError as error:
         raise ValueError(f"opj_to_qti: {error}") from None
-    file = project.file   # the graphs: not in the model yet
 
     names = _Names()
     blocks = {}   # Origin window name → list of .qti blocks
     sources = _Sources()
-    for i in range(file.graphCount()):  # before the tables: the columns 3-D graphs plot as x and y
-        for layer in file.graph(i).layers:
-            if layer.is3D():
+    for graph in project.graphs:  # before the tables: the columns 3-D graphs plot as x and y
+        for layer in graph.layers:
+            if layer.is_3d:
                 sources.add_categories(layer)
     summary = {"target": str(target), "tables": 0, "matrices": 0, "notes": 0, "folders": 0, "graphs": 0,
                "graphs3d": 0, "curves": 0, "legends": 0, "texts": 0,
@@ -363,26 +362,25 @@ def opj_to_qti(source: "str | OriginFile", target: "str | None" = None, results_
                                     _date(note.window.created)), "notes")
     # graphs last: they plot the tables and matrices above (QtiSAS itself reads tables and matrices first)
     stats = {"curves": 0, "curves_skipped": 0, "legends": 0, "texts": 0}
-    for i in range(file.graphCount()):
-        graph = file.graph(i)
-        three_d = graph.is3D or any(layer.is3D() for layer in graph.layers)
+    for graph in project.graphs:
+        three_d = graph.is_3d or any(layer.is_3d for layer in graph.layers)
         kind = "graphs3d" if three_d else "graphs"
         if _is_ternary(graph):
             stats["curves_skipped"] += sum(len(layer.curves) for layer in graph.layers)
-            add(graph.name, None, kind, _drop_reason(graph))
+            add(graph.window.name, None, kind, _drop_reason(graph))
             continue
-        window = _window(graph)
-        name, args = names(graph.name, "Graph"), (_date(window.created), _geometry(window), _caption(window))
+        window = graph.window
+        name, args = names(window.name, "Graph"), (_date(window.created), _geometry(window), _caption(window))
         counted = dict(stats)
-        block = (_graph3d_block if three_d else _graph_block)(file, graph, name, *args, sources, counted)
+        block = (_graph3d_block if three_d else _graph_block)(project, graph, name, *args, sources, counted)
         if block is None and three_d:
             # a graph Origin calls 3-D of 2-D curves, or curves without Z (3-D waterfalls, 3-D column templates):
             # the 2-D graph of the curves
             counted = dict(stats)
-            block = _graph_block(file, graph, name, *args, sources, counted)
+            block = _graph_block(project, graph, name, *args, sources, counted)
             kind = "graphs" if block else kind
         stats.update(counted)
-        add(graph.name, block, kind, None if block else _drop_reason(graph))
+        add(window.name, block, kind, None if block else _drop_reason(graph))
     summary["curves"], summary["skipped"]["curves"] = stats["curves"], stats["curves_skipped"]
     summary["legends"], summary["texts"] = stats["legends"], stats["texts"]
 
