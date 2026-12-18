@@ -1,11 +1,21 @@
-# iffgit CI: build the package (liborigin from cpp/, the bindings, the Python package) on Linux and test it;
-# the wheels for Linux, macOS and Windows (ci/wheels.py) on tags, and on branches when started by hand.
+# iffgit CI, the logic of QtiSAS's:
+#   every push   checks (.pre; skipped with ".pre=skip" in the commit description), tests, wheels for Linux, macOS and
+#                Windows (ci/wheels.py)
+#   master       tag: the first line of changelog.md (# v0.1.0) as a tag if it isn't one yet (CI variable TAGGING:
+#                user:token with write access); sync to a GitHub mirror (CI variables GITHUB_TOKEN, GITHUB_MIRROR)
+#   tag v*       wheels, upload to iffgit's PyPI registry, GitLab release
 stages:
+  - .pre
   - test
   - wheels
+  - tag
+  - upload
+  - release
+  - sync
 
 variables:
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  RELEASE_PROJECT: "mcp/liborigin-mcp"   # tags, releases and the mirror only from here, not from forks
 
 .linux:
   image: python:3.13
@@ -13,17 +23,13 @@ variables:
     - apt-get update -qq && apt-get install -y -qq --no-install-recommends cmake g++ > /dev/null
     - python -m pip install -q ".[test]"
 
-test:
-  extends: .linux
-  stage: test
-  script:
-    - python -I -m pytest -q -p no:cacheprovider tests
-
 # the public Origin projects of tests/corpus/manifest.json (downloaded, checked by sha256): every writer's report
 # as expected (tests/corpus/expected.json)
 corpus:
   extends: .linux
-  stage: test
+  stage: .pre
+  rules:
+    - if: '$CI_COMMIT_TAG || $CI_COMMIT_DESCRIPTION !~ /.pre=skip/'
   script:
     - python -I tests/corpus/fetch.py
     - python -I tests/corpus/check.py
@@ -32,19 +38,20 @@ corpus:
     paths:
       - tests/corpus/files/
 
-# Python 3.10-3.14, each wheel tested in a fresh venv. The macOS and Windows runners are QtiSAS's shell runners:
-# not on every push.
+test:
+  extends: .linux
+  stage: test
+  script:
+    - python -I -m pytest -q -p no:cacheprovider tests
+
+# Python 3.10-3.14, each wheel tested in a fresh venv; the sdist with the Linux wheels
 .wheels:
   stage: wheels
-  needs: []
   rules:
-    - if: $CI_COMMIT_TAG
-    - if: $CI_COMMIT_BRANCH
-      when: manual
-      allow_failure: true
+    - if: '$CI_COMMIT_BRANCH || $CI_COMMIT_TAG =~ /^v\d/'
   artifacts:
     paths:
-      - dist/*.whl
+      - dist/
     expire_in: 30 days
 
 wheels-linux:
@@ -74,3 +81,80 @@ wheels-windows:
     - win, $ARCH
   script:
     - '& "C:/Users/$USER/AppData/Local/Programs/Python/Python314/python.exe" -I ci/wheels.py'
+
+# the upstream liborigin tags (3.0.4, v2.0.0, ...) are in this repository too: is this version's tag there, not
+# which tag is the latest
+tag:
+  stage: tag
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "master" && $CI_PROJECT_PATH == $RELEASE_PROJECT && $TAGGING'
+  image: alpine/git
+  needs:
+    - { job: corpus, optional: true }
+    - test
+    - wheels-linux
+    - wheels-macos
+    - wheels-windows
+  variables:
+    GIT_DEPTH: "0"
+  script:
+    - version=$(head -n 1 changelog.md | sed 's/^# //')
+    - echo "changelog.md $version"
+    - echo "$version" | grep -qE '^v[0-9]+\.[0-9]+\.[0-9]+'
+    - if git rev-parse -q --verify "refs/tags/$version" > /dev/null; then echo "$version is a tag already"; exit 0; fi
+    - git config user.name "CI"
+    - git config user.email "noreply@fz-juelich.de"
+    - git tag -a "$version" -m "liborigin-mcp $version"
+    - git push "https://$TAGGING@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" "refs/tags/$version"
+
+.release:
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^v\d/ && $CI_PROJECT_PATH == $RELEASE_PROJECT'
+
+# pip install liborigin-mcp --index-url https://iffgit.fz-juelich.de/api/v4/projects/<id>/packages/pypi/simple
+upload:
+  extends: .release
+  stage: upload
+  image: python:3.13
+  needs: [corpus, test, wheels-linux, wheels-macos, wheels-windows]
+  script:
+    - test "$(head -n 1 changelog.md | sed 's/^# //')" = "$CI_COMMIT_TAG"
+    - python -m pip install -q twine
+    - ls -l dist
+    - TWINE_USERNAME=gitlab-ci-token TWINE_PASSWORD="$CI_JOB_TOKEN" python -m twine upload --non-interactive
+      --repository-url "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi" dist/*
+
+release:
+  extends: .release
+  stage: release
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  needs: [upload]
+  script:
+    # this version's section of changelog.md, from its heading to the next one
+    - awk 'NR > 1 && /^# /{exit} NR > 1' changelog.md > release_notes.md
+    - printf '\n    pip install liborigin-mcp --index-url %s/projects/%s/packages/pypi/simple\n'
+      "$CI_API_V4_URL" "$CI_PROJECT_ID" >> release_notes.md
+    - cat release_notes.md
+  release:
+    tag_name: $CI_COMMIT_TAG
+    name: liborigin-mcp $CI_COMMIT_TAG
+    description: release_notes.md
+    assets:
+      links:
+        - name: 'Wheels and sdist (iffgit package registry)'
+          url: '${CI_PROJECT_URL}/-/packages'
+          link_type: package
+
+# GITHUB_MIRROR: github.com/<owner>/liborigin-mcp.git
+sync:
+  stage: sync
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "master" && $CI_PROJECT_PATH == $RELEASE_PROJECT && $GITHUB_TOKEN && $GITHUB_MIRROR'
+  image: alpine/git
+  needs: [test]
+  variables:
+    GIT_DEPTH: "0"
+    GIT_TERMINAL_PROMPT: "0"
+  script:
+    - git remote add mirror "https://x-access-token:${GITHUB_TOKEN}@${GITHUB_MIRROR}"
+    - git push --force --prune mirror HEAD:refs/heads/master 'refs/tags/*:refs/tags/*'

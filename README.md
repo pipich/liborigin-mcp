@@ -313,10 +313,23 @@ python tests/corpus/check.py             # every writer's report on them, agains
 
 `check.py --list LIST --expected FILE` checks your own projects (paths in LIST) the same way; keep both files in
 `tests/corpus/private/`, which git ignores. After an intended change: `--update`, and for the golden files
-`LIBORIGIN_GOLDEN=update pytest tests/test_golden.py`. On iffgit, `.gitlab-ci.yml` runs the tests and the corpus
-check on Linux. On tags, and on a branch when started by hand, it builds and tests the wheels: Linux x86_64
-(manylinux_2_28), macOS arm64 and x86_64 (macOS 11 and later), Windows x64 and arm64 (arm64: Python 3.11–3.14);
-they are the job artifacts, kept 30 days.
+`LIBORIGIN_GOLDEN=update pytest tests/test_golden.py`.
+
+## CI and releases
+
+`.gitlab-ci.yml` follows QtiSAS's logic:
+
+- every push: the corpus check (skipped with `.pre=skip` in the commit description), the tests, and the wheels with
+  `ci/wheels.py`: Linux x86_64 (manylinux_2_28, and the sdist), macOS arm64 and x86_64 (macOS 11 and later), Windows
+  x64 and arm64 (arm64: Python 3.11–3.14); job artifacts, kept 30 days;
+- master: if the first line of `changelog.md` (`# v0.1.0`) is not a tag yet, the job `tag` creates it (CI variable
+  `TAGGING`, `user:token` with write access); `sync` mirrors to GitHub when `GITHUB_TOKEN` and `GITHUB_MIRROR` are
+  set;
+- a tag `v…`: the wheels and the sdist go to iffgit's package registry (`upload`), and a GitLab release with this
+  version's section of `changelog.md` (`release`).
+
+The package's version is the first line of `changelog.md`; a release is a new section at its top. Installing from
+iffgit's registry: `pip install liborigin-mcp --index-url https://iffgit.fz-juelich.de/api/v4/projects/3367/packages/pypi/simple`.
 
 ## License
 
