@@ -77,7 +77,7 @@ test:
   script:
     - python -I -m pytest -q -p no:cacheprovider tests
 
-# Python 3.10-3.14, each wheel tested in a fresh venv; the sdist with the Linux wheels
+# Python 3.10-3.15, each wheel tested in a fresh venv; the sdist with the Linux wheels
 .build:
   stage: build
   rules:
@@ -108,8 +108,8 @@ windows:
   extends: .build
   parallel:
     matrix:
-      - { ARCH: "x64", USER: "admin", PYTHON_PLATFORM: "windows-x86_64-none", PYTHONS: "3.10 3.11 3.12 3.13 3.14" }
-      - { ARCH: "arm64", USER: "jcns", PYTHON_PLATFORM: "windows-aarch64-none", PYTHONS: "3.11 3.12 3.13 3.14" }
+      - { ARCH: "x64", USER: "admin", PYTHON_PLATFORM: "windows-x86_64-none", PYTHONS: "3.10 3.11 3.12 3.13 3.14 3.15" }
+      - { ARCH: "arm64", USER: "jcns", PYTHON_PLATFORM: "windows-aarch64-none", PYTHONS: "3.11 3.12 3.13 3.14 3.15" }
   tags:
     - win, $ARCH
   script:

@@ -3,7 +3,7 @@
 # License: GNU GPL Version 3 (see LICENSE)
 # Copyright (C) by the authors:
 #     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
-# Description: builds and tests the wheels (Python 3.10-3.14) and the sdist of one system
+# Description: builds and tests the wheels (Python 3.10-3.15) and the sdist of one system
 # **************************************************************************** #
 """Build the wheels of liborigin-mcp for every supported Python and test each one: python ci/wheels.py [3.10 3.11 ...]
 
@@ -29,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CI = ROOT / ".ci"
 DIST = ROOT / "dist"
-VERSIONS = ["3.10", "3.11", "3.12", "3.13", "3.14"]
+VERSIONS = ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
 TEST_DEPS = ["pytest>=7", "XlsxWriter>=3"]  # the notebook test needs matplotlib and pandas: skipped here
 MANYLINUX = Path("/opt/python")
 WINDOWS = sys.platform == "win32"

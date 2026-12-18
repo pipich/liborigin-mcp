@@ -29,10 +29,10 @@ pip install liborigin-mcp --index-url https://iffgit.fz-juelich.de/api/v4/projec
 
 | system | wheels | Python |
 |---|---|---|
-| Linux x86_64 (glibc 2.28 or newer: Debian 10, Ubuntu 18.10, RHEL 8, Fedora 29 and later) | manylinux_2_28 | 3.10–3.14 |
-| macOS 11 or newer, Apple Silicon and Intel | arm64, x86_64 | 3.10–3.14 |
-| Windows x64 | win_amd64 | 3.10–3.14 |
-| Windows on ARM | win_arm64 | 3.11–3.14 |
+| Linux x86_64 (glibc 2.28 or newer: Debian 10, Ubuntu 18.10, RHEL 8, Fedora 29 and later) | manylinux_2_28 | 3.10–3.15 |
+| macOS 11 or newer, Apple Silicon and Intel | arm64, x86_64 | 3.10–3.15 |
+| Windows x64 | win_amd64 | 3.10–3.15 |
+| Windows on ARM | win_arm64 | 3.11–3.15 |
 
 On another system (Linux on ARM, Alpine, an older macOS, a newer Python) pip builds the package from its source
 archive instead: that needs a compiler and CMake as [below](#from-the-source). `--only-binary liborigin-mcp` makes
@@ -46,7 +46,9 @@ pip install XlsxWriter
 ```
 
 Better not both indexes in one command (`--extra-index-url`): pip takes the highest version from either, and
-`liborigin-mcp` is not registered on PyPI, so anyone could put a package of that name there.
+`liborigin-mcp` is not registered on PyPI, so anyone could put a package of that name there. iffgit's registry
+itself forwards a name it does not have to PyPI: before the first release, the command above would install
+whatever PyPI has under that name; from the first release on, iffgit answers with its own files.
 
 A version: `liborigin-mcp==0.1.0`; a newer release: `pip install -U liborigin-mcp` with the same index. The
 releases and their changes: the project's Deploy → Releases page and [changelog.md](changelog.md).
@@ -117,7 +119,7 @@ the C++ part compiled into it.
 
 To build a wheel to install on other computers of the same system and Python version: `pip wheel . -w dist`.
 
-The wheels for every supported Python (3.10–3.14) of one system: `python ci/wheels.py` (macOS, Windows; on Linux
+The wheels for every supported Python (3.10–3.15) of one system: `python ci/wheels.py` (macOS, Windows; on Linux
 in a manylinux image). It builds them into `dist/` and tests each in a fresh venv; it needs only the standard
 library, and fetches uv and the Pythons into `.ci/`.
 
@@ -370,7 +372,7 @@ python tests/corpus/check.py             # every writer's report on them, agains
 - every push: the checks of stage `.pre` (the corpus check, ruff: lint and format of the Python code, the file
   headers; skipped with `.pre=skip` in the commit description), the tests, and the wheels with `ci/wheels.py`: Linux
   x86_64 (manylinux_2_28, and the sdist), macOS arm64 and x86_64 (macOS 11 and later), Windows x64 and arm64
-  (arm64: Python 3.11–3.14); job artifacts, kept 30 days;
+  (arm64: Python 3.11–3.15); job artifacts, kept 30 days;
 - master: if the first line of `changelog.md` (`# v0.1.0`) is not a tag yet, the job `tag` creates it (CI variable
   `TAGGING`, `user:token` with write access); `sync` mirrors to GitHub when `GITHUB_TOKEN` and `GITHUB_MIRROR` are
   set;
@@ -397,4 +399,5 @@ release: [With pip, from iffgit](#with-pip-from-iffgit).
 
 GPL-3.0-or-later; see [LICENSE](LICENSE). liborigin is GPL-3.0
 ([cpp/COPYING](cpp/COPYING)). The text markup and palette tables follow
-QtiPlot's Origin import (GPL-2.0-or-later).
+QtiPlot's Origin import (GPL-2.0-or-later). The module contains
+[pybind11](https://github.com/pybind/pybind11) (BSD-3-Clause, [bindings/LICENSE-pybind11](bindings/LICENSE-pybind11)).

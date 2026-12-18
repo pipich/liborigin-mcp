@@ -1,5 +1,5 @@
 [build-system]
-requires = ["scikit-build-core>=0.10", "pybind11>=2.13"]
+requires = ["scikit-build-core>=0.10", "pybind11>=3.1"]
 build-backend = "scikit_build_core.build"
 
 [project]
@@ -9,7 +9,8 @@ description = "Read OriginLab project files (.opj) from Python — liborigin's c
 readme = "README.md"
 requires-python = ">=3.10"
 license = "GPL-3.0-or-later"
-license-files = ["LICENSE", "cpp/COPYING"]
+# pybind11 (BSD-3-Clause) is compiled into the module: its notice goes with every wheel
+license-files = ["LICENSE", "cpp/COPYING", "bindings/LICENSE-pybind11"]
 keywords = ["origin", "originlab", "opj", "liborigin", "qtisas", "qtiplot", "excel", "xlsx", "jupyter", "matplotlib", "mcp"]
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -46,7 +47,7 @@ sdist.exclude = ["/build", "/.venv", "/dist", "/.ci", "/wheelhouse", "/tests/cor
 testpaths = ["tests"]
 
 [tool.cibuildwheel]
-build = "cp310-* cp311-* cp312-* cp313-* cp314-*"
+build = "cp310-* cp311-* cp312-* cp313-* cp314-* cp315-*"
 skip = "*-musllinux_* *-win32 *-manylinux_i686"
 test-extras = ["test"]
 test-command = "pytest {project}/tests"
