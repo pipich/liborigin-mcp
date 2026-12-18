@@ -1,11 +1,11 @@
 """The writer "jupyter": a notebook of the project, its data in it, its graphs as matplotlib code."""
+
 import base64
 import json
 import zlib
 
-import pytest
-
 import liborigin as m
+import pytest
 from liborigin import model
 from liborigin.export import jupyter
 
@@ -34,7 +34,7 @@ def test_notebook(examples, tmp_path):
     assert report["curves"] == 2 and report["folders"] == 2 and not report["dropped"]
     nb, code = _notebook(target)
     assert nb["nbformat"] == 4 and nb["nbformat_minor"] == 5 and all("id" in c for c in nb["cells"])
-    assert nb["cells"][1]["metadata"] == {"jupyter": {"source_hidden": True}}   # the data
+    assert nb["cells"][1]["metadata"] == {"jupyter": {"source_hidden": True}}  # the data
     # the data: every column of the project, its values as the model has them
     project = m.interpret.read(str(examples / "2folder-with-graphs.opj"))
     data = _data(code)
@@ -58,6 +58,7 @@ def test_runs(examples, tmp_path):
     matplotlib = pytest.importorskip("matplotlib")
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+
     for name in ("2folder-with-graphs", "data+graph-7.0", "reciprocal-scale-x"):
         target = tmp_path / f"{name}.ipynb"
         m.convert(str(examples / f"{name}.opj"), "jupyter", str(target))
@@ -66,7 +67,7 @@ def test_runs(examples, tmp_path):
         for c in code:
             namespace["plt"] = plt
             original = plt.show
-            plt.show = lambda: (figures.append(plt.gcf()), plt.close("all"))
+            plt.show = lambda figures=figures: (figures.append(plt.gcf()), plt.close("all"))
             try:
                 exec(c, namespace)
             finally:
@@ -77,8 +78,7 @@ def test_runs(examples, tmp_path):
 def test_text():
     t = model.Text(plain="kJ mol-1", html="kJ mol<sup>-1</sup>")
     assert jupyter._mpl_text(t) == r"kJ mol$^{\mathrm{-1}}$"
-    assert jupyter._mpl_text(model.Text(plain="t0.99 (s)", html="t<sub>0.99</sub> (s)")) == \
-        r"t$_{\mathrm{0.99}}$ (s)"
+    assert jupyter._mpl_text(model.Text(plain="t0.99 (s)", html="t<sub>0.99</sub> (s)")) == r"t$_{\mathrm{0.99}}$ (s)"
     assert jupyter._mpl_text(model.Text(plain="costs $5 %(1)", html="costs $5 %(1)")) == r"costs \$5"
     assert jupyter._q(1e-11) == "1e-11" and jupyter._q(float("nan")) == "np.nan"
 
@@ -89,6 +89,9 @@ def test_legend_names():
 
 
 def test_ternary_dropped():
-    graph = model.Graph(window=model.Window(name="G"), template="TERNARY",
-                        layers=[model.Layer(curves=[model.Curve(type="Scatter", data="T_Book1")])])
+    graph = model.Graph(
+        window=model.Window(name="G"),
+        template="TERNARY",
+        layers=[model.Layer(curves=[model.Curve(type="Scatter", data="T_Book1")])],
+    )
     assert "ternary" in jupyter._drop_reason(graph)

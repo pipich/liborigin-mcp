@@ -1,22 +1,22 @@
 """The project model of liborigin's sample projects against tests/golden/*.json: a change of what interpret reads
 shows as a diff of these files. After an intended change: LIBORIGIN_GOLDEN=update pytest tests/test_golden.py"""
+
 import json
 import os
 from pathlib import Path
 
 import pytest
-
 from liborigin.export.json import project_dict
 from liborigin.interpret import read
 
 GOLDEN = Path(__file__).resolve().parent / "golden"
-SAMPLES = ["2folder-with-graphs", "data+graph-7.0", "reciprocal-scale-x"]   # crash.opj: upstream's test, the corpus
+SAMPLES = ["2folder-with-graphs", "data+graph-7.0", "reciprocal-scale-x"]  # crash.opj: upstream's test, the corpus
 
 
 @pytest.mark.parametrize("name", SAMPLES)
 def test_golden(examples, name):
     data = project_dict(read(examples / f"{name}.opj"))
-    data.pop("source")   # the path on this machine
+    data.pop("source")  # the path on this machine
     text = json.dumps(data, indent=1, ensure_ascii=False) + "\n"
     golden = GOLDEN / f"{name}.json"
     if os.environ.get("LIBORIGIN_GOLDEN") == "update":

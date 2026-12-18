@@ -50,8 +50,7 @@ def main(argv):
             bad += 1
             print(f"fetch: {entry['name']}: sha256 {digest}, expected {entry.get('sha256')}", file=sys.stderr)
     if changed:
-        (HERE / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n",
-                                            encoding="utf-8")
+        (HERE / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"fetch: {len(manifest['files'])} files in {FILES}, {bad} not as expected")
     return 1 if bad else 0
 

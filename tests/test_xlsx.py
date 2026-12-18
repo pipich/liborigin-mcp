@@ -1,13 +1,13 @@
 """The writer "xlsx": an Excel workbook of the project, read back from its XML."""
+
 import datetime
 import re
 import sys
 import xml.etree.ElementTree as ET
 import zipfile
 
-import pytest
-
 import liborigin as m
+import pytest
 from liborigin import model
 from liborigin.export import xlsx
 
@@ -62,7 +62,7 @@ def test_tables_contents_and_charts(examples, tmp_path):
     assert book["A1"] == "A(X)" and book["B1"] == "B(Y)" and book["A2"] == "x  Axis"
     project = m.interpret.read(str(examples / "2folder-with-graphs.opj"))
     columns = project.workbooks[0].sheets[0].columns
-    top = len(xlsx._header(columns))   # name, long name, units, comment
+    top = len(xlsx._header(columns))  # name, long name, units, comment
     assert top == 4 and book["B3"] == columns[1].units
     values = columns[1].values
     assert [book.get(f"B{top + 1 + i}") for i in range(len(values))] == values
@@ -72,13 +72,25 @@ def test_tables_contents_and_charts(examples, tmp_path):
     refs = re.findall(r"<c:f>([^<]*)</c:f>", chart)
     last = top + max(i for i, v in enumerate(values) if v is not None) + 1
     assert f"Book1!$A${top + 1}:$A${last}" in refs and f"Book1!$B${top + 1}:$B${last}" in refs
-    assert "<c:v>y  Axis</c:v>" in chart   # the series name: Origin's legend text
+    assert "<c:v>y  Axis</c:v>" in chart  # the series name: Origin's legend text
 
 
 def test_command_and_results_log(examples, tmp_path):
     import subprocess
-    run = subprocess.run([sys.executable, "-m", "liborigin.cli", str(examples / "data+graph-7.0.opj"),
-                          "-o", str(tmp_path / "b.xlsx"), "--no-results-log"], capture_output=True, text=True)
+
+    run = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "liborigin.cli",
+            str(examples / "data+graph-7.0.opj"),
+            "-o",
+            str(tmp_path / "b.xlsx"),
+            "--no-results-log",
+        ],
+        capture_output=True,
+        text=True,
+    )
     assert run.returncode == 0, run.stderr
     assert '"format": "xlsx"' in run.stdout and "ResultsLog" not in _cells(tmp_path / "b.xlsx")
 
@@ -95,7 +107,7 @@ def test_excel_format():
 def test_sheet_names():
     names = xlsx._SheetNames()
     assert names("Data1") == "Data1"
-    assert names("data1") == "data1-2"                      # Excel's names ignore case
+    assert names("data1") == "data1-2"  # Excel's names ignore case
     assert names("a/b:c") == "a-b-c" and names.renamed["a/b:c"] == "a-b-c"
     long = names("x" * 40)
     assert len(long) == 31 and len(names("x" * 40)) == 31 and names("History") == "History-2"
@@ -109,8 +121,13 @@ def test_month_day():
 def test_three_d_dropped():
     def graph(template, z):
         curve = model.Curve(type="Line3D", data="T_Book1", x_column="A", y_column="B", z_column=z)
-        return model.Graph(window=model.Window(name="G"), template=template, is_3d=True,
-                           layers=[model.Layer(is_3d=True, curves=[curve])])
+        return model.Graph(
+            window=model.Window(name="G"),
+            template=template,
+            is_3d=True,
+            layers=[model.Layer(is_3d=True, curves=[curve])],
+        )
+
     assert not xlsx._flat(graph("gl3D", "C"))
     assert "3-D graph" in xlsx._drop_reason(graph("gl3D", "C"))
     assert xlsx._flat(graph("WATER3D", "C")) and xlsx._flat(graph("gl3D", ""))
@@ -120,14 +137,22 @@ def test_three_d_dropped():
 def test_dates_and_text(tmp_path):
     """Date and time columns as Excel dates with their format; text and empty cells."""
     when = datetime.datetime(2024, 5, 17, 12, 30)
-    sheet = model.Sheet(name="S", index=0, columns=[
-        model.Column(name="A", role="X", kind="date", datetime_format="dd.MM.yyyy", values=[when, None]),
-        model.Column(name="B", kind="text", values=["x", "", "z"]),
-        model.Column(name="C", kind="month", values=[2.0])])
-    project = model.Project(source="", folder=model.Folder(name="p"),
-                            workbooks=[model.Workbook(window=model.Window(name="Book1"), kind="worksheet",
-                                                      sheets=[sheet])])
+    sheet = model.Sheet(
+        name="S",
+        index=0,
+        columns=[
+            model.Column(name="A", role="X", kind="date", datetime_format="dd.MM.yyyy", values=[when, None]),
+            model.Column(name="B", kind="text", values=["x", "", "z"]),
+            model.Column(name="C", kind="month", values=[2.0]),
+        ],
+    )
+    project = model.Project(
+        source="",
+        folder=model.Folder(name="p"),
+        workbooks=[model.Workbook(window=model.Window(name="Book1"), kind="worksheet", sheets=[sheet])],
+    )
     import liborigin.export.xlsx as module
+
     original = module._read
     module._read = lambda source: project
     try:

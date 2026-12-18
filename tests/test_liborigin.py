@@ -1,9 +1,9 @@
 """The liborigin classes and helpers on the sample projects in examples/."""
+
 from pathlib import Path
 
-import pytest
-
 import liborigin as m
+import pytest
 
 
 def test_spreadsheet(examples):

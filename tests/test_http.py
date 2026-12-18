@@ -1,11 +1,11 @@
 """liborigin-mcp over HTTP: the transport, the local and the internal mode."""
+
 import base64
 import http.client
 import json
 import threading
 
 import pytest
-
 from liborigin.mcp_http import Server, configure
 
 
@@ -18,6 +18,7 @@ def start():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         servers.append(server)
         return Client(server.server_port)
+
     yield run
     for server in servers:
         server.shutdown()
@@ -30,8 +31,9 @@ class Client:
 
     def request(self, method, path, body=None, headers=None):
         connection = http.client.HTTPConnection("127.0.0.1", self.port, timeout=60)
-        headers = dict({"Content-Type": "application/json", "Accept": "application/json, text/event-stream"},
-                       **(headers or {}))
+        headers = dict(
+            {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}, **(headers or {})
+        )
         if self.session and "Mcp-Session-Id" not in headers:
             headers["Mcp-Session-Id"] = self.session
         data = body if isinstance(body, bytes) else (json.dumps(body).encode() if body is not None else None)
@@ -42,8 +44,9 @@ class Client:
         return response.status, dict(response.getheaders()), raw
 
     def rpc(self, method, params=None, i=1, headers=None):
-        status, head, raw = self.request("POST", "/mcp", {"jsonrpc": "2.0", "id": i, "method": method,
-                                                          "params": params or {}}, headers)
+        status, head, raw = self.request(
+            "POST", "/mcp", {"jsonrpc": "2.0", "id": i, "method": method, "params": params or {}}, headers
+        )
         return status, head, json.loads(raw) if raw else None
 
     def initialize(self):
@@ -62,15 +65,16 @@ class Client:
 
 def test_local(start, examples, tmp_path):
     client = start()
-    assert client.rpc("tools/list")[0] == 400   # no session yet
+    assert client.rpc("tools/list")[0] == 400  # no session yet
     client.initialize()
     names = {t["name"] for t in client.rpc("tools/list")[2]["result"]["tools"]}
     assert "project_summary" in names and "upload_project" not in names
     summary, error = client.tool("project_summary", path=str(examples / "2folder-with-graphs.opj"))
     assert not error and summary["graphs"] == 2
     target = tmp_path / "x.qti"
-    report, error = client.tool("convert", path=str(examples / "2folder-with-graphs.opj"), format="qti",
-                                target=str(target))
+    report, error = client.tool(
+        "convert", path=str(examples / "2folder-with-graphs.opj"), format="qti", target=str(target)
+    )
     assert not error and target.exists() and report["graphs"] == 2
     assert client.request("GET", "/mcp")[0] == 405
     assert client.rpc("ping", headers={"Origin": "https://evil.example"})[0] == 403
@@ -108,11 +112,10 @@ def test_internal(start, examples, tmp_path):
     assert any(p.endswith("2folder-with-graphs.opj") for p in projects["projects"])
     summary, error = client.tool("project_summary", path=str(examples / "2folder-with-graphs.opj"))
     assert not error and summary["graphs"] == 2
-    message, error = client.tool("project_summary", path=str(tmp_path))   # outside the roots
+    message, error = client.tool("project_summary", path=str(tmp_path))  # outside the roots
     assert error and "reads projects under" in message
     data = (examples / "data+graph-7.0.opj").read_bytes()
-    upload, _ = client.tool("upload_project", name="../../my data.opj",
-                            content_base64=base64.b64encode(data).decode())
+    upload, _ = client.tool("upload_project", name="../../my data.opj", content_base64=base64.b64encode(data).decode())
     assert upload["file"].startswith("upload:") and upload["file"].endswith("/my data.opj")
     report, error = client.tool("convert", path=upload["file"], format="qti", target="/etc/x.qti")
     assert not error and "target" not in report and report["download"].startswith("http://127.0.0.1:")
@@ -120,8 +123,7 @@ def test_internal(start, examples, tmp_path):
     status, head, raw = client.request("GET", path)
     assert status == 200 and raw.startswith(b"QtiPlot 0.9.8 project file")
     assert client.request("GET", path.rsplit("/", 1)[0] + "/..%2F..%2Fx")[0] == 404
-    status, _, raw = client.request("POST", "/upload?name=b.opj", data,
-                                    {"Content-Type": "application/octet-stream"})
+    status, _, raw = client.request("POST", "/upload?name=b.opj", data, {"Content-Type": "application/octet-stream"})
     assert status == 200 and json.loads(raw)["file"].endswith("/b.opj")
     message, error = client.tool("project_summary", path="upload:AAAAAAAAAAAAAAAAAAAA/none.opj")
     assert error and "no such upload" in message
@@ -129,7 +131,7 @@ def test_internal(start, examples, tmp_path):
 
 def test_internal_limits(start, examples, tmp_path):
     client = _internal(start, examples, max_upload_mb=0.001, parse_timeout=0.001, requests_per_minute=8)
-    client.initialize()   # 2 requests
+    client.initialize()  # 2 requests
     assert client.request("POST", "/upload", b"x" * 2000)[0] == 413
     message, error = client.tool("project_summary", path=str(examples / "crash.opj"))
     assert error and "longer than" in message

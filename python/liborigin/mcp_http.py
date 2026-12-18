@@ -45,9 +45,22 @@ from pathlib import Path
 
 from . import mcp_server
 
-DEFAULTS = {"bind": "127.0.0.1:8765", "mode": None, "allowed_networks": [], "roots": [], "allowed_origins": [],
-            "max_upload_mb": 50, "parse_timeout": 60, "parse_memory_mb": 2048, "max_parallel": 4,
-            "requests_per_minute": 120, "storage": None, "storage_hours": 1, "public_url": None, "tls": None}
+DEFAULTS = {
+    "bind": "127.0.0.1:8765",
+    "mode": None,
+    "allowed_networks": [],
+    "roots": [],
+    "allowed_origins": [],
+    "max_upload_mb": 50,
+    "parse_timeout": 60,
+    "parse_memory_mb": 2048,
+    "max_parallel": 4,
+    "requests_per_minute": 120,
+    "storage": None,
+    "storage_hours": 1,
+    "public_url": None,
+    "tls": None,
+}
 _LOOPBACK = ("127.0.0.1", "::1", "localhost")
 _UPLOAD = "upload:"
 
@@ -76,7 +89,7 @@ def configure(config=None, bind=None):
         raise ValueError(f"local mode reads any path of this computer: it listens on 127.0.0.1 or ::1 only, not {host}")
     networks = [ipaddress.ip_network(n, strict=False) for n in settings["allowed_networks"]]
     if mode == "internal" and not networks:
-        raise ValueError("internal mode: give allowed_networks, the clients' networks (e.g. [\"10.0.0.0/8\"])")
+        raise ValueError('internal mode: give allowed_networks, the clients\' networks (e.g. ["10.0.0.0/8"])')
     if mode == "local":
         networks = [ipaddress.ip_network("127.0.0.0/8"), ipaddress.ip_network("::1/128")]
     roots = [Path(r).expanduser().resolve() for r in settings["roots"]]
@@ -88,6 +101,7 @@ def configure(config=None, bind=None):
 
 
 # ---- files: what the internal mode reads and writes -------------------------------------------------------------
+
 
 class Files:
     """The internal mode's files: projects under `roots` and uploads; converted projects into the storage."""
@@ -101,7 +115,7 @@ class Files:
     def readable(self, path):
         """The file of a tool's `path`: 'upload:<id>/<name>', or a path under one of the roots."""
         if path.startswith(_UPLOAD):
-            ident, _, name = path[len(_UPLOAD):].partition("/")
+            ident, _, name = path[len(_UPLOAD) :].partition("/")
             if not re.fullmatch(r"[A-Za-z0-9_-]{16,}", ident) or not name or "/" in name or name.startswith("."):
                 raise ValueError(f"not an upload: {path}")
             target = self.storage / "uploads" / ident / name
@@ -113,8 +127,7 @@ class Files:
             if resolved == root or root in resolved.parents:
                 return str(resolved)
         folders = ", ".join(str(r) for r in self.roots) or "no folder"
-        raise PermissionError(f"{path}: this server reads projects under {folders} and uploads (upload_project) "
-                              "only")
+        raise PermissionError(f"{path}: this server reads projects under {folders} and uploads (upload_project) only")
 
     def store(self, name, data):
         """An upload: 'upload:<id>/<name>'."""
@@ -132,6 +145,7 @@ class Files:
     def convert(self, source, format, options):
         """Convert into the storage; the report with "download" (a path on this server) instead of "target"."""
         from .export import convert, writer
+
         w = writer(format)
         ident = secrets.token_urlsafe(16)
         folder = self.storage / "downloads" / ident
@@ -165,18 +179,20 @@ def _worker(connection, name, arguments, files_state, memory_mb):
     """A tool call in a subprocess: liborigin parses projects from others, and a file can crash it or eat memory."""
     try:
         import resource
+
         limit = memory_mb * 1024 * 1024
         resource.setrlimit(resource.RLIMIT_AS, (limit, limit))
-    except (ImportError, ValueError, OSError):   # Windows; macOS does not limit the address space
+    except (ImportError, ValueError, OSError):  # Windows; macOS does not limit the address space
         pass
     try:
         mcp_server._files = Files(**files_state)
         connection.send(("ok", mcp_server.TOOLS[name][0](**arguments)))
-    except BaseException as error:   # noqa: B036 (MemoryError too)
+    except BaseException as error:  # noqa: B036 (MemoryError too)
         connection.send(("error", f"{type(error).__name__}: {error}"))
 
 
 # ---- the server ---------------------------------------------------------------------------------------------------
+
 
 class Server(http.server.ThreadingHTTPServer):
     daemon_threads = True
@@ -187,6 +203,7 @@ class Server(http.server.ThreadingHTTPServer):
         super().__init__((s["host"], s["port"]), Handler)
         if s["tls"]:
             import ssl
+
             context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
             context.load_cert_chain(s["tls"]["cert"], s["tls"]["key"])
             self.socket = context.wrap_socket(self.socket, server_side=True)
@@ -230,8 +247,11 @@ class Server(http.server.ThreadingHTTPServer):
         try:
             context = multiprocessing.get_context("spawn")
             parent, child = context.Pipe(duplex=False)
-            process = context.Process(target=_worker, daemon=True, args=(
-                child, name, arguments, self.files.state(), self.settings["parse_memory_mb"]))
+            process = context.Process(
+                target=_worker,
+                daemon=True,
+                args=(child, name, arguments, self.files.state(), self.settings["parse_memory_mb"]),
+            )
             process.start()
             child.close()
             try:
@@ -267,20 +287,31 @@ def _internal_tools(server):
     def list_projects():
         return files.projects()
 
-    path = {"type": "string", "description": "a project: a path under the server's folders (list_projects) or an "
-                                             "upload ('upload:...' from upload_project)"}
-    tools = {"upload_project": (upload_project, f"Upload an Origin project (its bytes base64; at most "
-                                f"{server.settings['max_upload_mb']} MB): returns its 'file' for the other tools' "
-                                f"path. Kept {server.settings['storage_hours']} h.",
-                                {"name": _TEXT, "content_base64": _TEXT}, ["name", "content_base64"]),
-             "list_projects": (list_projects, "The Origin projects (.opj) in the server's folders.", {}, [])}
+    path = {
+        "type": "string",
+        "description": "a project: a path under the server's folders (list_projects) or an "
+        "upload ('upload:...' from upload_project)",
+    }
+    tools = {
+        "upload_project": (
+            upload_project,
+            f"Upload an Origin project (its bytes base64; at most "
+            f"{server.settings['max_upload_mb']} MB): returns its 'file' for the other tools' "
+            f"path. Kept {server.settings['storage_hours']} h.",
+            {"name": _TEXT, "content_base64": _TEXT},
+            ["name", "content_base64"],
+        ),
+        "list_projects": (list_projects, "The Origin projects (.opj) in the server's folders.", {}, []),
+    }
     for name, (function, description, properties, required) in mcp_server.TOOLS.items():
         if "path" in properties:
             properties = dict(properties, path=path)
         if name in ("convert", "convert_to_qti"):
             properties = {k: v for k, v in properties.items() if k not in ("target", "overwrite")}
-            description = (description.split(";")[0] + ": written on the server, the reply's 'download' is its "
-                           "link (kept a while). Returns what was converted, skipped and left out.")
+            description = (
+                description.split(";")[0] + ": written on the server, the reply's 'download' is its "
+                "link (kept a while). Returns what was converted, skipped and left out."
+            )
         tools[name] = (function, description, properties, required)
     return tools
 
@@ -375,7 +406,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if status >= 400:
             self._drain()
         self.send_response(status)
-        if status >= 400:   # the request's body may be unread: no next request on this connection
+        if status >= 400:  # the request's body may be unread: no next request on this connection
             self.send_header("Connection", "close")
             self.close_connection = True
         for key, value in (headers or {}).items():
@@ -418,7 +449,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         version = self.headers.get("MCP-Protocol-Version")
         if version and version not in mcp_server.PROTOCOLS:
             return self._send(400, {"error": f"protocol version {version} not supported"})
-        body = self._body(self.server.max_bytes * 4 // 3 + 65536)   # an upload's base64 and the message around it
+        body = self._body(self.server.max_bytes * 4 // 3 + 65536)  # an upload's base64 and the message around it
         if body is None:
             return
         try:
@@ -435,8 +466,14 @@ class Handler(http.server.BaseHTTPRequestHandler):
             with self.server.lock:
                 self.server.sessions[session] = time.time()
             headers["Mcp-Session-Id"] = session
-        replies = [r for r in (mcp_server.reply(m, tools=self.server.tools, call=self._call,
-                                                instructions=self._instructions()) for m in messages) if r]
+        replies = [
+            r
+            for r in (
+                mcp_server.reply(m, tools=self.server.tools, call=self._call, instructions=self._instructions())
+                for m in messages
+            )
+            if r
+        ]
         if not replies:
             return self._send(202, headers=headers)
         self._send(200, replies if isinstance(message, list) else replies[0], headers)
@@ -444,9 +481,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def _instructions(self):
         if not self.server.internal:
             return None
-        return ("Reads Origin project files (.opj) on this server: list_projects gives those in its folders; "
-                "upload_project takes one of yours. Start with project_summary or list_windows; convert gives a "
-                "download link. The liborigin://docs resources describe the Python API.")
+        return (
+            "Reads Origin project files (.opj) on this server: list_projects gives those in its folders; "
+            "upload_project takes one of yours. Start with project_summary or list_windows; convert gives a "
+            "download link. The liborigin://docs resources describe the Python API."
+        )
 
     def _call(self, name, arguments):
         result = self.server.call(name, arguments)
@@ -475,8 +514,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
             target = self.server.files.storage / "downloads" / match.group(1) / name
             if not target.is_file():
                 return self._send(404, {"error": "no such download (or it expired)"})
-            return self._send(200, raw=target.read_bytes(), content_type="application/octet-stream",
-                              headers={"Content-Disposition": f'attachment; filename="{target.name}"'})
+            return self._send(
+                200,
+                raw=target.read_bytes(),
+                content_type="application/octet-stream",
+                headers={"Content-Disposition": f'attachment; filename="{target.name}"'},
+            )
         return self._send(404, {"error": "MCP is at /mcp"})
 
     def do_DELETE(self):
@@ -513,9 +556,16 @@ def serve(bind=None, config_path=None):
         return 2
     server = Server(settings)
     scheme = "https" if settings["tls"] else "http"
-    print(f"liborigin-mcp: {settings['mode']} MCP server at {scheme}://{settings['host']}:{server.server_port}/mcp"
-          + (f", projects under {[str(r) for r in settings['roots']]}, storage {server.files.storage}"
-             if server.internal else ""), file=sys.stderr, flush=True)
+    print(
+        f"liborigin-mcp: {settings['mode']} MCP server at {scheme}://{settings['host']}:{server.server_port}/mcp"
+        + (
+            f", projects under {[str(r) for r in settings['roots']]}, storage {server.files.storage}"
+            if server.internal
+            else ""
+        ),
+        file=sys.stderr,
+        flush=True,
+    )
     try:
         server.serve_forever()
     except KeyboardInterrupt:

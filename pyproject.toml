@@ -50,3 +50,24 @@ build = "cp310-* cp311-* cp312-* cp313-* cp314-*"
 skip = "*-musllinux_* *-win32 *-manylinux_i686"
 test-extras = ["test"]
 test-command = "pytest {project}/tests"
+
+# CI .pre: ruff check . && ruff format --check .
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["cpp", "python/liborigin/docs"]   # upstream liborigin; QtiSAS's API docs (resources)
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "S"]
+ignore = [
+    "B905",    # zip() without strict=: columns of different lengths are cut to the shortest on purpose
+    "UP031",   # "#%02x%02x%02x" % rgb
+]
+
+[tool.ruff.lint.per-file-ignores]
+"python/liborigin/__init__.py" = ["F401", "F403", "F405"]   # the bindings' names: from ._liborigin import *
+"tests/**" = ["S"]
+"ci/**" = ["S603", "S607"]   # the build tools, run by CI
+
+[tool.ruff.lint.isort]
+combine-as-imports = true

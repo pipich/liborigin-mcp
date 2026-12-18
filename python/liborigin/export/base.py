@@ -11,9 +11,9 @@ the .opj path with the writer's first extension) and returns its report, a dict:
 Other packages add writers through the entry-point group "liborigin.writers": each entry point names a Writer.
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable
 
 # what a writer can carry over from a project (Writer.supports)
 CONTENT = ("folders", "tables", "matrices", "notes", "results_log", "graphs", "graphs3d")
@@ -21,16 +21,21 @@ CONTENT = ("folders", "tables", "matrices", "notes", "results_log", "graphs", "g
 
 @dataclass(frozen=True)
 class Writer:
-    name: str                       # the format name: convert(..., format=name)
-    extensions: tuple               # target suffixes, the default first
+    name: str  # the format name: convert(..., format=name)
+    extensions: tuple  # target suffixes, the default first
     description: str
-    supports: tuple                 # items of CONTENT
-    write: Callable                 # (source, target, **options) -> report
-    options: dict = field(default_factory=dict)   # option name -> description
+    supports: tuple  # items of CONTENT
+    write: Callable  # (source, target, **options) -> report
+    options: dict = field(default_factory=dict)  # option name -> description
 
     def info(self):
-        return {"format": self.name, "extensions": list(self.extensions), "description": self.description,
-                "supports": list(self.supports), "options": dict(self.options)}
+        return {
+            "format": self.name,
+            "extensions": list(self.extensions),
+            "description": self.description,
+            "supports": list(self.supports),
+            "options": dict(self.options),
+        }
 
 
 _WRITERS = {}
@@ -51,12 +56,14 @@ def _load_plugins():
         return
     _plugins_loaded = True
     from importlib.metadata import entry_points
+
     for point in entry_points(group="liborigin.writers"):
         try:
             register(point.load())
         except Exception as error:  # a broken plugin must not break the built-in writers
             import warnings
-            warnings.warn(f"liborigin.writers: {point.name}: {error}")
+
+            warnings.warn(f"liborigin.writers: {point.name}: {error}", stacklevel=2)
 
 
 def formats() -> list:

@@ -3,9 +3,13 @@
 from ..base import Writer, register
 from .project import opj_to_qti
 
-register(Writer(
-    name="qti", extensions=(".qti",),
-    description="QtiSAS project: folders, worksheets, matrices, notes, 2-D and 3-D graphs",
-    supports=("folders", "tables", "matrices", "notes", "results_log", "graphs", "graphs3d"),
-    write=opj_to_qti,
-    options={"results_log": "bool, default true: the Results Log as a note"}))
+register(
+    Writer(
+        name="qti",
+        extensions=(".qti",),
+        description="QtiSAS project: folders, worksheets, matrices, notes, 2-D and 3-D graphs",
+        supports=("folders", "tables", "matrices", "notes", "results_log", "graphs", "graphs3d"),
+        write=opj_to_qti,
+        options={"results_log": "bool, default true: the Results Log as a note"},
+    )
+)

@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CI = ROOT / ".ci"
 DIST = ROOT / "dist"
 VERSIONS = ["3.10", "3.11", "3.12", "3.13", "3.14"]
-TEST_DEPS = ["pytest>=7", "XlsxWriter>=3"]   # the notebook test needs matplotlib and pandas: skipped here
+TEST_DEPS = ["pytest>=7", "XlsxWriter>=3"]  # the notebook test needs matplotlib and pandas: skipped here
 MANYLINUX = Path("/opt/python")
 WINDOWS = sys.platform == "win32"
 
@@ -64,17 +64,34 @@ def build_linux(versions):
 
 
 # the runner's compiler settings (an old pybind11 in /usr/local/include on a shell runner): printed, not used
-COMPILER_ENV = ("CPATH", "C_INCLUDE_PATH", "CPLUS_INCLUDE_PATH", "CPPFLAGS", "CFLAGS", "CXXFLAGS", "LDFLAGS",
-                "LIBRARY_PATH", "CMAKE_PREFIX_PATH", "CMAKE_ARGS", "pybind11_DIR", "pybind11_ROOT")
+COMPILER_ENV = (
+    "CPATH",
+    "C_INCLUDE_PATH",
+    "CPLUS_INCLUDE_PATH",
+    "CPPFLAGS",
+    "CFLAGS",
+    "CXXFLAGS",
+    "LDFLAGS",
+    "LIBRARY_PATH",
+    "CMAKE_PREFIX_PATH",
+    "CMAKE_ARGS",
+    "pybind11_DIR",
+    "pybind11_ROOT",
+)
 
 
 def uv_env():
-    env = dict(os.environ, UV_PYTHON_INSTALL_DIR=str(CI / "python"), UV_CACHE_DIR=str(CI / "cache"),
-               UV_PYTHON_PREFERENCE="only-managed", UV_NO_PROGRESS="1")
+    env = dict(
+        os.environ,
+        UV_PYTHON_INSTALL_DIR=str(CI / "python"),
+        UV_CACHE_DIR=str(CI / "cache"),
+        UV_PYTHON_PREFERENCE="only-managed",
+        UV_NO_PROGRESS="1",
+    )
     for k in COMPILER_ENV:
         env.pop(k, None)
     if sys.platform == "darwin":
-        env.setdefault("MACOSX_DEPLOYMENT_TARGET", "11.0")   # not the runner's own macOS version
+        env.setdefault("MACOSX_DEPLOYMENT_TARGET", "11.0")  # not the runner's own macOS version
     return env
 
 

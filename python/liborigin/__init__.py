@@ -1,38 +1,87 @@
 """liborigin: read OriginLab project files (.opj) — the liborigin library's classes (pybind11) and helpers;
 liborigin.opj_to_qti converts a project into a QtiSAS project."""
-from ._liborigin import *  # noqa: F401,F403
 
 # liborigin-mcp's Python helpers: Origin's text markup, palette colors, date/time display formats and date
 # values. The markup, palette and format tables follow QtiPlot's Origin import (importOPJ.cpp, GPL-2.0-or-later,
 # Ion Vasilief and Alex Kargovsky), with nested tags parsed properly and \g(...) turned into Unicode Greek letters
 # instead of the Windows Symbol font.
-
 import datetime as _datetime
 import html as _html
 import re as _re
 
+from ._liborigin import *  # noqa: F401,F403
+
 # Origin's regular colors: index = liborigin.Color.RegularColor value (Black = 0 ... DarkGray = 23)
-_PALETTE = ((0, 0, 0), (255, 0, 0), (0, 255, 0), (0, 0, 255), (0, 255, 255), (255, 0, 255), (255, 255, 0),
-            (128, 128, 0), (0, 0, 128), (128, 0, 128), (128, 0, 0), (0, 128, 0), (0, 128, 128), (0, 0, 160),
-            (255, 128, 0), (128, 0, 255), (255, 0, 128), (255, 255, 255), (192, 192, 192), (128, 128, 128),
-            (255, 255, 128), (128, 255, 255), (255, 128, 255), (64, 64, 64))
+_PALETTE = (
+    (0, 0, 0),
+    (255, 0, 0),
+    (0, 255, 0),
+    (0, 0, 255),
+    (0, 255, 255),
+    (255, 0, 255),
+    (255, 255, 0),
+    (128, 128, 0),
+    (0, 0, 128),
+    (128, 0, 128),
+    (128, 0, 0),
+    (0, 128, 0),
+    (0, 128, 128),
+    (0, 0, 160),
+    (255, 128, 0),
+    (128, 0, 255),
+    (255, 0, 128),
+    (255, 255, 255),
+    (192, 192, 192),
+    (128, 128, 128),
+    (255, 255, 128),
+    (128, 255, 255),
+    (255, 128, 255),
+    (64, 64, 64),
+)
 
 # \g(...): the Symbol font's Latin-to-Greek layout
-_GREEK = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
-                  "ΑΒΧΔΕΦΓΗΙϑΚΛΜΝΟΠΘΡΣΤΥςΩΞΨΖαβχδεφγηιϕκλμνοπθρστυϖωξψζ"))
+_GREEK = dict(
+    zip("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz", "ΑΒΧΔΕΦΓΗΙϑΚΛΜΝΟΠΘΡΣΤΥςΩΞΨΖαβχδεφγηιϕκλμνοπθρστυϖωξψζ")
+)
 
 _DATE_FORMATS = {
-    "DATE_DD_MM_YYYY": "dd/MM/yyyy", "DATE_DDMMYYYY": "dd.MM.yyyy", "DATE_Y": "d MMMM yyyy", "DATE_MMM_D": "MMM d",
-    "DATE_M_D": "M/d", "DATE_D": "d", "DATE_DDD": "ddd", "DATE_DAY_LETTER": "ddd", "DATE_YYYY": "yyyy",
-    "DATE_YY": "yy", "DATE_DDMMYYYY_HH_MM": "dd.MM.yyyy HH:mm", "DATE_DD_MM_YYYY_HH_MM": "dd.MM.yyyy HH:mm",
-    "DATE_DDMMYYYY_HH_MM_SS": "dd.MM.yyyy HH:mm:ss", "DATE_DD_MM_YYYY_HH_MM_SS": "dd.MM.yyyy HH:mm:ss",
-    "DATE_YYMMDD": "yyMMdd", "DATE_YYMMDD_HH_MM": "yyMMdd HH:mm", "DATE_YYMMDD_HH_MM_SS": "yyMMdd HH:mm:ss",
-    "DATE_YYMMDD_HHMM": "yyMMdd HHmm", "DATE_YYMMDD_HHMMSS": "yyMMdd HHmmss", "DATE_MMM": "MMM",
-    "DATE_MONTH_LETTER": "MMM", "DATE_M_D_YYYY": "M-d-yyyy", "DATE_HH_MM_SS_ZZZZ": "HH:mm:ss.zzz"}
+    "DATE_DD_MM_YYYY": "dd/MM/yyyy",
+    "DATE_DDMMYYYY": "dd.MM.yyyy",
+    "DATE_Y": "d MMMM yyyy",
+    "DATE_MMM_D": "MMM d",
+    "DATE_M_D": "M/d",
+    "DATE_D": "d",
+    "DATE_DDD": "ddd",
+    "DATE_DAY_LETTER": "ddd",
+    "DATE_YYYY": "yyyy",
+    "DATE_YY": "yy",
+    "DATE_DDMMYYYY_HH_MM": "dd.MM.yyyy HH:mm",
+    "DATE_DD_MM_YYYY_HH_MM": "dd.MM.yyyy HH:mm",
+    "DATE_DDMMYYYY_HH_MM_SS": "dd.MM.yyyy HH:mm:ss",
+    "DATE_DD_MM_YYYY_HH_MM_SS": "dd.MM.yyyy HH:mm:ss",
+    "DATE_YYMMDD": "yyMMdd",
+    "DATE_YYMMDD_HH_MM": "yyMMdd HH:mm",
+    "DATE_YYMMDD_HH_MM_SS": "yyMMdd HH:mm:ss",
+    "DATE_YYMMDD_HHMM": "yyMMdd HHmm",
+    "DATE_YYMMDD_HHMMSS": "yyMMdd HHmmss",
+    "DATE_MMM": "MMM",
+    "DATE_MONTH_LETTER": "MMM",
+    "DATE_M_D_YYYY": "M-d-yyyy",
+    "DATE_HH_MM_SS_ZZZZ": "HH:mm:ss.zzz",
+}
 _TIME_FORMATS = {
-    "TIME_HH_MM": "HH:mm", "TIME_HH": "HH", "TIME_HH_MM_SS": "HH:mm:ss", "TIME_HH_MM_SS_ZZ": "HH:mm:ss.zzz",
-    "TIME_HH_AP": "hh ap", "TIME_HH_MM_AP": "hh:mm ap", "TIME_MM_SS": "mm:ss", "TIME_MM_SS_ZZ": "mm:ss.zzz",
-    "TIME_HHMM": "HHmm", "TIME_HHMMSS": "HHmmss", "TIME_HH_MM_SS_ZZZ": "HH:mm:ss.zzz"}
+    "TIME_HH_MM": "HH:mm",
+    "TIME_HH": "HH",
+    "TIME_HH_MM_SS": "HH:mm:ss",
+    "TIME_HH_MM_SS_ZZ": "HH:mm:ss.zzz",
+    "TIME_HH_AP": "hh ap",
+    "TIME_HH_MM_AP": "hh:mm ap",
+    "TIME_MM_SS": "mm:ss",
+    "TIME_MM_SS_ZZ": "mm:ss.zzz",
+    "TIME_HHMM": "HHmm",
+    "TIME_HHMMSS": "HHmmss",
+    "TIME_HH_MM_SS_ZZZ": "HH:mm:ss.zzz",
+}
 _MONTH_FORMATS = {0: "MMM", 1: "MMMM", 2: "M"}
 _DAY_FORMATS = {0: "ddd", 1: "dddd", 2: "d"}
 
@@ -104,37 +153,37 @@ def _markup(text, html, legend):
             i = j
             continue
         tag = match.group(1)
-        if tag.startswith("("):                      # \(176), \(a197): a character code (ANSI below 256)
+        if tag.startswith("("):  # \(176), \(a197): a character code (ANSI below 256)
             code = int(tag[1:-1].lstrip("aA"))
             out.append(bytes([code]).decode("cp1252", "replace") if code < 256 else chr(code))
             i = match.end()
             continue
         if match.end() >= len(text) or text[match.end()] != "(":
-            out.append(text[i:match.end()])
+            out.append(text[i : match.end()])
             i = match.end()
             continue
         end = _closing(text, match.end())
         if end < 0:
             out.append(text[i:])
             break
-        inner = text[match.end() + 1:end]
+        inner = text[match.end() + 1 : end]
         key = tag[0].lower()
-        if key == "l":                               # \l(n): the legend symbol of curve n
+        if key == "l":  # \l(n): the legend symbol of curve n
             out.append(legend(inner) if legend else f"\\l({inner})")
         elif key == "g":
             out.append("".join(_GREEK.get(c, c) for c in _markup(inner, html, legend)))
-        elif key == "=":                             # \=(sub,sup): a subscript and a superscript, one above the other
+        elif key == "=":  # \=(sub,sup): a subscript and a superscript, one above the other
             depth, cut = 0, len(inner)
             for k, ch in enumerate(inner):
                 depth += (ch == "(") - (ch == ")")
                 if ch == "," and depth == 0:
                     cut = k
                     break
-            low, high = _markup(inner[:cut], html, legend), _markup(inner[cut + 1:], html, legend)
+            low, high = _markup(inner[:cut], html, legend), _markup(inner[cut + 1 :], html, legend)
             out.append(f"<sub>{low}</sub><sup>{high}</sup>" if html else f"{low} {high}".strip())
         else:
             body = _markup(inner, html, legend)
-            if not html or key == "p":               # \p150(...): a font size, dropped
+            if not html or key == "p":  # \p150(...): a font size, dropped
                 out.append(body)
             elif key == "f":
                 out.append(f'<font face="{_html.escape(tag[2:].strip())}">{body}</font>')

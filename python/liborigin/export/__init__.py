@@ -1,4 +1,11 @@
 """Origin project → other formats: convert(source, format, target) with the registered writers (formats())."""
 
 from .base import CONTENT, Writer, convert, format_of, formats, register, writer  # noqa: F401
-from . import qti, json, xlsx, jupyter  # noqa: F401,E402  (registers the built-in writers)
+
+# the built-in writers register themselves: the order of registration is the order of formats()
+# isort: off
+from . import qti  # noqa: F401,E402
+from . import json  # noqa: F401,E402
+from . import xlsx  # noqa: F401,E402
+from . import jupyter  # noqa: F401,E402
+# isort: on

@@ -1,4 +1,5 @@
 """The project model (interpret.read) and the writer "json"."""
+
 import json
 
 import liborigin as m
@@ -12,11 +13,14 @@ def test_read(examples):
     assert folder.name == "2folder-with-graphs" and [f.name for f in folder.items] == ["Folder1", "Folder2"]
     assert folder.items[0].items == ["Book1", "Graph1"]
     book = project.workbooks[0]
-    assert (book.kind, book.window.name, book.window.title, book.window.state) == ("worksheet", "Book1", "Label",
-                                                                                   "normal")
+    assert (book.kind, book.window.name, book.window.title, book.window.state) == (
+        "worksheet",
+        "Book1",
+        "Label",
+        "normal",
+    )
     a, b = book.sheets[0].columns
-    assert (a.name, a.long_name, a.units, a.comments, a.role, a.kind) == ("A", "x  Axis", "s", ["Time"], "X",
-                                                                          "numeric")
+    assert (a.name, a.long_name, a.units, a.comments, a.role, a.kind) == ("A", "x  Axis", "s", ["Time"], "X", "numeric")
     assert b.role == "Y" and len(a.values) == 32 and a.values[0] == 1.0
     graph = project.graphs[0]
     assert graph.window.name == "Graph1" and not graph.is_3d and len(graph.layers) == 1
@@ -27,6 +31,7 @@ def test_read(examples):
 
 def test_color():
     from liborigin.model import Color
+
     assert Color(kind="regular", hex="#ff0000").rgb(5) == "#ff0000"
     assert Color(kind="automatic").rgb(1) == "#ff0000" and Color(kind="increment", start=1).rgb(1) == "#00ff00"
     assert Color(kind="none").rgb() is None
@@ -56,12 +61,18 @@ def test_json(examples, tmp_path):
 
 def test_json_values():
     import datetime
+
     from liborigin.export.json import _plain
+
     assert _plain([float("nan"), datetime.datetime(2001, 2, 3, 4, 5), (1.0, 2.0)]) == [
-        None, "2001-02-03T04:05:00", [1.0, 2.0]]
+        None,
+        "2001-02-03T04:05:00",
+        [1.0, 2.0],
+    ]
 
 
 def test_missing_values():
     from liborigin.interpret import _missing
+
     assert _missing("--") and _missing(" -- ") and _missing("")
     assert not _missing("wt") and not _missing(1.0) and not _missing(None)

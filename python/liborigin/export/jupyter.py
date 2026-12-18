@@ -28,21 +28,49 @@ from ..interpret import read as _read
 from .base import Writer, register
 
 # Origin line style → matplotlib
-_DASH = {0: "-", 1: "--", 2: ":", 3: "-.", 4: (0, (3, 1, 1, 1, 1, 1)), 5: (0, (3, 2)), 6: (0, (1, 2)),
-         7: (0, (3, 1, 1, 1))}
+_DASH = {
+    0: "-",
+    1: "--",
+    2: ":",
+    3: "-.",
+    4: (0, (3, 1, 1, 1, 1, 1)),
+    5: (0, (3, 2)),
+    6: (0, (1, 2)),
+    7: (0, (3, 1, 1, 1)),
+}
 # Origin symbol shape → matplotlib marker
-_MARKER = {1: "s", 2: "o", 3: "^", 4: "v", 5: "D", 6: "+", 7: "x", 8: "*", 9: "_", 10: "|", 13: ">", 14: "<",
-           15: ">", 16: "h", 17: "p", 18: "d", 19: "o"}
+_MARKER = {
+    1: "s",
+    2: "o",
+    3: "^",
+    4: "v",
+    5: "D",
+    6: "+",
+    7: "x",
+    8: "*",
+    9: "_",
+    10: "|",
+    13: ">",
+    14: "<",
+    15: ">",
+    16: "h",
+    17: "p",
+    18: "d",
+    19: "o",
+}
 # Origin tick direction (0 none, 1 in, 2 out, 3 both)
 _TICK = {1: "in", 2: "out", 3: "inout"}
-_STEPS = {"StepHorizontal": "steps-post", "StepVertical": "steps-pre", "StepHCenter": "steps-mid",
-          "StepVCenter": "steps-mid"}
+_STEPS = {
+    "StepHorizontal": "steps-post",
+    "StepVertical": "steps-pre",
+    "StepHCenter": "steps-mid",
+    "StepVCenter": "steps-mid",
+}
 _LINES = {"Line", "LineSeries", "Scatter", "LineSymbol", "Line3D"}
 _ERROR_BARS = {"ErrorBar": "yerr", "YErrorBar": "yerr", "XErrorBar": "xerr"}
 _IMAGES = {"MatrixImage", "SurfaceColorMap", "SurfaceColorFill"}
 _CONTOURS = {"Contour", "XYZContour"}
-_SURFACES = {"Surface3D", "SurfaceColorMap", "SurfaceColorFill", "SurfaceWireframe", "SurfaceBars", "Mesh3D",
-             "Bar3D"}
+_SURFACES = {"Surface3D", "SurfaceColorMap", "SurfaceColorFill", "SurfaceWireframe", "SurfaceBars", "Mesh3D", "Bar3D"}
 _POINTS_3D = {"Scatter3D", "ScatterAndErrorBar3D", "Line3D"}
 
 
@@ -60,7 +88,7 @@ def _q(value):
     if isinstance(value, float):
         if not _math.isfinite(value):
             return "np.nan"
-        return repr(float(f"{value:.12g}"))   # 12 significant digits: small limits (1e-11) stay what they are
+        return repr(float(f"{value:.12g}"))  # 12 significant digits: small limits (1e-11) stay what they are
     return repr(value)
 
 
@@ -96,8 +124,14 @@ def _mpl_text(text):
 
 def _unhtml(html):
     html = _re.sub(r"<[^>]+>", "", html)
-    for entity, char in (("&lt;", "<"), ("&gt;", ">"), ("&quot;", '"'), ("&#39;", "'"), ("&nbsp;", " "),
-                         ("&amp;", "&")):
+    for entity, char in (
+        ("&lt;", "<"),
+        ("&gt;", ">"),
+        ("&quot;", '"'),
+        ("&#39;", "'"),
+        ("&nbsp;", " "),
+        ("&amp;", "&"),
+    ):
         html = html.replace(entity, char)
     return html
 
@@ -119,11 +153,13 @@ def _legend_names(legend):
 
 def _palette(index):
     from .. import palette_rgb
+
     r, g, b = palette_rgb(index % 24)
     return f"#{r:02x}{g:02x}{b:02x}"
 
 
 # the data ----------------------------------------------------------------------------------------------------------
+
 
 def _cell(v):
     if isinstance(v, float):
@@ -140,8 +176,8 @@ class _Data:
 
     def __init__(self):
         self.tables, self.matrices = {}, {}
-        self.keys = {}     # ("T", window) / ("E", book, sheet index) / ("M", matrix, sheet index) → data name
-        self.order = {}    # table name → [(column, is X)]
+        self.keys = {}  # ("T", window) / ("E", book, sheet index) / ("M", matrix, sheet index) → data name
+        self.order = {}  # table name → [(column, is X)]
 
     @staticmethod
     def split(data_name):
@@ -173,8 +209,8 @@ class _Data:
         names = [c["name"] for c in self.tables[table]["columns"]]
         if column in names:
             return table, column
-        if len(column) > self._SHORT_NAME and column[:self._SHORT_NAME] in names:
-            return table, column[:self._SHORT_NAME]
+        if len(column) > self._SHORT_NAME and column[: self._SHORT_NAME] in names:
+            return table, column[: self._SHORT_NAME]
         return None
 
     def kind(self, ref):
@@ -196,21 +232,39 @@ class _Data:
 
     def add_table(self, key, name, sheet):
         self.keys[key] = name
-        self.tables[name] = {"columns": [
-            {"name": c.name, "long_name": c.long_name, "units": c.units, "comments": c.comments, "role": c.role,
-             "kind": c.kind, "format": c.datetime_format, "formula": c.formula,
-             "values": [_cell(v) for v in c.values]} for c in sheet.columns]}
+        self.tables[name] = {
+            "columns": [
+                {
+                    "name": c.name,
+                    "long_name": c.long_name,
+                    "units": c.units,
+                    "comments": c.comments,
+                    "role": c.role,
+                    "kind": c.kind,
+                    "format": c.datetime_format,
+                    "formula": c.formula,
+                    "values": [_cell(v) for v in c.values],
+                }
+                for c in sheet.columns
+            ]
+        }
         self.order[name] = [(c.name, c.role == "X") for c in sheet.columns]
 
     def add_matrix(self, key, name, sheet):
         self.keys[key] = name
-        self.matrices[name] = {"rows": sheet.rows, "columns": sheet.columns, "x": list(sheet.x), "y": list(sheet.y),
-                               "formula": sheet.formula,
-                               "values": [_cell(v) for v in sheet.values[:sheet.rows * sheet.columns]]}
+        self.matrices[name] = {
+            "rows": sheet.rows,
+            "columns": sheet.columns,
+            "x": list(sheet.x),
+            "y": list(sheet.y),
+            "formula": sheet.formula,
+            "values": [_cell(v) for v in sheet.values[: sheet.rows * sheet.columns]],
+        }
 
     def blob(self):
-        raw = _json.dumps({"tables": self.tables, "matrices": self.matrices}, ensure_ascii=False,
-                          separators=(",", ":")).encode()
+        raw = _json.dumps(
+            {"tables": self.tables, "matrices": self.matrices}, ensure_ascii=False, separators=(",", ":")
+        ).encode()
         return _base64.b64encode(_zlib.compress(raw, 9)).decode()
 
 
@@ -324,6 +378,7 @@ def _bar3d(ax, x, y, z, color):
 
 # graphs -----------------------------------------------------------------------------------------------------------
 
+
 class _Graph:
     """The matplotlib code of one graph."""
 
@@ -384,9 +439,9 @@ class _Graph:
         if not pie and layer.background.hex and layer.background.hex.lower() != "#ffffff":
             self.emit(f"{ax}.set_facecolor({_q(layer.background.hex)})")
         legend = _legend_names(layer.legend) if layer.legend.shown and layer.legend.markup.strip() else {}
-        masters = {}          # (table, Y column) → (x variable, y variable, color)
+        masters = {}  # (table, Y column) → (x variable, y variable, color)
         drawn, index = 0, 0
-        stack = {}            # stacked columns / areas: their bottom so far, by kind
+        stack = {}  # stacked columns / areas: their bottom so far, by kind
         bars = [c for c in layer.curves if c.type in ("Column", "Bar") and not c.hidden]
         bar_place = 0
         categories, dates = None, False
@@ -417,8 +472,10 @@ class _Graph:
                 if c.type in _CONTOURS:
                     self.emit(f"cs = {ax}.contour(x, y, z, levels=10, cmap='jet', linewidths=0.8)")
                 else:
-                    self.emit(f"cs = {ax}.imshow(z, extent=(x[0], x[-1], y[0], y[-1]), origin='lower', "
-                              f"aspect='auto', cmap='jet', interpolation='nearest')")
+                    self.emit(
+                        f"cs = {ax}.imshow(z, extent=(x[0], x[-1], y[0], y[-1]), origin='lower', "
+                        f"aspect='auto', cmap='jet', interpolation='nearest')"
+                    )
                 self.emit(f"fig.colorbar(cs, ax={ax}, fraction=0.05, pad=0.02)")
                 drawn += 1
                 index += 1
@@ -442,13 +499,14 @@ class _Graph:
                     self.skipped += 1
                     continue
                 fill = c.fill_color.rgb(index) if c.fill_color.kind != "none" else None
-                self.emit(f"{ax}.hist(_ok(_num(col(*{y!r})))[0], bins='auto', color={_q(fill or color)}, "
-                          f"edgecolor={_q(color)}, label={_q(label)})")
+                self.emit(
+                    f"{ax}.hist(_ok(_num(col(*{y!r})))[0], bins='auto', color={_q(fill or color)}, "
+                    f"edgecolor={_q(color)}, label={_q(label)})"
+                )
                 drawn += 1
                 index += 1
                 continue
-            if c.type not in _LINES | {"Column", "ColumnStack", "ColumnFloat", "Bar", "BarStack", "Area",
-                                       "AreaStack"}:
+            if c.type not in _LINES | {"Column", "ColumnStack", "ColumnFloat", "Bar", "BarStack", "Area", "AreaStack"}:
                 self.skipped += 1
                 continue
             x_name = c.x_column or self.data.x_of(c.x_data or c.data, c.y_column)
@@ -492,8 +550,10 @@ class _Graph:
             ecolor = mcolor if c.line_color.kind == "automatic" else (c.line_color.rgb(0) or mcolor)
             xs = f"np.arange(1, len(col(*{y!r})) + 1, dtype=float)" if text_x else f"col(*{x!r})"
             self.emit(f"xe, ye, e = _ok({xs}, _num(col(*{y!r})), np.abs(_num(col(*{err!r}))))")
-            self.emit(f"{ax}.errorbar(xe, ye, {_ERROR_BARS[c.type]}=e, fmt='none', "
-                      f"ecolor={_q(ecolor)}, elinewidth={_q(max(0.5, c.line_width))}, capsize=3)")
+            self.emit(
+                f"{ax}.errorbar(xe, ye, {_ERROR_BARS[c.type]}=e, fmt='none', "
+                f"ecolor={_q(ecolor)}, elinewidth={_q(max(0.5, c.line_width))}, capsize=3)"
+            )
             drawn += 1
         if not drawn:
             return False
@@ -512,8 +572,11 @@ class _Graph:
         if no_line:
             args.append("linestyle='none'")
         else:
-            args += [f"color={_q(color)}", f"linewidth={_q(max(0.5, c.line_width))}",
-                     f"linestyle={_q(_DASH.get(c.line_style, '-'))}"]
+            args += [
+                f"color={_q(color)}",
+                f"linewidth={_q(max(0.5, c.line_width))}",
+                f"linestyle={_q(_DASH.get(c.line_style, '-'))}",
+            ]
             if c.line_connect in _STEPS:
                 args.append(f"drawstyle={_q(_STEPS[c.line_connect])}")
         if symbols or no_line:
@@ -521,8 +584,12 @@ class _Graph:
             symbol = c.symbol_color.rgb(index) if c.symbol_color.kind != "none" else None
             symbol = symbol or color
             size = max(2.0, round((c.symbol_size or 9) * 0.65, 1))
-            args += [f"marker={_q(marker)}", f"markersize={_q(size)}", f"markeredgecolor={_q(symbol)}",
-                     f"markerfacecolor={_q(symbol if c.symbol_interior == 0 else 'none')}"]
+            args += [
+                f"marker={_q(marker)}",
+                f"markersize={_q(size)}",
+                f"markeredgecolor={_q(symbol)}",
+                f"markerfacecolor={_q(symbol if c.symbol_interior == 0 else 'none')}",
+            ]
         args.append(f"label={_q(label)}")
         self.emit(f"{ax}.plot({', '.join(args)})")
 
@@ -557,8 +624,10 @@ class _Graph:
                 self.emit(f"{yv} = {yv} + {base}")
             stack["area"] = f"top{xv[1:]}"
             self.emit(f"{stack['area']} = {yv}")
-        self.emit(f"{ax}.fill_between({xv}, {base}, {yv}, color={_q(fill or color)}, alpha={_q(alpha)}, "
-                  f"linewidth=0, label={_q(label)})")
+        self.emit(
+            f"{ax}.fill_between({xv}, {base}, {yv}, color={_q(fill or color)}, alpha={_q(alpha)}, "
+            f"linewidth=0, label={_q(label)})"
+        )
         self.emit(f"{ax}.plot({xv}, {yv}, color={_q(color)}, linewidth={_q(max(0.5, c.line_width))})")
 
     def pie(self, ax, c):
@@ -570,9 +639,13 @@ class _Graph:
         start = fill.start if fill.kind == "increment" else fill.regular if fill.kind == "regular" else 0
         self.emit(f"values = np.nan_to_num(col(*{y!r}))")
         self.emit(f"colors = [{', '.join(_q(_palette(start + i)) for i in range(24))}]")
-        args = ["values[values > 0]", "colors=(colors * (len(values) // 24 + 1))[:int((values > 0).sum())]",
-                f"startangle={p.rotation if p else 0}", f"counterclock={not (p and p.clockwise)}",
-                f"wedgeprops={{'edgecolor': {_q(c.line_color.rgb(0) or '#000000')}, 'linewidth': 0.5}}"]
+        args = [
+            "values[values > 0]",
+            "colors=(colors * (len(values) // 24 + 1))[:int((values > 0).sum())]",
+            f"startangle={p.rotation if p else 0}",
+            f"counterclock={not (p and p.clockwise)}",
+            f"wedgeprops={{'edgecolor': {_q(c.line_color.rgb(0) or '#000000')}, 'linewidth': 0.5}}",
+        ]
         if p and p.format_percentages:
             args.append("autopct='%1.0f%%'")
         x = self.data.column(c.x_data or c.data, c.x_column)
@@ -587,7 +660,7 @@ class _Graph:
         for name, axis in pairs:
             lo, hi = axis.min, axis.max
             if name == ("y" if horizontal else "x") and dates:
-                lo = hi   # Origin's range of dates is in its day numbers: matplotlib's own range
+                lo = hi  # Origin's range of dates is in its day numbers: matplotlib's own range
             scale = axis.scale
             log = {"Log10": "10", "Ln": "np.e", "Log2": "2"}.get(scale)
             if log and lo > 0 and hi > 0:
@@ -604,9 +677,11 @@ class _Graph:
                         self.emit(f"{ax}.{name}axis.set_minor_locator(AutoMinorLocator({axis.minor_ticks + 1}))")
             for which, grid in (("major", axis.major_grid), ("minor", axis.minor_grid)):
                 if not grid.hidden:
-                    self.emit(f"{ax}.grid(True, which={_q(which)}, axis={_q(name)}, "
-                              f"color={_q(grid.color or '#c0c0c0')}, linestyle={_q(_DASH.get(grid.style, '-'))}, "
-                              f"linewidth={_q(max(0.25, grid.width or 0.5))})")
+                    self.emit(
+                        f"{ax}.grid(True, which={_q(which)}, axis={_q(name)}, "
+                        f"color={_q(grid.color or '#c0c0c0')}, linestyle={_q(_DASH.get(grid.style, '-'))}, "
+                        f"linewidth={_q(max(0.25, grid.width or 0.5))})"
+                    )
             sides = axis.sides or []
             first = sides[0] if sides else None
             if first and first.label.shown and first.label.plain.strip():
@@ -624,8 +699,12 @@ class _Graph:
 
     def spines(self, ax, layer):
         x, y = layer.x_axis, layer.y_axis
-        sides = {"bottom": x.sides[0] if x.sides else None, "top": x.sides[1] if len(x.sides) > 1 else None,
-                 "left": y.sides[0] if y.sides else None, "right": y.sides[1] if len(y.sides) > 1 else None}
+        sides = {
+            "bottom": x.sides[0] if x.sides else None,
+            "top": x.sides[1] if len(x.sides) > 1 else None,
+            "left": y.sides[0] if y.sides else None,
+            "right": y.sides[1] if len(y.sides) > 1 else None,
+        }
         opposite = {"top": x.opposite_line, "right": y.opposite_line}
         params = {}
         for where, side in sides.items():
@@ -665,9 +744,11 @@ class _Graph:
             options = [f"fontsize={_points(box.font_size)}", f"frameon={box.border not in ('None_', 'None')}"]
             r = box.rect
             if r and 0 <= r.left < page_w and 0 <= r.top < page_h:
-                options += ["loc='upper left'",
-                            f"bbox_to_anchor=({round(r.left / page_w, 4)}, {round(1 - r.top / page_h, 4)})",
-                            "bbox_transform=fig.transFigure"]
+                options += [
+                    "loc='upper left'",
+                    f"bbox_to_anchor=({round(r.left / page_w, 4)}, {round(1 - r.top / page_h, 4)})",
+                    "bbox_transform=fig.transFigure",
+                ]
             self.emit(f"{ax}.legend({', '.join(options)})")
             self.legends += 1
         for box in layer.texts:
@@ -737,8 +818,10 @@ class _Graph:
                 fill = self._fill(c, index) if c.fill_area or c.type == "Area" else None
                 self.emit(f"{ax}.plot(x, z, y, color={_q(color)}, linewidth={_q(max(0.5, c.line_width))}, **CLIP)")
                 if fill:
-                    self.emit(f"{ax}.add_collection3d({ax}.fill_between(x, z, y, x, z, np.zeros_like(y), "
-                              f"color={_q(fill)}, alpha=0.5))")
+                    self.emit(
+                        f"{ax}.add_collection3d({ax}.fill_between(x, z, y, x, z, np.zeros_like(y), "
+                        f"color={_q(fill)}, alpha=0.5))"
+                    )
                 drawn += 1
                 index += 1
                 continue
@@ -749,8 +832,7 @@ class _Graph:
             if c.type in _POINTS_3D:
                 symbol = c.symbol_color.rgb(index) if c.symbol_color.kind in ("regular", "custom") else None
                 if c.type == "Line3D" and c.line_connect not in ("NoLine", "???"):
-                    self.emit(f"{ax}.plot(x, y, z, color={_q(color)}, linewidth={_q(max(0.5, c.line_width))}, "
-                              f"**CLIP)")
+                    self.emit(f"{ax}.plot(x, y, z, color={_q(color)}, linewidth={_q(max(0.5, c.line_width))}, **CLIP)")
                 elif symbol:
                     self.emit(f"{ax}.scatter(x, y, z, color={_q(symbol)}, s=12, depthshade=False, **CLIP)")
                 else:
@@ -764,8 +846,7 @@ class _Graph:
                 if kind == "bars":
                     self.emit(f"_bar3d({ax}, x, y, z, {_q(self._fill(c, index))})")
                 elif kind == "wireframe":
-                    self.emit(f"{ax}.plot_trisurf(x, y, z, color=(0, 0, 0, 0), edgecolor={_q(color)}, "
-                              f"linewidth=0.5)")
+                    self.emit(f"{ax}.plot_trisurf(x, y, z, color=(0, 0, 0, 0), edgecolor={_q(color)}, linewidth=0.5)")
                 elif kind == "fill":
                     self.emit(f"{ax}.plot_trisurf(x, y, z, color={_q(self._fill(c, index))}, edgecolor='none')")
                 else:
@@ -778,8 +859,11 @@ class _Graph:
         if not drawn:
             return False
         self.curves += drawn
-        axes = (("x", layer.x_axis), ("z", layer.y_axis), ("y", layer.z_axis)) if waterfall else \
-            (("x", layer.x_axis), ("y", layer.y_axis), ("z", layer.z_axis))
+        axes = (
+            (("x", layer.x_axis), ("z", layer.y_axis), ("y", layer.z_axis))
+            if waterfall
+            else (("x", layer.x_axis), ("y", layer.y_axis), ("z", layer.z_axis))
+        )
         for name, axis in axes:
             if axis.min != axis.max:
                 self.emit(f"{ax}.set_{name}lim({_q(axis.min)}, {_q(axis.max)})")
@@ -831,6 +915,7 @@ def _drop_reason(graph):
 
 # the notebook ------------------------------------------------------------------------------------------------------
 
+
 def _source(text):
     lines = text.split("\n")
     return [s + "\n" for s in lines[:-1]] + [lines[-1]] if lines else []
@@ -841,18 +926,33 @@ class _Notebook:
         self.cells = []
 
     def markdown(self, text):
-        self.cells.append({"cell_type": "markdown", "id": f"c{len(self.cells):04d}", "metadata": {},
-                           "source": _source(text)})
+        self.cells.append(
+            {"cell_type": "markdown", "id": f"c{len(self.cells):04d}", "metadata": {}, "source": _source(text)}
+        )
 
     def code(self, text, hidden=False):
         metadata = {"jupyter": {"source_hidden": True}} if hidden else {}
-        self.cells.append({"cell_type": "code", "id": f"c{len(self.cells):04d}", "metadata": metadata,
-                           "execution_count": None, "outputs": [], "source": _source(text)})
+        self.cells.append(
+            {
+                "cell_type": "code",
+                "id": f"c{len(self.cells):04d}",
+                "metadata": metadata,
+                "execution_count": None,
+                "outputs": [],
+                "source": _source(text),
+            }
+        )
 
     def document(self):
-        return {"cells": self.cells, "metadata": {
-            "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
-            "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 5}
+        return {
+            "cells": self.cells,
+            "metadata": {
+                "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+                "language_info": {"name": "python"},
+            },
+            "nbformat": 4,
+            "nbformat_minor": 5,
+        }
 
 
 def _md(text):
@@ -872,11 +972,26 @@ class _Writer:
     def __init__(self, project):
         self.project = project
         self.data = _Data()
-        self.summary = {"tables": 0, "matrices": 0, "notes": 0, "folders": 0, "graphs": 0, "graphs3d": 0,
-                        "curves": 0, "legends": 0, "texts": 0,
-                        "skipped": {"graphs": 0, "graphs3d": 0, "curves": 0, "functions": len(project.functions),
-                                    "formulas": 0, "empty_sheets": 0},
-                        "dropped": []}
+        self.summary = {
+            "tables": 0,
+            "matrices": 0,
+            "notes": 0,
+            "folders": 0,
+            "graphs": 0,
+            "graphs3d": 0,
+            "curves": 0,
+            "legends": 0,
+            "texts": 0,
+            "skipped": {
+                "graphs": 0,
+                "graphs3d": 0,
+                "curves": 0,
+                "functions": len(project.functions),
+                "formulas": 0,
+                "empty_sheets": 0,
+            },
+            "dropped": [],
+        }
 
 
 def write(source, target=None, results_log=True) -> dict:
@@ -898,17 +1013,17 @@ def write(source, target=None, results_log=True) -> dict:
             else:
                 summary["folders"] += 1
                 walk(item, f"{path}/{item.name}" if path else item.name)
+
     walk(project.folder, "")
     rank = {name: i for i, name in enumerate(folders)}
 
     # the data: every sheet with columns, every matrix sheet with values
-    items = []   # (window name, kind, payload)
+    items = []  # (window name, kind, payload)
     for book in project.workbooks:
         sheets = [s for s in book.sheets if s.columns]
         summary["skipped"]["empty_sheets"] += len(book.sheets) - len(sheets)
         for s in sheets:
-            name = book.window.name if len(sheets) == 1 or book.kind == "worksheet" else \
-                f"[{book.window.name}]{s.name}"
+            name = book.window.name if len(sheets) == 1 or book.kind == "worksheet" else f"[{book.window.name}]{s.name}"
             key = ("T", book.window.name) if book.kind == "worksheet" else ("E", book.window.name, s.index)
             data.add_table(key, name, s)
             summary["skipped"]["formulas"] += sum(1 for c in s.columns if c.formula)
@@ -933,23 +1048,36 @@ def write(source, target=None, results_log=True) -> dict:
     nb = _Notebook()
     origin = f"Origin {project.origin_version:g}" if project.origin_version else "Origin"
     title = _Path(project.source).name if project.source else "Origin project"
-    lines = [f"# {_md(title)}", "", f"Converted from an {origin} project by liborigin-mcp. Run the cells from the "
-             "top: the second holds the data, the third the helpers (`table`, `show`, `col`, `matrix`); "
-             "they need numpy, pandas and matplotlib.", "", "| folder | window | kind | label |", "|---|---|---|---|"]
+    lines = [
+        f"# {_md(title)}",
+        "",
+        f"Converted from an {origin} project by liborigin-mcp. Run the cells from the "
+        "top: the second holds the data, the third the helpers (`table`, `show`, `col`, `matrix`); "
+        "they need numpy, pandas and matplotlib.",
+        "",
+        "| folder | window | kind | label |",
+        "|---|---|---|---|",
+    ]
     for window, kind, _ in items:
         lines.append(f"| {_md(folders.get(window.name, ''))} | {_md(window.name)} | {kind} | {_md(window.label)} |")
     nb.markdown("\n".join(lines))
     blob = data.blob()
-    chunks = [blob[i:i + 100] for i in range(0, len(blob), 100)]
-    nb.code("# the project's data: JSON, zlib, base64\n_DATA = [\n" + "".join(f'    "{c}",\n' for c in chunks) + "]",
-            hidden=True)
+    chunks = [blob[i : i + 100] for i in range(0, len(blob), 100)]
+    nb.code(
+        "# the project's data: JSON, zlib, base64\n_DATA = [\n" + "".join(f'    "{c}",\n' for c in chunks) + "]",
+        hidden=True,
+    )
     nb.code(_HELPERS.rstrip())
 
     for window, kind, payload in items:
         where = folders.get(window.name, "")
         head = f"## {_md(window.name)}" + (f" — {_md(window.label)}" if window.label else "")
-        sub = f"*{kind}" + (f", folder {_md(where)}" if where else "") + ("; hidden in Origin" if window.hidden
-                                                                       else "") + "*"
+        sub = (
+            f"*{kind}"
+            + (f", folder {_md(where)}" if where else "")
+            + ("; hidden in Origin" if window.hidden else "")
+            + "*"
+        )
         if kind == "table":
             if payload != window.name:
                 head = f"## {_md(payload)}"
@@ -978,8 +1106,11 @@ def write(source, target=None, results_log=True) -> dict:
                 summary["legends"] += g.legends
                 summary["texts"] += g.texts
                 summary["skipped"]["curves"] += g.skipped
-                nb.markdown(f"{head}\n\n*{'3-D graph' if three_d else 'graph'}" +
-                            (f", folder {_md(where)}" if where else "") + "*")
+                nb.markdown(
+                    f"{head}\n\n*{'3-D graph' if three_d else 'graph'}"
+                    + (f", folder {_md(where)}" if where else "")
+                    + "*"
+                )
                 nb.code(code)
             else:
                 summary["skipped"][counted] += 1
@@ -997,10 +1128,14 @@ def write(source, target=None, results_log=True) -> dict:
     return {"target": str(target), **summary}
 
 
-register(Writer(
-    name="jupyter", extensions=(".ipynb",),
-    description="Jupyter notebook: the data (as pandas DataFrames and numpy arrays), notes, the Results Log and the "
-                "folders; 2-D and 3-D graphs redrawn by matplotlib code",
-    supports=("folders", "tables", "matrices", "notes", "results_log", "graphs", "graphs3d"),
-    write=write,
-    options={"results_log": "bool, default true: the Results Log as a Markdown cell"}))
+register(
+    Writer(
+        name="jupyter",
+        extensions=(".ipynb",),
+        description="Jupyter notebook: the data (as pandas DataFrames and numpy arrays), notes, the Results Log and "
+        "the folders; 2-D and 3-D graphs redrawn by matplotlib code",
+        supports=("folders", "tables", "matrices", "notes", "results_log", "graphs", "graphs3d"),
+        write=write,
+        options={"results_log": "bool, default true: the Results Log as a Markdown cell"},
+    )
+)

@@ -5,17 +5,18 @@ Fixed tools: no code is executed. They read projects; convert and convert_to_qti
 docs in liborigin/docs are served as resources.
 Run it from an MCP client, e.g. Claude Code:  claude mcp add liborigin -- liborigin-mcp
 """
+
 import json
 import math
 import os
 import sys
 from importlib import resources
 
-from . import OriginFile, ProjectNode, SpreadColumn, _long_name, text_to_plain
+from . import OriginFile, ProjectNode, _long_name, text_to_plain
 from .export import convert as _convert, formats as _formats, writer as _writer
 from .export.qti import opj_to_qti
 
-PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")   # the newest first
+PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")  # the newest first
 PROTOCOL = PROTOCOLS[0]
 _cache = {}  # path -> (mtime, OriginFile)
 # where projects come from and converted ones go: None = this computer (any path; stdio and local HTTP), else the
@@ -84,26 +85,34 @@ def _number(v):
 
 
 def _column(c):
-    return {"name": c.name, "long_name": _long_name(c.comment) or None, "type": c.type.name,
-            "rows": c.numRows}
+    return {"name": c.name, "long_name": _long_name(c.comment) or None, "type": c.type.name, "rows": c.numRows}
 
 
 # ---- tools ----------------------------------------------------------------------------------------------------
 
+
 def project_summary(path):
     f = _open(path)
-    return {"origin_version": f.version(), "tables": f.spreadCount(), "workbooks": f.excelCount(),
-            "matrices": f.matrixCount(), "graphs": f.graphCount(), "notes": f.noteCount(),
-            "functions": [{"name": fn.name, "formula": fn.formula, "begin": fn.begin, "end": fn.end,
-                           "points": fn.totalPoints} for fn in (f.function(i) for i in range(f.functionCount()))],
-            "results_log": bool(f.resultsLogString())}
+    return {
+        "origin_version": f.version(),
+        "tables": f.spreadCount(),
+        "workbooks": f.excelCount(),
+        "matrices": f.matrixCount(),
+        "graphs": f.graphCount(),
+        "notes": f.noteCount(),
+        "functions": [
+            {"name": fn.name, "formula": fn.formula, "begin": fn.begin, "end": fn.end, "points": fn.totalPoints}
+            for fn in (f.function(i) for i in range(f.functionCount()))
+        ],
+        "results_log": bool(f.resultsLogString()),
+    }
 
 
 def list_windows(path, kind=None):
     f = _open(path)
     where = _folders(f)
     out = []
-    for k in ([kind] if kind else ["table", "workbook", "matrix", "graph", "note"]):
+    for k in [kind] if kind else ["table", "workbook", "matrix", "graph", "note"]:
         for w in _windows(f, k):
             item = {"kind": k, "name": w.name, "label": w.label or None, "folder": where.get(w.name, "")}
             if k == "table":
@@ -144,11 +153,17 @@ def read_matrix(path, name, sheet=0, corner=5):
     s = m.sheets[sheet]
     data = [v for v in s.data if math.isfinite(v)]
     rows, cols = s.rowCount, s.columnCount
-    return {"name": name, "sheet": s.name, "rows": rows, "columns": cols, "coordinates": list(s.coordinates),
-            "min": min(data) if data else None, "max": max(data) if data else None,
-            "mean": sum(data) / len(data) if data else None,
-            "corner": [[_number(s.data[r * cols + c]) for c in range(min(cols, corner))]
-                       for r in range(min(rows, corner))]}
+    return {
+        "name": name,
+        "sheet": s.name,
+        "rows": rows,
+        "columns": cols,
+        "coordinates": list(s.coordinates),
+        "min": min(data) if data else None,
+        "max": max(data) if data else None,
+        "mean": sum(data) / len(data) if data else None,
+        "corner": [[_number(s.data[r * cols + c]) for c in range(min(cols, corner))] for r in range(min(rows, corner))],
+    }
 
 
 def _axis(a):
@@ -160,11 +175,27 @@ def graph_info(path, name):
     _, g = _find(f, ["graph"], name)
     layers = []
     for layer in g.layers:
-        curves = [{"type": c.type, "data": c.dataName, "x": c.xColumnName, "y": c.yColumnName,
-                   "z": c.zColumnName or None, "hidden": c.hidden} for c in layer.curves]
-        layers.append({"3d": layer.is3D(), "x_axis": _axis(layer.xAxis), "y_axis": _axis(layer.yAxis),
-                       "curves": curves, "legend": text_to_plain(layer.legend.text, layer, f) or None,
-                       "texts": [text_to_plain(t.text, layer, f) for t in layer.texts]})
+        curves = [
+            {
+                "type": c.type,
+                "data": c.dataName,
+                "x": c.xColumnName,
+                "y": c.yColumnName,
+                "z": c.zColumnName or None,
+                "hidden": c.hidden,
+            }
+            for c in layer.curves
+        ]
+        layers.append(
+            {
+                "3d": layer.is3D(),
+                "x_axis": _axis(layer.xAxis),
+                "y_axis": _axis(layer.yAxis),
+                "curves": curves,
+                "legend": text_to_plain(layer.legend.text, layer, f) or None,
+                "texts": [text_to_plain(t.text, layer, f) for t in layer.texts],
+            }
+        )
     return {"name": g.name, "label": g.label or None, "width": g.width, "height": g.height, "layers": layers}
 
 
@@ -204,31 +235,69 @@ def convert(path, format, target=None, overwrite=False, results_log=True):
 _S, _I, _B = {"type": "string"}, {"type": "integer"}, {"type": "boolean"}
 _PATH = {"type": "string", "description": "path of the .opj file"}
 TOOLS = {
-    "project_summary": (project_summary, "Origin version, window counts, functions and whether a Results Log "
-                        "exists.", {"path": _PATH}, ["path"]),
-    "list_windows": (list_windows, "Windows of the project with their folder; kind = table, workbook, matrix, "
-                     "graph or note (all when omitted).", {"path": _PATH, "kind": _S}, ["path"]),
-    "read_table": (read_table, "Columns (name, long name, type X/Y/error, values) of a table or a workbook sheet.",
-                   {"path": _PATH, "name": _S, "sheet": _I, "max_rows": _I}, ["path", "name"]),
-    "read_matrix": (read_matrix, "Dimensions, coordinates, min/max/mean and the top-left corner of a matrix sheet.",
-                    {"path": _PATH, "name": _S, "sheet": _I, "corner": _I}, ["path", "name"]),
-    "graph_info": (graph_info, "Layers of a graph: axis ranges and scales, plotted columns, legend and labels.",
-                   {"path": _PATH, "name": _S}, ["path", "name"]),
-    "read_note": (read_note, "Text of a note window; name ResultsLog gives the Results Log.",
-                  {"path": _PATH, "name": _S}, ["path", "name"]),
-    "list_formats": (list_formats, "The formats convert writes: name, file extensions, what each carries over "
-                     "(folders, tables, matrices, notes, results_log, graphs, graphs3d) and its options.", {}, []),
-    "convert": (convert, "Convert the project into another format (see list_formats); target defaults to the .opj "
-                "path with the format's extension. An existing target is replaced only with overwrite = true. "
-                "Returns what was converted, skipped and left out (dropped, with the reason).",
-                {"path": _PATH, "format": _S, "target": _S, "overwrite": _B, "results_log": _B}, ["path", "format"]),
-    "convert_to_qti": (convert_to_qti, "Convert the project into a QtiSAS project (.qti); target defaults to the "
-                       ".opj path with .qti. Returns what was converted and skipped.",
-                       {"path": _PATH, "target": _S}, ["path"]),
+    "project_summary": (
+        project_summary,
+        "Origin version, window counts, functions and whether a Results Log exists.",
+        {"path": _PATH},
+        ["path"],
+    ),
+    "list_windows": (
+        list_windows,
+        "Windows of the project with their folder; kind = table, workbook, matrix, graph or note (all when omitted).",
+        {"path": _PATH, "kind": _S},
+        ["path"],
+    ),
+    "read_table": (
+        read_table,
+        "Columns (name, long name, type X/Y/error, values) of a table or a workbook sheet.",
+        {"path": _PATH, "name": _S, "sheet": _I, "max_rows": _I},
+        ["path", "name"],
+    ),
+    "read_matrix": (
+        read_matrix,
+        "Dimensions, coordinates, min/max/mean and the top-left corner of a matrix sheet.",
+        {"path": _PATH, "name": _S, "sheet": _I, "corner": _I},
+        ["path", "name"],
+    ),
+    "graph_info": (
+        graph_info,
+        "Layers of a graph: axis ranges and scales, plotted columns, legend and labels.",
+        {"path": _PATH, "name": _S},
+        ["path", "name"],
+    ),
+    "read_note": (
+        read_note,
+        "Text of a note window; name ResultsLog gives the Results Log.",
+        {"path": _PATH, "name": _S},
+        ["path", "name"],
+    ),
+    "list_formats": (
+        list_formats,
+        "The formats convert writes: name, file extensions, what each carries over "
+        "(folders, tables, matrices, notes, results_log, graphs, graphs3d) and its options.",
+        {},
+        [],
+    ),
+    "convert": (
+        convert,
+        "Convert the project into another format (see list_formats); target defaults to the .opj "
+        "path with the format's extension. An existing target is replaced only with overwrite = true. "
+        "Returns what was converted, skipped and left out (dropped, with the reason).",
+        {"path": _PATH, "format": _S, "target": _S, "overwrite": _B, "results_log": _B},
+        ["path", "format"],
+    ),
+    "convert_to_qti": (
+        convert_to_qti,
+        "Convert the project into a QtiSAS project (.qti); target defaults to the "
+        ".opj path with .qti. Returns what was converted and skipped.",
+        {"path": _PATH, "target": _S},
+        ["path"],
+    ),
 }
 
 
 # ---- resources ------------------------------------------------------------------------------------------------
+
 
 def _docs():
     return resources.files(__package__).joinpath("docs")
@@ -240,8 +309,14 @@ def _resource_list():
     for entry in index:
         for key, mime in (("markdown", "text/markdown"), ("stub", "text/x-python")):
             if entry.get(key):
-                out.append({"uri": f"liborigin://docs/{entry[key]}", "name": entry[key],
-                            "description": entry["name"] + ": " + entry["description"], "mimeType": mime})
+                out.append(
+                    {
+                        "uri": f"liborigin://docs/{entry[key]}",
+                        "name": entry[key],
+                        "description": entry["name"] + ": " + entry["description"],
+                        "mimeType": mime,
+                    }
+                )
     return out
 
 
@@ -255,16 +330,20 @@ def _resource_read(uri):
 
 # ---- JSON-RPC -------------------------------------------------------------------------------------------------
 
+
 def _version():
     try:
         from importlib.metadata import version
+
         return version("liborigin-mcp")
     except Exception:
         return "0"
 
 
-INSTRUCTIONS = ("Reads Origin project files (.opj). Start with project_summary or list_windows; the "
-                "liborigin://docs resources describe the Python API.")
+INSTRUCTIONS = (
+    "Reads Origin project files (.opj). Start with project_summary or list_windows; the "
+    "liborigin://docs resources describe the Python API."
+)
 
 
 def _call(name, arguments):
@@ -278,16 +357,21 @@ def handle(request, tools=None, call=None, instructions=None):
     method, params = request.get("method"), request.get("params") or {}
     if method == "initialize":
         asked = params.get("protocolVersion")
-        return {"protocolVersion": asked if asked in PROTOCOLS else PROTOCOL,
-                "capabilities": {"tools": {}, "resources": {}},
-                "serverInfo": {"name": "liborigin", "version": _version()},
-                "instructions": instructions or INSTRUCTIONS}
+        return {
+            "protocolVersion": asked if asked in PROTOCOLS else PROTOCOL,
+            "capabilities": {"tools": {}, "resources": {}},
+            "serverInfo": {"name": "liborigin", "version": _version()},
+            "instructions": instructions or INSTRUCTIONS,
+        }
     if method == "ping":
         return {}
     if method == "tools/list":
-        return {"tools": [{"name": n, "description": d, "inputSchema": {"type": "object", "properties": p,
-                                                                       "required": r}}
-                          for n, (_, d, p, r) in tools.items()]}
+        return {
+            "tools": [
+                {"name": n, "description": d, "inputSchema": {"type": "object", "properties": p, "required": r}}
+                for n, (_, d, p, r) in tools.items()
+            ]
+        }
     if method == "tools/call":
         name = params.get("name")
         if name not in tools:
@@ -307,8 +391,11 @@ def handle(request, tools=None, call=None, instructions=None):
 def reply(request, **options):
     """The JSON-RPC reply to a request (None for a notification)."""
     if not isinstance(request, dict) or "method" not in request:
-        return {"jsonrpc": "2.0", "id": request.get("id") if isinstance(request, dict) else None,
-                "error": {"code": -32600, "message": "not a JSON-RPC request"}}
+        return {
+            "jsonrpc": "2.0",
+            "id": request.get("id") if isinstance(request, dict) else None,
+            "error": {"code": -32600, "message": "not a JSON-RPC request"},
+        }
     if "id" not in request:  # notification
         return None
     try:
@@ -321,13 +408,18 @@ def reply(request, **options):
 
 def main(argv=None):
     import argparse
-    parser = argparse.ArgumentParser(prog="liborigin-mcp", description="The liborigin MCP server: over stdio, or "
-                                     "with --http over HTTP (local: 127.0.0.1; internal: see --config).")
+
+    parser = argparse.ArgumentParser(
+        prog="liborigin-mcp",
+        description="The liborigin MCP server: over stdio, or "
+        "with --http over HTTP (local: 127.0.0.1; internal: see --config).",
+    )
     parser.add_argument("--http", metavar="[HOST:]PORT", help="serve MCP over HTTP at /mcp (default host 127.0.0.1)")
     parser.add_argument("--config", help="the HTTP server's configuration (JSON; see mcp_http.py)")
     args = parser.parse_args(argv)
     if args.http or args.config:
         from .mcp_http import serve
+
         return serve(args.http, args.config)
     out = sys.stdout
     sys.stdout = sys.stderr  # stray prints must not corrupt the protocol stream

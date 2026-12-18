@@ -18,8 +18,13 @@ from pathlib import Path as _Path
 
 from ... import OriginFile
 from ...interpret import one_line as _line, read as _read
-from .graphs import Sources as _Sources, graph3d_block as _graph3d_block, graph_block as _graph_block, \
-    is_ternary as _is_ternary, drop_reason as _drop_reason
+from .graphs import (
+    Sources as _Sources,
+    drop_reason as _drop_reason,
+    graph3d_block as _graph3d_block,
+    graph_block as _graph_block,
+    is_ternary as _is_ternary,
+)
 
 _HEADER = "QtiPlot 0.9.8 project file structure saved in liborigin-mcp (opj2qti)\n"
 
@@ -34,6 +39,7 @@ _QT_TOKEN = _re.compile(r"'[^']*'|yyyy|yy|MMMM|MMM|MM|M|dddd|ddd|dd|d|HH|H|hh|h|
 def _qt_format(value, fmt):
     """`value` (datetime or time) as text in Qt's date/time format `fmt` (what QtiSAS reads a Date / Time cell
     with)."""
+
     def token(match):
         t = match.group(0)
         if t.startswith("'"):
@@ -41,24 +47,36 @@ def _qt_format(value, fmt):
         hour = getattr(value, "hour", 0)
         twelve = (hour % 12) or 12
         table = {
-            "yyyy": lambda: f"{value.year:04d}", "yy": lambda: f"{value.year % 100:02d}",
-            "MMMM": lambda: value.strftime("%B"), "MMM": lambda: value.strftime("%b"),
-            "MM": lambda: f"{value.month:02d}", "M": lambda: str(value.month),
-            "dddd": lambda: value.strftime("%A"), "ddd": lambda: value.strftime("%a"),
-            "dd": lambda: f"{value.day:02d}", "d": lambda: str(value.day),
-            "HH": lambda: f"{hour:02d}", "H": lambda: str(hour),
+            "yyyy": lambda: f"{value.year:04d}",
+            "yy": lambda: f"{value.year % 100:02d}",
+            "MMMM": lambda: value.strftime("%B"),
+            "MMM": lambda: value.strftime("%b"),
+            "MM": lambda: f"{value.month:02d}",
+            "M": lambda: str(value.month),
+            "dddd": lambda: value.strftime("%A"),
+            "ddd": lambda: value.strftime("%a"),
+            "dd": lambda: f"{value.day:02d}",
+            "d": lambda: str(value.day),
+            "HH": lambda: f"{hour:02d}",
+            "H": lambda: str(hour),
             "hh": lambda: f"{twelve:02d}" if _re.search("ap", fmt, _re.I) else f"{hour:02d}",
             "h": lambda: str(twelve) if _re.search("ap", fmt, _re.I) else str(hour),
-            "mm": lambda: f"{value.minute:02d}", "m": lambda: str(value.minute),
-            "ss": lambda: f"{value.second:02d}", "s": lambda: str(value.second),
-            "zzz": lambda: f"{value.microsecond // 1000:03d}", "z": lambda: str(value.microsecond // 1000),
-            "AP": lambda: "AM" if hour < 12 else "PM", "A": lambda: "AM" if hour < 12 else "PM",
-            "ap": lambda: "am" if hour < 12 else "pm", "a": lambda: "am" if hour < 12 else "pm",
+            "mm": lambda: f"{value.minute:02d}",
+            "m": lambda: str(value.minute),
+            "ss": lambda: f"{value.second:02d}",
+            "s": lambda: str(value.second),
+            "zzz": lambda: f"{value.microsecond // 1000:03d}",
+            "z": lambda: str(value.microsecond // 1000),
+            "AP": lambda: "AM" if hour < 12 else "PM",
+            "A": lambda: "AM" if hour < 12 else "PM",
+            "ap": lambda: "am" if hour < 12 else "pm",
+            "a": lambda: "am" if hour < 12 else "pm",
         }
         try:
             return table[t]()
         except (AttributeError, ValueError):  # a date field asked of a time
             return ""
+
     return _QT_TOKEN.sub(token, fmt)
 
 
@@ -107,14 +125,14 @@ def _geometry(window):
     return s + ("hidden\n" if window.hidden else "\n")
 
 
-_POLICY = {"Name": 0, "Label": 1, "Both": 2}   # QtiSAS's caption policies: the same as Origin's title
+_POLICY = {"Name": 0, "Label": 1, "Both": 2}  # QtiSAS's caption policies: the same as Origin's title
 
 
 def _caption(window):
     """The "WindowLabel" line: Origin's label and title policy."""
     if window is None:
         return "WindowLabel\t\t0\n"
-    policy = _POLICY[window.title] if window.label else 0   # no label: the name (Label alone: an empty title)
+    policy = _POLICY[window.title] if window.label else 0  # no label: the name (Label alone: an empty title)
     return f"WindowLabel\t{window.label}\t{policy}\n"
 
 
@@ -138,8 +156,10 @@ def _column_cells(column):
     """(QtiSAS column type, format, cells as text) for one column (model.Column)."""
     kind, fmt = column.kind, column.datetime_format
     if kind in ("date", "time"):
-        cells = [_qt_format(v, fmt) if isinstance(v, (_datetime.datetime, _datetime.time)) else _cell(v)
-                 for v in column.values]
+        cells = [
+            _qt_format(v, fmt) if isinstance(v, (_datetime.datetime, _datetime.time)) else _cell(v)
+            for v in column.values
+        ]
         return (_DATE if kind == "date" else _TIME), fmt, cells
     if kind in ("month", "day"):
         cells = []
@@ -147,7 +167,7 @@ def _column_cells(column):
             i = int(v) if isinstance(v, float) else 0
             if kind == "month" and 1 <= i <= 12:
                 cells.append(_qt_format(_datetime.date(2001, i, 1), fmt))
-            elif kind == "day" and 1 <= i <= 7:   # Origin: 1 = Sunday; 2001-01-07 is a Sunday
+            elif kind == "day" and 1 <= i <= 7:  # Origin: 1 = Sunday; 2001-01-07 is a Sunday
                 cells.append(_qt_format(_datetime.date(2001, 1, 6 + i), fmt))
             else:
                 cells.append(_cell(v))
@@ -215,15 +235,20 @@ def _table(name, window, sheet, date, sources=None, key=None):
                 sources.steps[f"{name}_{position_label}"] = 1.0
                 sources.ranges[f"{name}_{position_label}"] = (1.0, float(len(order))) if order else ()
     rows = max([i + 1 for col in cells for i, v in enumerate(col) if v] or [1])
-    out = ["<table>\n", f"{name}\t{rows}\t{len(labels)}\t{date}\n", _geometry(window),
-           "header\t" + "\t".join(labels) + "\n",
-           "ColWidth\t" + "".join(f"{max(60, min(400, w * 12))}\t" for w in widths) + "\n",
-           "<com>\n</com>\n",
-           "ColType\t" + "\t".join(types) + "\n",
-           "ReadOnlyColumn\t" + "\t".join("0" for _ in labels) + "\n",
-           "HiddenColumn\t" + "\t".join("0" for _ in labels) + "\n",
-           "Comments\t" + "".join(comment + "\t" for comment in comments) + "\n",
-           _caption(window), "<data>\n"]
+    out = [
+        "<table>\n",
+        f"{name}\t{rows}\t{len(labels)}\t{date}\n",
+        _geometry(window),
+        "header\t" + "\t".join(labels) + "\n",
+        "ColWidth\t" + "".join(f"{max(60, min(400, w * 12))}\t" for w in widths) + "\n",
+        "<com>\n</com>\n",
+        "ColType\t" + "\t".join(types) + "\n",
+        "ReadOnlyColumn\t" + "\t".join("0" for _ in labels) + "\n",
+        "HiddenColumn\t" + "\t".join("0" for _ in labels) + "\n",
+        "Comments\t" + "".join(comment + "\t" for comment in comments) + "\n",
+        _caption(window),
+        "<data>\n",
+    ]
     for i in range(rows):
         row = [col[i] if i < len(col) else "" for col in cells]
         if any(row):
@@ -252,17 +277,22 @@ def _matrix(name, window, sheet, xy_header, date, sources=None, key=None):
         if distinct and len(distinct) <= 2:
             sources.masks.add(name)
     text_format = "f\t6" if sheet.decimal_places is None else f"f\t{max(0, min(14, sheet.decimal_places))}"
-    out = ["<matrix>\n", f"{name}\t{rows}\t{cols}\t{date}\n", _geometry(window),
-           f"ColWidth\t{max(60, min(400, sheet.width * 12))}\n",
-           "<formula>\n\n</formula>\n",
-           f"TextFormat\t{text_format}\n",
-           _caption(window),
-           f"Coordinates\t{x1!r}\t{x2!r}\t{y1!r}\t{y2!r}\n",
-           f"ViewType\t{1 if sheet.image_view else 0}\n",
-           f"HeaderViewType\t{int(xy_header)}\n",
-           "ColorPolicy\t0\n", "<data>\n"]
+    out = [
+        "<matrix>\n",
+        f"{name}\t{rows}\t{cols}\t{date}\n",
+        _geometry(window),
+        f"ColWidth\t{max(60, min(400, sheet.width * 12))}\n",
+        "<formula>\n\n</formula>\n",
+        f"TextFormat\t{text_format}\n",
+        _caption(window),
+        f"Coordinates\t{x1!r}\t{x2!r}\t{y1!r}\t{y2!r}\n",
+        f"ViewType\t{1 if sheet.image_view else 0}\n",
+        f"HeaderViewType\t{int(xy_header)}\n",
+        "ColorPolicy\t0\n",
+        "<data>\n",
+    ]
     for i in range(rows):
-        texts = ["" if v is None else repr(v) for v in data[i * cols:(i + 1) * cols]]
+        texts = ["" if v is None else repr(v) for v in data[i * cols : (i + 1) * cols]]
         if any(texts):
             out.append(f"{i}\t" + "\t".join(texts) + "\n")
     out += ["</data>\n", "</matrix>\n"]
@@ -274,10 +304,20 @@ def _note(name, window, text, date):
     body = (text or "").replace("\0", "").replace("\r\n", "\n").replace("\r", "\n").strip()
     # a line that is one of the reader's end tags would end the note early
     body = "\n".join(s + " " if s.strip() in ("</note>", "</content>", "</tab>") else s for s in body.split("\n"))
-    return "".join(["<note>\n", f"{name}\t{date}\n", _geometry(window), _caption(window),
-                    "AutoExec\t0\n", "<LineNumbers>0</LineNumbers>\n",
-                    "<tab>\n<active>1</active>\n<title>Tab 1</title>\n<content>\n", body, "\n</content>\n</tab>\n",
-                    "</note>\n"])
+    return "".join(
+        [
+            "<note>\n",
+            f"{name}\t{date}\n",
+            _geometry(window),
+            _caption(window),
+            "AutoExec\t0\n",
+            "<LineNumbers>0</LineNumbers>\n",
+            "<tab>\n<active>1</active>\n<title>Tab 1</title>\n<content>\n",
+            body,
+            "\n</content>\n</tab>\n",
+            "</note>\n",
+        ]
+    )
 
 
 def opj_to_qti(source: "str | OriginFile", target: "str | None" = None, results_log: bool = True) -> dict:
@@ -312,17 +352,34 @@ def opj_to_qti(source: "str | OriginFile", target: "str | None" = None, results_
         raise ValueError(f"opj_to_qti: {error}") from None
 
     names = _Names()
-    blocks = {}   # Origin window name → list of .qti blocks
+    blocks = {}  # Origin window name → list of .qti blocks
     sources = _Sources()
     for graph in project.graphs:  # before the tables: the columns 3-D graphs plot as x and y
         for layer in graph.layers:
             if layer.is_3d:
                 sources.add_categories(layer)
-    summary = {"target": str(target), "tables": 0, "matrices": 0, "notes": 0, "folders": 0, "graphs": 0,
-               "graphs3d": 0, "curves": 0, "legends": 0, "texts": 0,
-               "skipped": {"graphs": 0, "graphs3d": 0, "curves": 0, "functions": len(project.functions),
-                           "formulas": 0, "empty_sheets": 0},
-               "dropped": [], "renamed": names.renamed}
+    summary = {
+        "target": str(target),
+        "tables": 0,
+        "matrices": 0,
+        "notes": 0,
+        "folders": 0,
+        "graphs": 0,
+        "graphs3d": 0,
+        "curves": 0,
+        "legends": 0,
+        "texts": 0,
+        "skipped": {
+            "graphs": 0,
+            "graphs3d": 0,
+            "curves": 0,
+            "functions": len(project.functions),
+            "formulas": 0,
+            "empty_sheets": 0,
+        },
+        "dropped": [],
+        "renamed": names.renamed,
+    }
 
     def add(window_name, block, kind, reason=None):
         if block is None:
@@ -337,29 +394,63 @@ def opj_to_qti(source: "str | OriginFile", target: "str | None" = None, results_
         if book.kind == "worksheet":
             sheet = book.sheets[0]
             summary["skipped"]["formulas"] += sum(1 for c in sheet.columns if c.formula)
-            add(book.window.name, _table(names(book.window.name, "Table"), book.window, sheet,
-                                         _date(book.window.created), sources, ("T", book.window.name))
-                if sheet.columns else None, "tables")
+            add(
+                book.window.name,
+                _table(
+                    names(book.window.name, "Table"),
+                    book.window,
+                    sheet,
+                    _date(book.window.created),
+                    sources,
+                    ("T", book.window.name),
+                )
+                if sheet.columns
+                else None,
+                "tables",
+            )
             continue
         sheets = [s for s in book.sheets if s.columns]
         summary["skipped"]["empty_sheets"] += len(book.sheets) - len(sheets)
-        for sheet in sheets:   # a graph names a sheet by its place in the book
+        for sheet in sheets:  # a graph names a sheet by its place in the book
             summary["skipped"]["formulas"] += sum(1 for c in sheet.columns if c.formula)
             wanted = book.window.name if len(sheets) == 1 else f"{book.window.name}-{sheet.name}"
-            add(book.window.name, _table(names(wanted, "Table"), book.window, sheet, _date(book.window.created),
-                                         sources, ("E", book.window.name, sheet.index)), "tables")
+            add(
+                book.window.name,
+                _table(
+                    names(wanted, "Table"),
+                    book.window,
+                    sheet,
+                    _date(book.window.created),
+                    sources,
+                    ("E", book.window.name, sheet.index),
+                ),
+                "tables",
+            )
     for matrix in project.matrices:
         sheets = [s for s in matrix.sheets if s.rows > 0 and s.columns > 0 and s.values]
         summary["skipped"]["empty_sheets"] += len(matrix.sheets) - len(sheets)
         for sheet in sheets:
             summary["skipped"]["formulas"] += 1 if sheet.formula else 0
             wanted = matrix.window.name if len(sheets) == 1 else f"{matrix.window.name}-{sheet.name}"
-            add(matrix.window.name, _matrix(names(wanted, "Matrix"), matrix.window, sheet, matrix.xy_header,
-                                            _date(matrix.window.created), sources, (matrix.window.name, sheet.index)),
-                "matrices")
+            add(
+                matrix.window.name,
+                _matrix(
+                    names(wanted, "Matrix"),
+                    matrix.window,
+                    sheet,
+                    matrix.xy_header,
+                    _date(matrix.window.created),
+                    sources,
+                    (matrix.window.name, sheet.index),
+                ),
+                "matrices",
+            )
     for note in project.notes:
-        add(note.window.name, _note(names(note.window.name, "Note"), note.window, note.text,
-                                    _date(note.window.created)), "notes")
+        add(
+            note.window.name,
+            _note(names(note.window.name, "Note"), note.window, note.text, _date(note.window.created)),
+            "notes",
+        )
     # graphs last: they plot the tables and matrices above (QtiSAS itself reads tables and matrices first)
     stats = {"curves": 0, "curves_skipped": 0, "legends": 0, "texts": 0}
     for graph in project.graphs:
@@ -399,8 +490,9 @@ def opj_to_qti(source: "str | OriginFile", target: "str | None" = None, results_
             summary["folders"] += 1
             explore(item)
             out.append("</folder>\n")
+
     explore(project.folder)
-    for name, window_blocks in blocks.items():   # windows the explorer does not list: in the project folder
+    for name, window_blocks in blocks.items():  # windows the explorer does not list: in the project folder
         if name not in written:
             out += window_blocks
 
@@ -413,4 +505,3 @@ def opj_to_qti(source: "str | OriginFile", target: "str | None" = None, results_
     with open(target, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(text)
     return summary
-

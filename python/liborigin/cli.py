@@ -8,10 +8,16 @@ from pathlib import Path
 
 def main(argv=None, format=None, prog="origin-convert"):
     from .export import format_of, formats, writer
+
     known = ", ".join(f["format"] for f in formats())
-    parser = argparse.ArgumentParser(prog=prog, description=(
-        "Convert Origin projects (.opj) to QtiSAS projects (.qti): folders, worksheets, matrices, notes and graphs."
-        if format else f"Convert Origin projects (.opj) to other formats ({known})."))
+    parser = argparse.ArgumentParser(
+        prog=prog,
+        description=(
+            "Convert Origin projects (.opj) to QtiSAS projects (.qti): folders, worksheets, matrices, notes and graphs."
+            if format
+            else f"Convert Origin projects (.opj) to other formats ({known})."
+        ),
+    )
     parser.add_argument("source", nargs="+", help=".opj files")
     if not format:
         parser.add_argument("-f", "--format", help=f"{known}; default: from the output's suffix")

@@ -1,4 +1,5 @@
 """opj_to_qti and the opj2qti command."""
+
 import subprocess
 import sys
 
@@ -19,9 +20,18 @@ def test_convert(examples, tmp_path):
 
 def test_command(examples, tmp_path):
     out = tmp_path / "data.qti"
-    run = subprocess.run([sys.executable, "-c", "import sys; from liborigin.cli import opj2qti; "
-                          "sys.exit(opj2qti())", str(examples / "data+graph-7.0.opj"), "-o", str(out)],
-                         capture_output=True, text=True)
+    run = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import sys; from liborigin.cli import opj2qti; sys.exit(opj2qti())",
+            str(examples / "data+graph-7.0.opj"),
+            "-o",
+            str(out),
+        ],
+        capture_output=True,
+        text=True,
+    )
     assert run.returncode == 0, run.stderr
     assert out.read_text().startswith("QtiPlot 0.9.8 project file")
 
@@ -29,21 +39,30 @@ def test_command(examples, tmp_path):
 def test_truncated_column_name():
     """A graph can name a column longer than its table stores it: the table keeps the first 11 characters."""
     from liborigin.export.qti.graphs import Sources
+
     sources = Sources()
     sources.tables[("T", "data")] = ("data", {"F": "F", "Fe200mineL0": "Fe200mineL0", "intVert486t": "intVert486t"})
     assert sources.column("T_data", "intVert486to4") == "data_intVert486t"
-    assert sources.column("T_data", "Fe200mineL0.9") == "data_Fe200mineL0"   # 'F' also starts it
+    assert sources.column("T_data", "Fe200mineL0.9") == "data_Fe200mineL0"  # 'F' also starts it
     assert sources.column("T_data", "F") == "data_F"
-    assert sources.column("T_data", "Fe200") is None                         # shorter than 11: no guess
+    assert sources.column("T_data", "Fe200") is None  # shorter than 11: no guess
     assert sources.column("T_data", "otherColumnName") is None
 
 
 def test_ternary_graphs_detected():
     """Ternary graphs are skipped (QtiSAS has no ternary axes), found by their template; 'SCATTER' is not one."""
-    from liborigin.model import Graph, Window
     from liborigin.export.qti.graphs import is_ternary
-    for template, ternary in (("TERNARY", True), ("TernaryCo", True), ("GLCMAPTER", True), ("glCMAP", False),
-                              ("SCATTER", False), ("LINE", False), ("", False)):
+    from liborigin.model import Graph, Window
+
+    for template, ternary in (
+        ("TERNARY", True),
+        ("TernaryCo", True),
+        ("GLCMAPTER", True),
+        ("glCMAP", False),
+        ("SCATTER", False),
+        ("LINE", False),
+        ("", False),
+    ):
         assert is_ternary(Graph(Window("Graph1"), template=template)) is ternary, template
 
 
@@ -51,13 +70,24 @@ def test_function_matrix_size_and_domain():
     """A function matrix holds more values than its size says (8 x 8 for 100 x 100) and default coordinates: a square
     of the values over the x / y range of the 3-D graph that plots it."""
     from types import SimpleNamespace
+
+    from liborigin.export.qti.graphs import Sources
+    from liborigin.export.qti.project import _matrix
     from liborigin.interpret import matrix_sheet
     from liborigin.model import Window
-    from liborigin.export.qti.project import _matrix
-    from liborigin.export.qti.graphs import Sources
-    origin = SimpleNamespace(name="Sheet1", rowCount=8, columnCount=8, data=[float(i) for i in range(100)],
-                             coordinates=[10.0, 10.0, 1.0, 1.0], numericDisplayType=SimpleNamespace(name="Decimal"),
-                             decimalPlaces=6, width=8, view=SimpleNamespace(name="DataView"), command="")
+
+    origin = SimpleNamespace(
+        name="Sheet1",
+        rowCount=8,
+        columnCount=8,
+        data=[float(i) for i in range(100)],
+        coordinates=[10.0, 10.0, 1.0, 1.0],
+        numericDisplayType=SimpleNamespace(name="Decimal"),
+        decimalPlaces=6,
+        width=8,
+        view=SimpleNamespace(name="DataView"),
+        command="",
+    )
     sheet = matrix_sheet("FUNC1", origin, 0, ((-2.0, 2.0), (-3.0, 3.0)))
     assert (sheet.rows, sheet.columns, sheet.x, sheet.y) == (10, 10, (-2.0, 2.0), (-3.0, 3.0))
     sources = Sources()
@@ -69,14 +99,20 @@ def test_function_matrix_size_and_domain():
 def test_category_positions_for_3d():
     """Text a 3-D graph plots as x or y (Origin's 3-D bars of categories) gets a column of positions 1, 2, ... in the
     order the categories come, and the step 1 for the width of bars; other text columns get none."""
-    from liborigin.model import Column, Sheet, Window
-    from liborigin.export.qti.project import _table
     from liborigin.export.qti.graphs import Sources
-    sheet = Sheet("Book1", 0, [
-        Column("A", role="X", kind="text", values=["1987", "1987", "1997"]),
-        Column("B", role="Y", kind="text", values=["Winter", "Spring", "Winter"]),
-        Column("C", role="Z", kind="numeric", values=[5.0, 15.0, 6.0]),
-        Column("N", role="NONE", kind="text", values=["x", "y", "z"])])
+    from liborigin.export.qti.project import _table
+    from liborigin.model import Column, Sheet, Window
+
+    sheet = Sheet(
+        "Book1",
+        0,
+        [
+            Column("A", role="X", kind="text", values=["1987", "1987", "1997"]),
+            Column("B", role="Y", kind="text", values=["Winter", "Spring", "Winter"]),
+            Column("C", role="Z", kind="numeric", values=[5.0, 15.0, 6.0]),
+            Column("N", role="NONE", kind="text", values=["x", "y", "z"]),
+        ],
+    )
     sources = Sources()
     sources.categories |= {(("T", "Book1"), "A"), (("T", "Book1"), "B")}
     block = _table("Book1", Window("Book1"), sheet, "date", sources, ("T", "Book1"))
@@ -89,9 +125,10 @@ def test_category_positions_for_3d():
 def test_mask_matrix_recorded():
     """A matrix of at most two values (a 0 / 1 map) is recorded as a mask: a 3-D graph that draws worksheet data over
     it plots the data, not the flattened map; other matrices are not masks."""
-    from liborigin.model import MatrixSheet, Window
-    from liborigin.export.qti.project import _matrix
     from liborigin.export.qti.graphs import Sources
+    from liborigin.export.qti.project import _matrix
+    from liborigin.model import MatrixSheet, Window
+
     sources = Sources()
     for name, data in (("Map", [0.0, 1.0, 1.0, 0.0]), ("Surface", [0.0, 1.0, 2.0, 3.0])):
         sheet = MatrixSheet(name, 0, 2, 2, values=data, x=(1.0, 2.0), y=(1.0, 2.0))
@@ -104,7 +141,9 @@ def test_xyz_surface_gridded():
     triangles, linear on each, so a plane is exact at every grid node; empty outside the points' hull."""
     import math
     import random
+
     from liborigin.export.qti.graphs import _delaunay, _grid_xyz
+
     rng = random.Random(1)
     xs = [rng.uniform(0, 10) for _ in range(200)] + [0.0, 10.0, 0.0, 10.0]
     ys = [rng.uniform(-5, 5) for _ in range(200)] + [-5.0, -5.0, 5.0, 5.0]
@@ -125,8 +164,8 @@ def test_xyz_surface_gridded():
 def test_mesh_surface_by_surface_type():
     """Origin's mesh plot is a wireframe, or a surface filled with the color map or one color, by its surface type:
     the filled ones are filled meshes, the one color as a one-color map without a legend."""
-    from liborigin.model import Axis, AxisSide, Color, Curve, Graph, Layer, Window
     from liborigin.export.qti.graphs import Sources, graph3d_block
+    from liborigin.model import Axis, AxisSide, Color, Curve, Graph, Layer, Window
 
     sources = Sources()
     sources.matrices[("Matrix1", 0)] = "Matrix1"
@@ -136,8 +175,9 @@ def test_mesh_surface_by_surface_type():
 
     def block(surface_type):
         curve = Curve("Mesh3D", data="M_Matrix1", surface_type=surface_type, surface_color=navy)
-        graph = Graph(Window("Graph1"), template="ORIGIN",
-                      layers=[Layer(curves=[curve], x_axis=axis, y_axis=axis, z_axis=axis)])
+        graph = Graph(
+            Window("Graph1"), template="ORIGIN", layers=[Layer(curves=[curve], x_axis=axis, y_axis=axis, z_axis=axis)]
+        )
         stats = {"curves": 0, "curves_skipped": 0}
         return graph3d_block(None, graph, "Graph1", "date", "geometry\n", "", sources, stats)
 
@@ -153,12 +193,29 @@ def test_mesh_surface_by_surface_type():
 def test_pie_line():
     """An Origin pie becomes QtiSAS's PieCurve line (Graph::savePieCurveLayout's 22 fields): all rows, Origin's
     rotation, direction, radius, 3-D look and label format; slices from the fill's first increment color."""
-    from liborigin.model import Color, Curve, Pie
     from liborigin.export.qti.graphs import _pie_line
-    pie = Pie(radius=70, rotation=68, view_angle=33, thickness=33, horizontal_offset=0, distance=25, clockwise=False,
-              format_automatic=True, format_values=False, format_percentages=True, format_categories=False)
-    curve = Curve("Pie", pie=pie, fill_color=Color(kind="increment", start=1),
-                  line_color=Color(kind="regular", hex="#000000"), line_width=0.5)
+    from liborigin.model import Color, Curve, Pie
+
+    pie = Pie(
+        radius=70,
+        rotation=68,
+        view_angle=33,
+        thickness=33,
+        horizontal_offset=0,
+        distance=25,
+        clockwise=False,
+        format_automatic=True,
+        format_values=False,
+        format_percentages=True,
+        format_categories=False,
+    )
+    curve = Curve(
+        "Pie",
+        pie=pie,
+        fill_color=Color(kind="increment", start=1),
+        line_color=Color(kind="regular", hex="#000000"),
+        line_width=0.5,
+    )
     fields = _pie_line("Book1_B", curve).rstrip("\n").split("\t")
     assert len(fields) == 22 and fields[:4] == ["PieCurve", "Book1_B", "0.5", "#000000"]
     assert fields[6:12] == ["70", "1", "0", "-1", "1", "68"] and fields[16:] == ["1", "1", "0", "1", "0", "1"]
@@ -166,11 +223,12 @@ def test_pie_line():
 
 def test_drop_reason():
     """A graph not converted gets a reason: ternary, a virtual matrix (curves without data), or the plot types."""
-    from liborigin.model import Curve, Graph, Layer, Window
     from liborigin.export.qti.graphs import drop_reason
+    from liborigin.model import Curve, Graph, Layer, Window
 
     def graph(template, *curves):
         return Graph(Window("Graph1"), template=template, layers=[Layer(curves=list(curves))])
+
     box = Curve("Box", data="T_Book1")
     assert drop_reason(graph("TERNARY", box)).startswith("ternary graph")
     assert "virtual matrix" in drop_reason(graph("glCMAP", Curve("Surface3D", data="")))
@@ -180,12 +238,14 @@ def test_drop_reason():
 def test_columns_side_by_side():
     """A layer's columns stand side by side as in Origin (the group 80 % of the step): QtiSAS's per-bar gap and
     offset in bar widths; one column keeps the gap of 20 %."""
-    from liborigin.model import Curve
     from liborigin.export.qti.graphs import _VBARS, _curve_line
+    from liborigin.model import Curve
+
     curve = Curve("Column", fill_area=True)
 
     def gap_offset(bar):
         return _curve_line("T_A", "T_B", _VBARS, curve, "#000000", 0, bar).split("\t")[15:17]
+
     assert gap_offset((0, 1)) == ["20", "0"]
     assert gap_offset((0, 2)) == ["60", "-50"] and gap_offset((1, 2)) == ["60", "50"]
     assert gap_offset((2, 3)) == ["73", "100"]
@@ -195,6 +255,7 @@ def test_x_column_of_a_y_column():
     """A curve without an X column (Origin's 3-D waterfall lines name Y and Z) plots its Y against the nearest X column
     to its left, else the table's first X column."""
     from liborigin.export.qti.graphs import Sources
+
     sources = Sources()
     sources.order[("T", "Book1")] = [("A", True), ("B", False), ("C", True), ("D", False), ("E", False)]
     sources.order[("T", "Book2")] = [("Y", False), ("X", True)]
@@ -205,12 +266,14 @@ def test_x_column_of_a_y_column():
 def test_waterfall_depths():
     """Origin's 3-D waterfall: the k-th curve without Z (an area) and the k-th with Z (a 3-D line) are at depth k,
     front first; other graphs, and a waterfall of one depth, have none."""
-    from liborigin.model import Curve, Graph, Layer, Window
     from liborigin.export.qti.graphs import _waterfall_depths
+    from liborigin.model import Curve, Graph, Layer, Window
 
     def graph(template, zs):
-        return Graph(Window("Graph1"), template=template,
-                     layers=[Layer(curves=[Curve("Line3D", z_column=z) for z in zs])])
+        return Graph(
+            Window("Graph1"), template=template, layers=[Layer(curves=[Curve("Line3D", z_column=z) for z in zs])]
+        )
+
     assert _waterfall_depths(graph("WATER3D", ["", "", "", "A", "B", "C"])) == [[0, 3], [1, 4], [2, 5]]
     assert _waterfall_depths(graph("glWater3D", ["", "", ""])) == [[0], [1], [2]]
     assert _waterfall_depths(graph("LINE", ["", ""])) is None and _waterfall_depths(graph("WATER3D", [""])) is None
@@ -218,6 +281,7 @@ def test_waterfall_depths():
 
 def test_legend_without_error_bar_symbols():
     from liborigin.export.qti.graphs import _legend_text
+
     text = "\\l(1) %(1)\r\n\\l(2) %(2)\r\n\\l(3)\r\n\\l(4) errors"
     out = _legend_text(text, {1: 1, 2: 2, 3: 3, 4: 4}, error_bars={3, 4})
     assert "\\l(1)%(1)" in out and "\\l(2)%(2)" in out and "\\l(3)" not in out and "\\l(4)errors" in out
@@ -225,9 +289,11 @@ def test_legend_without_error_bar_symbols():
 
 def test_text_axis():
     from liborigin.export.qti.graphs import Sources, _axis_type
+
     sources = Sources()
     sources.tables[("T", "Endo")] = ("Endo", {"A": "A"})
     from liborigin.model import AxisSide
+
     side = AxisSide(labels_type="Text", labels_data="T_Endo", labels_column="A")
     assert _axis_type(side, sources) == "1;Endo_A"
     assert _axis_type(AxisSide(), sources) == "0"
