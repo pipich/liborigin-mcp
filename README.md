@@ -366,14 +366,23 @@ python tests/corpus/check.py             # every writer's report on them, agains
 
 `.gitlab-ci.yml` follows QtiSAS's logic:
 
-- every push: the corpus check (skipped with `.pre=skip` in the commit description), the tests, and the wheels with
-  `ci/wheels.py`: Linux x86_64 (manylinux_2_28, and the sdist), macOS arm64 and x86_64 (macOS 11 and later), Windows
-  x64 and arm64 (arm64: Python 3.11–3.14); job artifacts, kept 30 days;
+- every push: the checks of stage `.pre`, the corpus check and ruff (lint and format of the Python code; skipped
+  with `.pre=skip` in the commit description), the tests, and the wheels with `ci/wheels.py`: Linux x86_64
+  (manylinux_2_28, and the sdist), macOS arm64 and x86_64 (macOS 11 and later), Windows x64 and arm64 (arm64:
+  Python 3.11–3.14); job artifacts, kept 30 days;
 - master: if the first line of `changelog.md` (`# v0.1.0`) is not a tag yet, the job `tag` creates it (CI variable
   `TAGGING`, `user:token` with write access); `sync` mirrors to GitHub when `GITHUB_TOKEN` and `GITHUB_MIRROR` are
   set;
 - a tag `v…`: the wheels and the sdist go to iffgit's package registry (`upload`), and a GitLab release with this
   version's section of `changelog.md` (`release`).
+
+Before a push, the same ruff checks locally (ruff 0.17.8, as in CI: another version may format differently; the
+rules are `[tool.ruff]` in `pyproject.toml`):
+
+```sh
+pip install ruff==0.17.8
+ruff check --fix . && ruff format .
+```
 
 The package's version is the first line of `changelog.md`; a release is a new section at its top. Installing a
 release: [With pip, from iffgit](#with-pip-from-iffgit).

@@ -1,6 +1,6 @@
 # iffgit CI, the logic of QtiSAS's:
-#   every push   checks (.pre; skipped with ".pre=skip" in the commit description), tests, wheels for Linux, macOS and
-#                Windows (ci/wheels.py)
+#   every push   checks (.pre: corpus, ruff-check, ruff-format; skipped with ".pre=skip" in the commit description),
+#                tests, wheels for Linux, macOS and Windows (ci/wheels.py)
 #   master       tag: the first line of changelog.md (# v0.1.0) as a tag if it isn't one yet (CI variable TAGGING:
 #                user:token with write access); sync to a GitHub mirror (CI variables GITHUB_TOKEN, GITHUB_MIRROR)
 #   tag v*       wheels, upload to iffgit's PyPI registry, GitLab release
@@ -37,6 +37,28 @@ corpus:
     key: corpus
     paths:
       - tests/corpus/files/
+
+# the Python code (rules and exclusions: [tool.ruff] in pyproject.toml), like QtiSAS's clang-format and SAST. Locally:
+# ruff check --fix . && ruff format .  (ruff of this version: a newer one may format differently)
+.ruff:
+  stage: .pre
+  image: python:3.13
+  rules:
+    - if: '$CI_COMMIT_TAG || $CI_COMMIT_DESCRIPTION !~ /.pre=skip/'
+  variables:
+    RUFF_VERSION: "0.17.8"
+  before_script:
+    - python -m pip install -q "ruff==$RUFF_VERSION"
+
+ruff-check:
+  extends: .ruff
+  script:
+    - ruff check --output-format=full .
+
+ruff-format:
+  extends: .ruff
+  script:
+    - ruff format --check --diff .
 
 test:
   extends: .python
