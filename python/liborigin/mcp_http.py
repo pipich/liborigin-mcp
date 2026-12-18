@@ -331,15 +331,49 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self._send(429, {"error": "too many requests: try again in a minute"})
         return True
 
+    DRAIN_BYTES = 1 << 20
+
+    def parse_request(self):
+        self._body_read = False
+        return super().parse_request()
+
     def _body(self, limit):
         length = int(self.headers.get("Content-Length") or 0)
         if length > limit:
             self._send(413, {"error": f"at most {limit} bytes"})
             return None
+        self._body_read = True
         return self.rfile.read(length)
+
+    def _drain(self):
+        """Read an unread request body (at most DRAIN_BYTES, 2 s) before an error response: closing a socket with
+        unread data makes Windows reset the connection, and the client loses the response."""
+        if getattr(self, "_body_read", True):
+            return
+        self._body_read = True
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            return
+        if not 0 < length <= self.DRAIN_BYTES:
+            return
+        timeout = self.connection.gettimeout()
+        try:
+            self.connection.settimeout(2)
+            while length > 0:
+                chunk = self.rfile.read(min(length, 65536))
+                if not chunk:
+                    break
+                length -= len(chunk)
+        except OSError:
+            pass
+        finally:
+            self.connection.settimeout(timeout)
 
     def _send(self, status, body=None, headers=None, raw=None, content_type="application/json"):
         data = raw if raw is not None else (b"" if body is None else json.dumps(body, ensure_ascii=False).encode())
+        if status >= 400:
+            self._drain()
         self.send_response(status)
         if status >= 400:   # the request's body may be unread: no next request on this connection
             self.send_header("Connection", "close")
