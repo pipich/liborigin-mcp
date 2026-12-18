@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: builds and tests the wheels (Python 3.10-3.14) and the sdist of one system
+# **************************************************************************** #
 """Build the wheels of liborigin-mcp for every supported Python and test each one: python ci/wheels.py [3.10 3.11 ...]
 
 Linux (a manylinux image, its Pythons in /opt/python): pip wheel, then auditwheel repair.

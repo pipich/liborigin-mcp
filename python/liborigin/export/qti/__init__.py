@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: the writer qti: QtiSAS projects (QtiPlot 0.9.8 format)
+# **************************************************************************** #
 """The writer "qti": QtiSAS projects (the QtiPlot 0.9.8 text format)."""
 
 from ..base import Writer, register

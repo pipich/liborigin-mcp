@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: Origin graphs as QtiSAS 2-D and 3-D graphs
+# **************************************************************************** #
 """Origin graphs → QtiSAS graphs, for opj_to_qti (project.py): 2-D graphs as <multiLayer> blocks (layers, curves, error
 bars, color maps of matrices, axes, grids, legends and text labels) and 3-D graphs as <SurfacePlot> blocks (a matrix
 surface or an XYZ table), in the text format QtiSAS saves and opens.

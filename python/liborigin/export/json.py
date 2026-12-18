@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: the writer json: the project model as JSON
+# **************************************************************************** #
 """The writer "json": the project model (model.py) as JSON: {"model": "liborigin", "version", "project"}.
 
 Dates and times are ISO 8601 text, an empty or non-finite cell null.

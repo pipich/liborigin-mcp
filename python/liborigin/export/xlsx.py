@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: the writer xlsx: an Excel workbook with the data, notes and charts
+# **************************************************************************** #
 """The writer "xlsx": an Excel workbook (needs the package XlsxWriter: pip install 'liborigin-mcp[xlsx]').
 
 Sheets, in the order of Origin's project explorer:

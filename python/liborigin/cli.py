@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: the commands origin-convert and opj2qti
+# **************************************************************************** #
 """The commands: origin-convert (any registered format) and opj2qti (the format qti)."""
 
 import argparse

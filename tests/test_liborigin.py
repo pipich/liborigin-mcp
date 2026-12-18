@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: tests: liborigin's classes and the helpers
+# **************************************************************************** #
 """The liborigin classes and helpers on the sample projects in examples/."""
 
 from pathlib import Path

@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: tests: the MCP server over stdio
+# **************************************************************************** #
 """liborigin-mcp over stdio: handshake, tools, resources."""
 
 import json

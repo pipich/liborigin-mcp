@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: tests: the writer jupyter
+# **************************************************************************** #
 """The writer "jupyter": a notebook of the project, its data in it, its graphs as matplotlib code."""
 
 import base64

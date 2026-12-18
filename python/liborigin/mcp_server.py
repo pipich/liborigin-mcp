@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: the MCP server over stdio: tools, resources
+# **************************************************************************** #
 """liborigin-mcp: an MCP server (JSON-RPC 2.0) that reads Origin projects (.opj) with liborigin: over stdio, or over
 HTTP (mcp_http.py, liborigin-mcp --http).
 

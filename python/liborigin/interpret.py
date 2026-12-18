@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: an Origin project read by liborigin as the project model
+# **************************************************************************** #
 """Origin project → the project model (model.py): what liborigin reads, made plain. Origin's ways are decoded here,
 once for every writer: a column's label lines (long name, units, comments) without the storage Origin 9+ appends,
 date and time cells as dates and times, a function matrix's real size and the x / y range a 3-D graph gives it.

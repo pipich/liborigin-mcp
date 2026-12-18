@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: the regression check: every corpus project by every writer
+# **************************************************************************** #
 """The regression check: every corpus project converted by every writer, its report compared with the expected one.
 
     python tests/corpus/check.py                    the public files (fetch.py first) against expected.json

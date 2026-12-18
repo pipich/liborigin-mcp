@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: the writer jupyter: a notebook with the data and the graphs as matplotlib code
+# **************************************************************************** #
 """The writer "jupyter": a Jupyter notebook (.ipynb) of the project, its graphs redrawn with matplotlib.
 
 One file, no other: the project's data is in the notebook, compressed (zlib, base64) in a cell of its own, read

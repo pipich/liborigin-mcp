@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: builds liborigin (cpp/) static into the Python module liborigin._liborigin (pybind11)
+# **************************************************************************** #
 # liborigin-mcp: the liborigin library (cpp/, upstream liborigin) built static into the
 # Python module liborigin._liborigin (pybind11). Driven by scikit-build-core (pyproject.toml): pip install .
 cmake_minimum_required(VERSION 3.18)

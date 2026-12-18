@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: tests: the writer registry and origin-convert
+# **************************************************************************** #
 """The writer registry and the origin-convert command."""
 
 import subprocess

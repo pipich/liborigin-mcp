@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: tests: the writer xlsx
+# **************************************************************************** #
 """The writer "xlsx": an Excel workbook of the project, read back from its XML."""
 
 import datetime

@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: the package: liborigin's classes and the helpers (text markup, colors, dates)
+# **************************************************************************** #
 """liborigin: read OriginLab project files (.opj) — the liborigin library's classes (pybind11) and helpers;
 liborigin.opj_to_qti converts a project into a QtiSAS project."""
 

@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: the writer registry: Writer, register, convert, formats, plugins
+# **************************************************************************** #
 """Writers: an Origin project → another format. Each writer registers itself here under its format name.
 
 A writer's write(source, target, **options) takes the .opj path (or a parsed OriginFile) and the target path (None:

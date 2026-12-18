@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: downloads the public corpus projects and checks their sha256
+# **************************************************************************** #
 """Download the public Origin projects of manifest.json into files/ and check their sha256.
 
     python tests/corpus/fetch.py          download what is missing; check every file

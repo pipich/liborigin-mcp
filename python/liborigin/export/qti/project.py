@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: an Origin project as a QtiSAS project: folders, tables, matrices, notes, graphs
+# **************************************************************************** #
 """Origin project (.opj) → QtiSAS project (.qti): folders, worksheets, matrices, notes, 2-D graphs and 3-D graphs,
 written in the text format QtiSAS saves and opens (the QtiPlot 0.9.8 project format); the graphs in graphs.py.
 

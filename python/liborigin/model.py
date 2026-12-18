@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: the project model: an Origin project as plain Python data
+# **************************************************************************** #
 """The project model: an Origin project as plain Python data, with no output format's details. interpret.read()
 builds it from a .opj file; writers read it; the writer "json" dumps it.
 

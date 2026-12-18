@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: tests: the project model against the golden files
+# **************************************************************************** #
 """The project model of liborigin's sample projects against tests/golden/*.json: a change of what interpret reads
 shows as a diff of these files. After an intended change: LIBORIGIN_GOLDEN=update pytest tests/test_golden.py"""
 

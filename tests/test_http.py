@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: tests: the MCP server over HTTP
+# **************************************************************************** #
 """liborigin-mcp over HTTP: the transport, the local and the internal mode."""
 
 import base64

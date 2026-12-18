@@ -1,3 +1,10 @@
+# **************************************************************************** #
+# Project: liborigin-mcp
+# License: GNU GPL Version 3 (see LICENSE)
+# Copyright (C) by the authors:
+#     2026 Vitaliy Pipich <v.pipich@fz-juelich.de>
+# Description: the MCP server over HTTP: local and internal mode
+# **************************************************************************** #
 """liborigin-mcp over HTTP: MCP's Streamable HTTP transport at /mcp (JSON replies, no server-sent events).
 
     liborigin-mcp --http 8765                      local: 127.0.0.1:8765, as the stdio server (any path)
