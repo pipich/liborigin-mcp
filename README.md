@@ -35,7 +35,7 @@ pip install liborigin-mcp --index-url https://iffgit.fz-juelich.de/api/v4/projec
 | Windows on ARM | win_arm64 | 3.11–3.15 |
 
 On another system (Linux on ARM, Alpine, an older macOS, a newer Python) pip builds the package from its source
-archive instead: that needs a compiler and CMake as [below](#from-the-source). `--only-binary liborigin-mcp` makes
+archive instead: that needs a compiler and CMake as [below](https://iffgit.fz-juelich.de/mcp/liborigin-mcp#from-the-source). `--only-binary liborigin-mcp` makes
 pip stop with an error rather than build.
 
 The package itself needs no other package. The Excel writer needs XlsxWriter, from PyPI: install it first, then
@@ -51,7 +51,7 @@ itself forwards a name it does not have to PyPI: before the first release, the c
 whatever PyPI has under that name; from the first release on, iffgit answers with its own files.
 
 A version: `liborigin-mcp==0.1.0`; a newer release: `pip install -U liborigin-mcp` with the same index. The
-releases and their changes: the project's Deploy → Releases page and [changelog.md](changelog.md).
+releases and their changes: the project's Deploy → Releases page and [changelog.md](https://iffgit.fz-juelich.de/mcp/liborigin-mcp/-/blob/master/changelog.md).
 
 For the MCP server alone, an environment of its own:
 
@@ -105,7 +105,7 @@ pip compiles liborigin and the bindings (about a minute) and installs the packag
 
 The Excel writer needs the package XlsxWriter (pure Python): `pip install .[xlsx]`. The Jupyter writer needs
 nothing; running its notebooks needs numpy, pandas and matplotlib. With `pip install .[test]` you get pytest,
-XlsxWriter, pandas and matplotlib (see [Tests](#tests)). To install into another environment, for
+XlsxWriter, pandas and matplotlib (see [Tests](https://iffgit.fz-juelich.de/mcp/liborigin-mcp#tests)). To install into another environment, for
 example one only for the MCP server, run that environment's pip in the source folder:
 
 ```sh
@@ -138,7 +138,7 @@ liborigin.opj_to_qti("project.opj", "project.qti")
 ```
 
 The API reference for each topic (project, spreadsheet, matrix, graph, decorations, notes, qtisas) is in
-[`python/liborigin/docs/`](python/liborigin/docs). Each topic has a Markdown page and a `.pyi` stub.
+[`python/liborigin/docs/`](https://iffgit.fz-juelich.de/mcp/liborigin-mcp/-/tree/master/python/liborigin/docs). Each topic has a Markdown page and a `.pyi` stub.
 
 ## Convert
 
@@ -393,11 +393,11 @@ ruff check --fix . && ruff format .
 ```
 
 The package's version is the first line of `changelog.md`; a release is a new section at its top. Installing a
-release: [With pip, from iffgit](#with-pip-from-iffgit).
+release: [With pip, from iffgit](https://iffgit.fz-juelich.de/mcp/liborigin-mcp#with-pip-from-iffgit).
 
 ## License
 
-GPL-3.0-or-later; see [LICENSE](LICENSE). liborigin is GPL-3.0
-([cpp/COPYING](cpp/COPYING)). The text markup and palette tables follow
+GPL-3.0-or-later; see [LICENSE](https://iffgit.fz-juelich.de/mcp/liborigin-mcp/-/blob/master/LICENSE). liborigin is GPL-3.0
+([cpp/COPYING](https://iffgit.fz-juelich.de/mcp/liborigin-mcp/-/blob/master/cpp/COPYING)). The text markup and palette tables follow
 QtiPlot's Origin import (GPL-2.0-or-later). The module contains
-[pybind11](https://github.com/pybind/pybind11) (BSD-3-Clause, [bindings/LICENSE-pybind11](bindings/LICENSE-pybind11)).
+[pybind11](https://github.com/pybind/pybind11) (BSD-3-Clause, [bindings/LICENSE-pybind11](https://iffgit.fz-juelich.de/mcp/liborigin-mcp/-/blob/master/bindings/LICENSE-pybind11)).

@@ -12,15 +12,38 @@ license = "GPL-3.0-or-later"
 # pybind11 (BSD-3-Clause) is compiled into the module: its notice goes with every wheel
 license-files = ["LICENSE", "cpp/COPYING", "bindings/LICENSE-pybind11"]
 keywords = ["origin", "originlab", "opj", "liborigin", "qtisas", "qtiplot", "excel", "xlsx", "jupyter", "matplotlib", "mcp"]
+authors = [{ name = "Vitaliy Pipich", email = "v.pipich@fz-juelich.de" }]
 classifiers = [
-    "Programming Language :: Python :: 3",
-    "Programming Language :: C++",
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
     "Operating System :: MacOS",
-    "Operating System :: POSIX :: Linux",
     "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: C++",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Topic :: File Formats",
+    "Typing :: Typed",
 ]
 dependencies = []
+
+[project.urls]
+Homepage = "https://iffgit.fz-juelich.de/mcp/liborigin-mcp"
+Source = "https://iffgit.fz-juelich.de/mcp/liborigin-mcp"
+Issues = "https://iffgit.fz-juelich.de/mcp/liborigin-mcp/-/issues"
+Changelog = "https://iffgit.fz-juelich.de/mcp/liborigin-mcp/-/blob/master/changelog.md"
+Releases = "https://iffgit.fz-juelich.de/mcp/liborigin-mcp/-/releases"
+"GitHub mirror" = "https://github.com/pipich/liborigin-mcp"
 
 [project.optional-dependencies]
 xlsx = ["XlsxWriter>=3"]
