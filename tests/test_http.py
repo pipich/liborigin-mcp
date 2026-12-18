@@ -13,7 +13,7 @@ import json
 import threading
 
 import pytest
-from liborigin.mcp_http import Server, configure
+from liborigin.mcp_http import Server, _clean, _plain, configure
 
 
 @pytest.fixture
@@ -134,6 +134,18 @@ def test_internal(start, examples, tmp_path):
     assert status == 200 and json.loads(raw)["file"].endswith("/b.opj")
     message, error = client.tool("project_summary", path="upload:AAAAAAAAAAAAAAAAAAAA/none.opj")
     assert error and "no such upload" in message
+    for name in ("C:\\Users\\p.opj", "x\\..\\..\\p.opj", "C:p.opj", ".p.opj"):  # on Windows: out of the storage
+        message, error = client.tool("project_summary", path=f"upload:AAAAAAAAAAAAAAAAAAAA/{name}")
+        assert error and "not an upload" in message, name
+    folder = path.rsplit("/", 1)[0]
+    for name in ("C%3Akey.pem", "a%5C..%5C..%5Cx", "C%3A%5Cx"):
+        assert client.request("GET", f"{folder}/{name}")[0] == 404, name
+
+
+def test_storage_names():
+    for name in ("C:key.pem", "C:\\x", "a\\..\\x", "../x", "a/b", ".x", "", "a\x00b"):
+        assert not _plain(name) and _plain(_clean(name, "d")), name
+    assert _plain("my data (2).opj") and _clean("my data (2).opj", "d") == "my data (2).opj"
 
 
 def test_internal_limits(start, examples, tmp_path):

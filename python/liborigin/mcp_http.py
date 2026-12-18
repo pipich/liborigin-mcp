@@ -70,6 +70,19 @@ DEFAULTS = {
 }
 _LOOPBACK = ("127.0.0.1", "::1", "localhost")
 _UPLOAD = "upload:"
+_NAME = re.compile(r"[\w .+@()-]+")  # file names in the storage: no separators, no drive letters
+
+
+def _clean(name, default):
+    """A file name safe in the storage on every system."""
+    if name.startswith(".") or not _NAME.fullmatch(name):
+        name = re.sub(r"[^\w.+@()-]+", "_", name).lstrip(".")
+    return name or default
+
+
+def _plain(name):
+    """Whether a client's file name can only name a file inside its folder: on Windows `C:x` and `a\\..` cannot."""
+    return bool(_NAME.fullmatch(name)) and not name.startswith(".")
 
 
 def _split_bind(bind):
@@ -123,7 +136,7 @@ class Files:
         """The file of a tool's `path`: 'upload:<id>/<name>', or a path under one of the roots."""
         if path.startswith(_UPLOAD):
             ident, _, name = path[len(_UPLOAD) :].partition("/")
-            if not re.fullmatch(r"[A-Za-z0-9_-]{16,}", ident) or not name or "/" in name or name.startswith("."):
+            if not re.fullmatch(r"[A-Za-z0-9_-]{16,}", ident) or not _plain(name):
                 raise ValueError(f"not an upload: {path}")
             target = self.storage / "uploads" / ident / name
             if not target.is_file():
@@ -138,9 +151,7 @@ class Files:
 
     def store(self, name, data):
         """An upload: 'upload:<id>/<name>'."""
-        name = os.path.basename(name or "") or "project.opj"
-        if name.startswith(".") or not re.fullmatch(r"[\w .+@()-]+", name):
-            name = re.sub(r"[^\w.+@()-]+", "_", name).lstrip(".") or "project.opj"
+        name = _clean(os.path.basename(name or ""), "project.opj")
         if len(data) > self.max_bytes:
             raise ValueError(f"the upload has {len(data)} bytes; this server takes at most {self.max_bytes}")
         ident = secrets.token_urlsafe(16)
@@ -157,7 +168,7 @@ class Files:
         ident = secrets.token_urlsafe(16)
         folder = self.storage / "downloads" / ident
         folder.mkdir(parents=True)
-        target = folder / (Path(source).stem + w.extensions[0])
+        target = folder / (_clean(Path(source).stem, "project") + w.extensions[0])
         report = convert(source, w.name, str(target), **options)
         report.pop("target", None)
         report.update(download=f"/download/{ident}/{urllib.parse.quote(target.name)}", size=target.stat().st_size)
@@ -516,7 +527,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 return
             match = re.fullmatch(r"/download/([A-Za-z0-9_-]{16,})/([^/]+)", path)
             name = urllib.parse.unquote(match.group(2)) if match else ""
-            if not name or "/" in name or "\\" in name or name.startswith("."):
+            if not _plain(name):
                 return self._send(404, {"error": "no such download (or it expired)"})
             target = self.server.files.storage / "downloads" / match.group(1) / name
             if not target.is_file():
