@@ -7,7 +7,7 @@
 stages:
   - .pre
   - test
-  - wheels
+  - build
   - tag
   - upload
   - release
@@ -17,7 +17,7 @@ variables:
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
   RELEASE_PROJECT: "mcp/liborigin-mcp"   # tags, releases and the mirror only from here, not from forks
 
-.linux:
+.python:
   image: python:3.13
   before_script:
     - apt-get update -qq && apt-get install -y -qq --no-install-recommends cmake g++ > /dev/null
@@ -26,7 +26,7 @@ variables:
 # the public Origin projects of tests/corpus/manifest.json (downloaded, checked by sha256): every writer's report
 # as expected (tests/corpus/expected.json)
 corpus:
-  extends: .linux
+  extends: .python
   stage: .pre
   rules:
     - if: '$CI_COMMIT_TAG || $CI_COMMIT_DESCRIPTION !~ /.pre=skip/'
@@ -39,14 +39,14 @@ corpus:
       - tests/corpus/files/
 
 test:
-  extends: .linux
+  extends: .python
   stage: test
   script:
     - python -I -m pytest -q -p no:cacheprovider tests
 
 # Python 3.10-3.14, each wheel tested in a fresh venv; the sdist with the Linux wheels
-.wheels:
-  stage: wheels
+.build:
+  stage: build
   rules:
     - if: '$CI_COMMIT_BRANCH || $CI_COMMIT_TAG =~ /^v\d/'
   artifacts:
@@ -54,14 +54,14 @@ test:
       - dist/
     expire_in: 30 days
 
-wheels-linux:
-  extends: .wheels
+linux:
+  extends: .build
   image: quay.io/pypa/manylinux_2_28_x86_64
   script:
     - /opt/python/cp313-cp313/bin/python -I ci/wheels.py
 
-wheels-macos:
-  extends: .wheels
+macos:
+  extends: .build
   parallel:
     matrix:
       - ARCH: ["arm64", "intel"]
@@ -71,8 +71,8 @@ wheels-macos:
     - /usr/bin/python3 -I ci/wheels.py
 
 # uv has no Python 3.10 for Windows arm64
-wheels-windows:
-  extends: .wheels
+windows:
+  extends: .build
   parallel:
     matrix:
       - { ARCH: "x64", USER: "admin", PYTHON_PLATFORM: "windows-x86_64-none", PYTHONS: "3.10 3.11 3.12 3.13 3.14" }
@@ -92,9 +92,9 @@ tag:
   needs:
     - { job: corpus, optional: true }
     - test
-    - wheels-linux
-    - wheels-macos
-    - wheels-windows
+    - linux
+    - macos
+    - windows
   variables:
     GIT_DEPTH: "0"
   script:
@@ -116,7 +116,7 @@ upload:
   extends: .release
   stage: upload
   image: python:3.13
-  needs: [corpus, test, wheels-linux, wheels-macos, wheels-windows]
+  needs: [corpus, test, linux, macos, windows]
   script:
     - test "$(head -n 1 changelog.md | sed 's/^# //')" = "$CI_COMMIT_TAG"
     - python -m pip install -q twine
