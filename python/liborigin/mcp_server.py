@@ -220,7 +220,15 @@ def convert_to_qti(path, target=None):
     path = os.path.abspath(os.path.expanduser(path))
     if target:
         target = os.path.abspath(os.path.expanduser(target))
+    _not_source(path, target or os.path.splitext(path)[0] + ".qti")
     return opj_to_qti(path, target)
+
+
+def _not_source(path, target):
+    from .cli import _same
+
+    if _same(path, target):
+        raise ValueError(f"{target} is the project itself; give another target")
 
 
 def list_formats():
@@ -234,7 +242,8 @@ def convert(path, format, target=None, overwrite=False, results_log=True):
         return _files.convert(_source(path), w.name, options)
     path = os.path.abspath(os.path.expanduser(path))
     target = os.path.abspath(os.path.expanduser(target)) if target else os.path.splitext(path)[0] + w.extensions[0]
-    if os.path.exists(target) and not overwrite:
+    _not_source(path, target)
+    if os.path.lexists(target) and not overwrite:
         raise FileExistsError(f"{target} exists; give overwrite=true to replace it")
     return _convert(path, w.name, target, **options)
 

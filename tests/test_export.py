@@ -51,6 +51,38 @@ def test_command_folder(examples, tmp_path):
     assert sorted(p.name for p in tmp_path.iterdir()) == ["2folder-with-graphs.qti", "data+graph-7.0.qti"]
 
 
+def _command(*args):
+    return subprocess.run([sys.executable, "-m", "liborigin.cli", *map(str, args)], capture_output=True, text=True)
+
+
+def test_command_never_replaces_the_source(examples, tmp_path):
+    source = tmp_path / "p.opj"
+    source.write_bytes((examples / "data+graph-7.0.opj").read_bytes())
+    run = _command(source, "-f", "json", "-o", source)
+    assert run.returncode == 1 and "the source itself" in run.stderr
+    assert source.read_bytes() == (examples / "data+graph-7.0.opj").read_bytes()
+    same = tmp_path / "q.json"
+    same.write_bytes(source.read_bytes())
+    assert _command(same, "-f", "json").returncode == 1  # the default target, q.json
+    from liborigin import mcp_server
+
+    with pytest.raises(ValueError, match="is the project itself"):
+        mcp_server.convert(str(source), "json", str(source), overwrite=True)
+
+
+def test_command_new_folder_and_same_names(examples, tmp_path):
+    a, b = tmp_path / "a", tmp_path / "b"
+    for folder in (a, b):
+        folder.mkdir()
+        (folder / "p.opj").write_bytes((examples / "data+graph-7.0.opj").read_bytes())
+    out = tmp_path / "new" / "out"
+    run = _command(a / "p.opj", "-f", "json", "-o", f"{out}/")
+    assert run.returncode == 0, run.stderr
+    assert (out / "p.json").is_file()
+    run = _command(a / "p.opj", b / "p.opj", "-f", "json", "-o", out)
+    assert run.returncode == 1 and "was written to" in run.stderr
+
+
 def test_command_needs_format(examples):
     run = subprocess.run(
         [sys.executable, "-m", "liborigin.cli", str(examples / "crash.opj")], capture_output=True, text=True
