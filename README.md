@@ -336,6 +336,65 @@ Settings of the configuration file (JSON):
 | `public_url` | | base of download links, when the server is behind a proxy |
 | `tls` | | `{"cert": "cert.pem", "key": "key.pem"}` for HTTPS (or use a proxy) |
 
+#### Setting up the internal mode
+
+**1. The server's network.** `allowed_networks` needs the network of the computers that may use the server:
+
+| system | command | example answer → network |
+|---|---|---|
+| Windows (PowerShell) | `Get-NetIPAddress -AddressFamily IPv4 \| Select IPAddress, PrefixLength` | `192.168.1.23`, `24` → `192.168.1.0/24` |
+| Linux | `ip -4 addr` | `inet 192.168.1.23/24` → `192.168.1.0/24` |
+| macOS | `ifconfig en0 \| grep "inet "` | `inet 192.168.1.23 netmask 0xffffff00` → `192.168.1.0/24` |
+
+Keep it narrow: everyone inside it can use the server, without a password. Single computers are `/32` addresses,
+e.g. `["192.168.1.40/32", "192.168.1.41/32"]`.
+
+**2. The configuration file**, e.g. `server.json`:
+
+```json
+{
+  "bind": "0.0.0.0:8765",
+  "mode": "internal",
+  "allowed_networks": ["192.168.1.0/24"],
+  "roots": ["C:/OriginProjects"],
+  "max_upload_mb": 50
+}
+```
+
+`roots` are the folders whose projects clients may read (`/data/origin` on Linux and macOS). Windows paths in JSON:
+`C:/OriginProjects` or `C:\\OriginProjects`; a single `\` makes the file invalid.
+
+**3. Start the server.** `--config` alone serves at the file's `bind`:
+
+```sh
+liborigin-mcp --config server.json
+```
+
+Its first line names the address, the folders and the storage, e.g. `liborigin-mcp: internal MCP server at
+http://0.0.0.0:8765/mcp, projects under [...]`. It runs until Ctrl+C. With the default `storage` (a temporary
+folder) the uploads and converted files are deleted then; in a `storage` of your own, after `storage_hours`.
+
+**4. The firewall** must let the port in:
+
+| system | |
+|---|---|
+| Windows | allow Python for "Private networks" when Windows asks, or (as administrator) `New-NetFirewallRule -DisplayName liborigin-mcp -Direction Inbound -Protocol TCP -LocalPort 8765 -Action Allow -Profile Private` |
+| Linux (ufw) | `sudo ufw allow from 192.168.1.0/24 to any port 8765 proto tcp` |
+| Linux (firewalld) | `sudo firewall-cmd --permanent --add-port=8765/tcp && sudo firewall-cmd --reload` |
+| macOS | allow incoming connections for Python when macOS asks |
+
+**5. The clients** register the server by its address (step 1):
+
+```sh
+claude mcp add --transport http liborigin http://192.168.1.23:8765/mcp
+```
+
+`list_projects` shows the projects of `roots`; a client's own file goes up with `upload_project` (or
+`POST /upload?name=FILE.opj`). Paths of a client's disk mean nothing to the server, and `convert` answers with a
+download link instead of a file. A client outside `allowed_networks` gets 403.
+
+For HTTPS, set `tls` or put the server behind a proxy (then `public_url` for the download links).
+
 The server logs every request with the client address on standard error.
 
 ## Repository
