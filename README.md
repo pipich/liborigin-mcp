@@ -70,6 +70,10 @@ the C++ part compiled into it.
 
 To build a wheel to install on other computers of the same system and Python version: `pip wheel . -w dist`.
 
+The wheels for every supported Python (3.10–3.14) of one system: `python ci/wheels.py` (macOS, Windows; on Linux
+in a manylinux image). It builds them into `dist/` and tests each in a fresh venv; it needs only the standard
+library, and fetches uv and the Pythons into `.ci/`.
+
 ## Python
 
 ```python
@@ -310,7 +314,9 @@ python tests/corpus/check.py             # every writer's report on them, agains
 `check.py --list LIST --expected FILE` checks your own projects (paths in LIST) the same way; keep both files in
 `tests/corpus/private/`, which git ignores. After an intended change: `--update`, and for the golden files
 `LIBORIGIN_GOLDEN=update pytest tests/test_golden.py`. On iffgit, `.gitlab-ci.yml` runs the tests and the corpus
-check on Linux.
+check on Linux. On tags, and on a branch when started by hand, it builds and tests the wheels: Linux x86_64
+(manylinux_2_28), macOS arm64 and x86_64 (macOS 11 and later), Windows x64 and arm64 (arm64: Python 3.11–3.14);
+they are the job artifacts, kept 30 days.
 
 ## License
 

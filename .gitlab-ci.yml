@@ -1,14 +1,20 @@
-# iffgit CI: build the package (liborigin from cpp/, the bindings, the Python package) on Linux and test it.
-image: python:3.13
+# iffgit CI: build the package (liborigin from cpp/, the bindings, the Python package) on Linux and test it;
+# the wheels for Linux, macOS and Windows (ci/wheels.py) on tags, and on branches when started by hand.
+stages:
+  - test
+  - wheels
 
 variables:
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
 
-before_script:
-  - apt-get update -qq && apt-get install -y -qq --no-install-recommends cmake g++ > /dev/null
-  - python -m pip install -q ".[test]"
+.linux:
+  image: python:3.13
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq --no-install-recommends cmake g++ > /dev/null
+    - python -m pip install -q ".[test]"
 
 test:
+  extends: .linux
   stage: test
   script:
     - python -I -m pytest -q -p no:cacheprovider tests
@@ -16,6 +22,7 @@ test:
 # the public Origin projects of tests/corpus/manifest.json (downloaded, checked by sha256): every writer's report
 # as expected (tests/corpus/expected.json)
 corpus:
+  extends: .linux
   stage: test
   script:
     - python -I tests/corpus/fetch.py
@@ -24,3 +31,46 @@ corpus:
     key: corpus
     paths:
       - tests/corpus/files/
+
+# Python 3.10-3.14, each wheel tested in a fresh venv. The macOS and Windows runners are QtiSAS's shell runners:
+# not on every push.
+.wheels:
+  stage: wheels
+  needs: []
+  rules:
+    - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH
+      when: manual
+      allow_failure: true
+  artifacts:
+    paths:
+      - dist/*.whl
+    expire_in: 30 days
+
+wheels-linux:
+  extends: .wheels
+  image: quay.io/pypa/manylinux_2_28_x86_64
+  script:
+    - /opt/python/cp313-cp313/bin/python -I ci/wheels.py
+
+wheels-macos:
+  extends: .wheels
+  parallel:
+    matrix:
+      - ARCH: ["arm64", "intel"]
+  tags:
+    - darwin, $ARCH, ventura
+  script:
+    - /usr/bin/python3 -I ci/wheels.py
+
+# uv has no Python 3.10 for Windows arm64
+wheels-windows:
+  extends: .wheels
+  parallel:
+    matrix:
+      - { ARCH: "x64", USER: "admin", PYTHON_PLATFORM: "windows-x86_64-none", PYTHONS: "3.10 3.11 3.12 3.13 3.14" }
+      - { ARCH: "arm64", USER: "jcns", PYTHON_PLATFORM: "windows-aarch64-none", PYTHONS: "3.11 3.12 3.13 3.14" }
+  tags:
+    - win, $ARCH
+  script:
+    - '& "C:/Users/$USER/AppData/Local/Programs/Python/Python314/python.exe" -I ci/wheels.py'
