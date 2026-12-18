@@ -2,6 +2,7 @@
 
 Linux (a manylinux image, its Pythons in /opt/python): pip wheel, then auditwheel repair.
 macOS, Windows (shell runners): Pythons and builds by uv, installed into .ci/ (nothing outside the checkout).
+With --sdist (on Linux always) also the sdist, checked to hold no private corpus files.
 The wheels land in dist/. Each is installed into a fresh venv of its Python and the tests run against it.
 Needs only the standard library; run it from the repository root.
 PYTHONS="3.11 3.12": the versions, if none on the command line. PYTHON_PLATFORM=windows-aarch64-none: uv's Pythons of
@@ -14,6 +15,7 @@ import platform
 import shutil
 import subprocess
 import sys
+import tarfile
 import venv
 from pathlib import Path
 
@@ -61,9 +63,16 @@ def build_linux(versions):
     run("auditwheel", "repair", "-w", DIST, *sorted(raw.glob("*.whl")))
 
 
+# the runner's compiler settings (an old pybind11 in /usr/local/include on a shell runner): printed, not used
+COMPILER_ENV = ("CPATH", "C_INCLUDE_PATH", "CPLUS_INCLUDE_PATH", "CPPFLAGS", "CFLAGS", "CXXFLAGS", "LDFLAGS",
+                "LIBRARY_PATH", "CMAKE_PREFIX_PATH", "CMAKE_ARGS", "pybind11_DIR", "pybind11_ROOT")
+
+
 def uv_env():
     env = dict(os.environ, UV_PYTHON_INSTALL_DIR=str(CI / "python"), UV_CACHE_DIR=str(CI / "cache"),
                UV_PYTHON_PREFERENCE="only-managed", UV_NO_PROGRESS="1")
+    for k in COMPILER_ENV:
+        env.pop(k, None)
     if sys.platform == "darwin":
         env.setdefault("MACOSX_DEPLOYMENT_TARGET", "11.0")   # not the runner's own macOS version
     return env
@@ -88,6 +97,24 @@ def build_uv(versions, uv_exe):
         run(uv_exe, "build", "--wheel", "--python", request(v), "--out-dir", DIST, env=env)
 
 
+SDIST_FORBIDDEN = ("tests/corpus/private/", "tests/corpus/files/", ".ci/", "build/", "dist/", ".venv/")
+
+
+def build_sdist():
+    tools = CI / "sdist"
+    venv.create(tools, with_pip=True)
+    run(exe(tools, "python"), "-m", "pip", "install", "-q", "build")
+    run(exe(tools, "python"), "-m", "build", "--sdist", "--outdir", DIST)
+    sdists = sorted(DIST.glob("*.tar.gz"))
+    if len(sdists) != 1:
+        sys.exit(f"wheels: {len(sdists)} sdists in dist/")
+    with tarfile.open(sdists[0]) as tar:
+        names = [n.split("/", 1)[1] if "/" in n else "" for n in tar.getnames()]
+    bad = [n for n in names if n.startswith(SDIST_FORBIDDEN)]
+    if bad:
+        sys.exit(f"wheels: the sdist holds files it must not: {bad[:10]}")
+
+
 def test(versions, uv_exe):
     for v in versions:
         wheels = glob.glob(str(DIST / f"*-{cp(v)}-{cp(v)}-*.whl"))
@@ -105,8 +132,13 @@ def test(versions, uv_exe):
 
 
 def main():
-    versions = sys.argv[1:] or os.environ.get("PYTHONS", "").split() or VERSIONS
+    args = sys.argv[1:]
+    sdist = "--sdist" in args or sys.platform.startswith("linux")
+    versions = [a for a in args if a != "--sdist"] or os.environ.get("PYTHONS", "").split() or VERSIONS
     print(f"wheels: {platform.system()} {platform.machine()}, Python {' '.join(versions)}", flush=True)
+    for k in COMPILER_ENV:
+        if k in os.environ:
+            print(f"wheels: {k}={os.environ[k]} (not used)", flush=True)
     clean()
     if sys.platform.startswith("linux"):
         if not MANYLINUX.is_dir():
@@ -116,8 +148,10 @@ def main():
     else:
         uv_exe = uv()
         build_uv(versions, uv_exe)
+    if sdist:
+        build_sdist()
     test(versions, uv_exe)
-    for w in sorted(DIST.glob("*.whl")):
+    for w in sorted(DIST.glob("*.whl")) + sorted(DIST.glob("*.tar.gz")):
         print(f"wheels: {w.name}  {w.stat().st_size // 1024} KB")
 
 
