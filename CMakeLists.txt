@@ -35,7 +35,18 @@ endif()
 
 # --- the Python module
 find_package(Python REQUIRED COMPONENTS Interpreter Development.Module)
+# pybind11 of the Python building this (pip's build environment), not an older one of the system, e.g. in /usr/local,
+# which CMake would find first through PATH
+execute_process(COMMAND "${Python_EXECUTABLE}" -c "import pybind11; print(pybind11.get_cmake_dir())"
+                OUTPUT_VARIABLE _pybind11_dir OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET RESULT_VARIABLE _pybind11_r)
+if(_pybind11_r EQUAL 0 AND EXISTS "${_pybind11_dir}")
+    set(pybind11_DIR "${_pybind11_dir}")
+endif()
 find_package(pybind11 CONFIG REQUIRED)
+message(STATUS "pybind11 ${pybind11_VERSION}: ${pybind11_DIR}")
+if(pybind11_VERSION VERSION_LESS 2.13)
+    message(FATAL_ERROR "pybind11 ${pybind11_VERSION} (${pybind11_DIR}) is too old: 2.13 or later")
+endif()
 pybind11_add_module(_liborigin MODULE bindings/_liborigin.cpp)
 target_link_libraries(_liborigin PRIVATE origin)
 if(MSVC)
