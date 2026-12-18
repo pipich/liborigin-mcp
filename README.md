@@ -107,8 +107,8 @@ pip install .
 pip compiles liborigin and the bindings (about a minute) and installs the package with the commands
 `origin-convert`, `opj2qti` and `liborigin-mcp`.
 
-The Excel writer needs the package XlsxWriter (pure Python): `pip install .[xlsx]`. The Jupyter writer needs
-nothing; running its notebooks needs numpy, pandas and matplotlib. With `pip install .[test]` you get pytest,
+The Excel writer needs the package XlsxWriter (pure Python): `pip install ".[xlsx]"`. The Jupyter writer needs
+nothing; running its notebooks needs numpy, pandas and matplotlib. With `pip install ".[test]"` you get pytest,
 XlsxWriter, pandas and matplotlib (see [Tests](https://iffgit.fz-juelich.de/mcp/liborigin-mcp#tests)).
 To install into another environment, for example one only for the MCP server, run that environment's pip in the
 source folder:
@@ -160,7 +160,7 @@ opj2qti project.opj                         # the same as -f qti
 | format | file | carries over | needs |
 |---|---|---|---|
 | `qti` | `.qti` | folders, worksheets, matrices, notes, Results Log, 2-D and 3-D graphs | — |
-| `xlsx` | `.xlsx` | worksheets, matrices, notes, Results Log, folders (as a contents sheet), 2-D graphs | XlsxWriter: `pip install .[xlsx]` |
+| `xlsx` | `.xlsx` | worksheets, matrices, notes, Results Log, folders (as a contents sheet), 2-D graphs | XlsxWriter: `pip install "liborigin-mcp[xlsx]"` (from the source: `".[xlsx]"`) |
 | `jupyter` | `.ipynb` | worksheets, matrices, notes, Results Log, folders (as a contents table), 2-D and 3-D graphs | running it: numpy, pandas, matplotlib |
 | `json` | `.json` | the whole project model, data included | — |
 
@@ -420,7 +420,7 @@ python ci/headers.py --fix          # in liborigin-mcp
 ## Tests
 
 ```sh
-pip install .[test]
+pip install ".[test]"
 pytest                                   # unit tests; tests/golden: the model of liborigin's sample projects
 python tests/corpus/fetch.py             # the public Origin projects of tests/corpus/manifest.json (sha256)
 python tests/corpus/check.py             # every writer's report on them, against tests/corpus/expected.json
