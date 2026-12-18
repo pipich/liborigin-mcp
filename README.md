@@ -16,8 +16,60 @@ liborigin is compiled into the extension, so you don't need any other library.
 
 ## Install
 
-The package is not on PyPI yet: build it from the source. You need Python 3.10 or newer, git and a C++17
-compiler. CMake 3.18 or newer is used if it is installed; otherwise pip downloads it for the build.
+### With pip, from iffgit
+
+Each release puts ready-built wheels into iffgit's package registry: pip downloads the one for your system and
+Python, and compiles nothing. You need Python 3.10 or newer; no compiler, no git.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install liborigin-mcp --index-url https://iffgit.fz-juelich.de/api/v4/projects/3367/packages/pypi/simple
+```
+
+| system | wheels | Python |
+|---|---|---|
+| Linux x86_64 (glibc 2.28 or newer: Debian 10, Ubuntu 18.10, RHEL 8, Fedora 29 and later) | manylinux_2_28 | 3.10–3.14 |
+| macOS 11 or newer, Apple Silicon and Intel | arm64, x86_64 | 3.10–3.14 |
+| Windows x64 | win_amd64 | 3.10–3.14 |
+| Windows on ARM | win_arm64 | 3.11–3.14 |
+
+On another system (Linux on ARM, Alpine, an older macOS, a newer Python) pip builds the package from its source
+archive instead: that needs a compiler and CMake as [below](#from-the-source). `--only-binary liborigin-mcp` makes
+pip stop with an error rather than build.
+
+The package itself needs no other package. The Excel writer needs XlsxWriter, from PyPI: install it first, then
+the package from iffgit as above.
+
+```sh
+pip install XlsxWriter
+```
+
+Better not both indexes in one command (`--extra-index-url`): pip takes the highest version from either, and
+`liborigin-mcp` is not registered on PyPI, so anyone could put a package of that name there.
+
+A version: `liborigin-mcp==0.1.0`; a newer release: `pip install -U liborigin-mcp` with the same index. The
+releases and their changes: the project's Deploy → Releases page and [changelog.md](changelog.md).
+
+For the MCP server alone, an environment of its own:
+
+```sh
+python3 -m venv ~/.venvs/liborigin-mcp
+~/.venvs/liborigin-mcp/bin/pip install liborigin-mcp --index-url https://iffgit.fz-juelich.de/api/v4/projects/3367/packages/pypi/simple
+claude mcp add liborigin -- ~/.venvs/liborigin-mcp/bin/liborigin-mcp
+```
+
+Check the installation with:
+
+```sh
+python -c "import liborigin; print(liborigin.formats())"
+origin-convert project.opj -o project.qti
+```
+
+### From the source
+
+For a system without wheels, or to change the code. You need Python 3.10 or newer, git and a C++17 compiler.
+CMake 3.18 or newer is used if it is installed; otherwise pip downloads it for the build.
 
 **1. The compiler**
 
@@ -47,12 +99,7 @@ pip install .
 ```
 
 pip compiles liborigin and the bindings (about a minute) and installs the package with the commands
-`origin-convert`, `opj2qti` and `liborigin-mcp`. Check it with:
-
-```sh
-python -c "import liborigin; print(liborigin.formats())"
-origin-convert project.opj -o project.qti
-```
+`origin-convert`, `opj2qti` and `liborigin-mcp`.
 
 The Excel writer needs the package XlsxWriter (pure Python): `pip install .[xlsx]`. The Jupyter writer needs
 nothing; running its notebooks needs numpy, pandas and matplotlib. With `pip install .[test]` you get pytest,
@@ -328,8 +375,8 @@ python tests/corpus/check.py             # every writer's report on them, agains
 - a tag `v…`: the wheels and the sdist go to iffgit's package registry (`upload`), and a GitLab release with this
   version's section of `changelog.md` (`release`).
 
-The package's version is the first line of `changelog.md`; a release is a new section at its top. Installing from
-iffgit's registry: `pip install liborigin-mcp --index-url https://iffgit.fz-juelich.de/api/v4/projects/3367/packages/pypi/simple`.
+The package's version is the first line of `changelog.md`; a release is a new section at its top. Installing a
+release: [With pip, from iffgit](#with-pip-from-iffgit).
 
 ## License
 
